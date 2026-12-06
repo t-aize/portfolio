@@ -173,7 +173,7 @@ export const releases: readonly Release[] = [
     appleId: 6826369313,
     note: {
       fr: 'Hearts burning bright, we’ll find the light',
-      en: 'Hearts burning bright, we’ll find the light',
+      en: "Hearts burning bright, we'll find the light",
     },
     label: 'Milan Records',
     released: '2026-10-20',
