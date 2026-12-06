@@ -7,8 +7,8 @@
  * and each has an equivalent for someone who does not see it (see the components named in each
  * section).
  *
- * Like the records, everything here is drawn for this site, and nothing is drawn over the
- * official artwork.
+ * Like the records, everything here is drawn for this site. The hidden track is a sample
+ * copy: its disc is plain white, without the artwork the other discs carry.
  *
  * Contents
  * 1. Words scratched on the discs
@@ -148,6 +148,7 @@
     ),
     #efe9dc;
   color: var(--paper-ink);
+  text-shadow: none;
 }
 
 .obi .obi-promo {

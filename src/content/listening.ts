@@ -4,7 +4,7 @@
  * The records are a way of drawing music, nothing more: Tom listens to these tracks, he does
  * not own the discs, and no text of the site may say or suggest that he does. Each release is
  * drawn as the physical object it would have been when it came out (see `formatOf`), with
- * its real cover. The covers are not drawn or altered: they are the
+ * its real cover. The covers are not drawn or recoloured: they are the
  * official artwork, downloaded once by `scripts/fetch-covers.ts` from the public iTunes Search
  * API, and every release is credited and links to its page on Apple Music. Album artwork ©
  * the respective labels and artists, shown for commentary; removed on request.

@@ -38,10 +38,13 @@
  * object turns; the wedges of light on the discs rotate; and the shadow on the page slides the
  * other way. The discs and the lid are slabs, a few layers thick, never a single plane.
  *
- * The cover image itself is never filtered, cropped or recoloured: reflections are separate
- * layers above it, and the band sits on the hinge of the case, beside the artwork. The band,
- * the print on the disc, the labels and the papers are drawn for this site (`--tint` is the
- * colour given to each record by features/listening/record-object.tsx).
+ * The cover image itself is never filtered or recoloured: reflections are separate layers
+ * above it, and the band sits on the hinge of the case, beside the artwork. On the front of a
+ * case or a sleeve it is shown whole. A compact disc carries it too, as pressed discs do: cut
+ * to the round of the disc, under the rings of the hub, with the names over it. The band, the
+ * labels of the vinyls and the papers are drawn for this site (`--tint` is the colour given
+ * to each record by features/listening/record-object.tsx, and the ground of a disc whose
+ * artwork has not loaded).
  */
 
 .object {
@@ -554,9 +557,14 @@
       rgb(0 0 0 / 0.18) 31.4% 32%,
       transparent 32.4%
     ),
+    /* A shade towards the rim, where the names are, laid over the artwork, not into it. */
+    radial-gradient(circle, transparent 32%, rgb(0 0 0 / 0.38) 72%),
+    var(--art, none) center / cover no-repeat,
     var(--tint);
   color: var(--paper-stock);
   text-align: center;
+  /* The names are printed over the artwork: a soft shadow keeps them on a light picture. */
+  text-shadow: 0 0 0.4em rgb(0 0 0 / 0.6);
 }
 
 .cd-print::after {

@@ -6,12 +6,13 @@
  * `design/objects.css`, driven by `data-open` on the surrounding release and by the tilt.
  *
  * Two kinds of things are printed on the objects, and they must not be confused:
- * - the cover, which is the official artwork, shown whole and unaltered (see
- *   `content/listening.ts`);
- * - everything else (the paper band, the print on the disc, the centre label, the words
- *   scratched next to it, the note and the card), which is drawn for this site from the facts
- *   of the release: its names, its year, and the sentence Tom wrote about it. No logo, no
- *   layout of the original edition.
+ * - the cover, which is the official artwork, never recoloured (see `content/listening.ts`):
+ *   whole on the front of the case or the sleeve, and cut to the round of a compact disc,
+ *   the way pressed discs carry the artwork of their release;
+ * - everything else (the paper band, the names on the disc, the centre label of a vinyl, the
+ *   words scratched near the centre, the note and the card), which is drawn for this site from
+ *   the facts of the release: its names, its year, and the sentence Tom wrote about it. No
+ *   logo, no layout of the original edition.
  *
  * Names are of every length, and the places they are printed on are small: each one is set at
  * the size at which it fits its area (see `print-fit.ts`).
@@ -151,7 +152,8 @@ function CompactDisc({ release, kindLabel, note, credit, cover, etching }: Parts
           <span className="cd-rim" />
           <span className="cd-rim" />
           <span className="cd-rim" />
-          <span className="cd-face cd-print">
+          {/* A pressed disc carries the artwork of its release, under the rings of the hub. */}
+          <span className="cd-face cd-print" style={cssVars({ '--art': `url("${cover}")` })}>
             <Print area="discArtist" className="cd-print-artist print-caps">
               {release.artist}
             </Print>
