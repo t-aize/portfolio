@@ -35,7 +35,6 @@ export const en: Dictionary = {
   home: {
     title: 'Tom B., developer',
     statement: 'I build software calmly. Then I learn how to defend it.',
-    statementB: 'By day, I write code. At night, I listen to music.',
     lead: 'My name is Tom and I was born in 2007. I am aiming for software engineering and security. This site shows what I make and what I listen to.',
     facts: [
       { label: 'Studies', value: 'BTS SIO in France, software track' },
@@ -43,6 +42,7 @@ export const en: Dictionary = {
       { label: 'In progress', value: 'WYCK' },
     ],
     catalogueHeading: 'Catalogue',
+    otherProjects: 'Other projects',
     catalogueIntro: 'What I am working on, then what I have put away.',
     open: 'Open',
   },
@@ -128,22 +128,12 @@ export const en: Dictionary = {
   },
 
   discoveries: {
-    flip: 'Turn the record over',
-    plays: {
-      first: 'First play.',
-      count: 'Play no. {count}.',
-      today: 'The last one, earlier today.',
-      yesterday: 'The last one, yesterday.',
-      days: 'The last one, {days} days ago.',
-    },
     card: {
       heading: 'Stamp card',
       progress: '{count} of {total}.',
       hint: 'One stamp per record opened.',
-      complete: 'Card complete: a hidden track has appeared.',
+      complete: 'Card complete. A hidden track is on its way.',
     },
-    etching: 'Scratched near the centre of the disc: {text}',
-    bSides: 'B-sides',
   },
 
   contact: {

@@ -45,11 +45,6 @@ export const fr = {
     title: 'Tom B., développeur',
     /** The sentence on the sleeve. Two short statements: what I do, and where I am going. */
     statement: 'Je construis des logiciels calmement. Puis j’apprends à les défendre.',
-    /**
-     * The sentence of the other side: shown instead of the first when the record is turned.
-     * TODO(tom): drafted for you. Rewrite it in your own words.
-     */
-    statementB: 'Le jour, j’écris du code. La nuit, j’écoute de la musique.',
     lead: 'Je m’appelle Tom et je suis né en 2007. Je vise l’ingénierie logicielle et la cybersécurité. Ce site montre ce que je fabrique et ce que j’écoute.',
     /** The credits at the bottom of the cover: three facts, each a label and its value. */
     facts: [
@@ -58,6 +53,8 @@ export const fr = {
       { label: 'En cours', value: 'WYCK' },
     ],
     catalogueHeading: 'Catalogue',
+    /** Heading of the short list under the catalogue: projects without a page. */
+    otherProjects: 'Autres projets',
     catalogueIntro: 'Ce sur quoi je travaille, puis ce que j’ai rangé.',
     /** Word on the tag that follows the pointer over a track. */
     open: 'Ouvrir',
@@ -151,23 +148,12 @@ export const fr = {
 
   /** The things a curious visitor finds: see `features/discoveries`. */
   discoveries: {
-    flip: 'Retourner le disque',
-    plays: {
-      first: 'Première écoute.',
-      count: 'Écoute n° {count}.',
-      today: 'La dernière, plus tôt aujourd’hui.',
-      yesterday: 'La dernière, hier.',
-      days: 'La dernière, il y a {days} jours.',
-    },
     card: {
       heading: 'Carte à tampons',
       progress: '{count} sur {total}.',
       hint: 'Un tampon par disque ouvert.',
-      complete: 'Carte complète : un morceau caché est apparu.',
+      complete: 'Carte complète. Un morceau caché arrive.',
     },
-    /** Read by screen readers in the details of a record. */
-    etching: 'Gravé près du centre du disque : {text}',
-    bSides: 'Faces B',
   },
 
   contact: {

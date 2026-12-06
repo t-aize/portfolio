@@ -1,22 +1,19 @@
 /**
  * Things to find.
  *
- * The site keeps a few details for people who look closely or come back: words scratched on
- * the discs, a card that fills, a record that plays through to its last groove, paper that
- * ages with the visits, and tracks that only show on the other side. None of them is needed to
- * read the site, and each has an equivalent for someone who does not see it (see the
- * components named in each section).
+ * The site keeps a few details for people who look closely: the label and the date of each
+ * release scratched near the centre of its disc, a card that fills as the records are opened,
+ * and a hidden track that comes out when it is full. None of them is needed to read the site,
+ * and each has an equivalent for someone who does not see it (see the components named in each
+ * section).
  *
  * Like the records, everything here is drawn for this site, and nothing is drawn over the
  * official artwork.
  *
  * Contents
  * 1. Words scratched on the discs
- * 2. The end of the record
- * 3. The stamp card
- * 4. The hidden record
- * 5. Paper that ages
- * 6. The B-sides
+ * 2. The stamp card
+ * 3. The hidden track
  */
 
 /* ── 1. Words scratched on the discs (features/listening/record-object.tsx) ───────────────
@@ -42,133 +39,13 @@
   font-size: 3px;
 }
 
-/* ── 2. The end of the record (features/discoveries/end-of-record.tsx) ────────────────────
- * A disc seen from above and its arm. Both follow the scroll of the whole page: the disc
- * makes four turns from the top to the bottom, and the arm crosses from the first groove (17 degrees)
- * to the run-out (32 degrees). Where scroll timelines do not exist, and under reduced motion, the drawing is
- * simply still, the arm resting at the end.
- */
-.runout {
-  --d: clamp(9.5rem, 15vw, 13rem);
-
-  position: relative;
-  inline-size: var(--d);
-  aspect-ratio: 1;
-  /* Room for the arm, whose pivot stands outside the disc. */
-  margin-inline-end: calc(var(--d) * 0.2);
-}
-
-.runout-disc {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background:
-    conic-gradient(
-      from 20deg,
-      transparent 0 8%,
-      rgb(255 255 255 / 0.1) 12%,
-      transparent 18% 58%,
-      rgb(255 255 255 / 0.07) 62%,
-      transparent 68%
-    ),
-    radial-gradient(circle, #131110 0 24%, transparent 24.5%),
-    repeating-radial-gradient(circle, #171413 0 0.6%, #25211f 0.6% 1.2%);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.08),
-    0 0.7rem 1.6rem -0.5rem rgb(0 0 0 / 0.45);
-}
-
-.runout-label {
-  display: grid;
-  place-items: center;
-  inline-size: 36%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #16121b 0 5%, transparent 6%),
-    radial-gradient(circle, transparent 0 46%, rgb(0 0 0 / 0.16) 46.5% 48%, transparent 48.5%),
-    var(--accent);
-  color: var(--paper);
-  font-size: calc(var(--d) * 0.085);
-  line-height: 1;
-}
-
-/* The label is printed off-centre, above the hole, like the side mark of a single. */
-.runout-label span {
-  translate: 0 -85%;
-}
-
-.runout-arm {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 110%;
-  inline-size: 3px;
-  block-size: 85%;
-  margin-inline-start: -1.5px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #8c8274, #d9d0c0 45%, #6f6659);
-  box-shadow: 0 0.3rem 0.5rem rgb(0 0 0 / 0.3);
-  transform-origin: 50% 0;
-  /* At rest the needle is in the run-out groove, just outside the label. */
-  rotate: 32deg;
-}
-
-/* The pivot, and the head that holds the needle. */
-.runout-arm::before,
-.runout-arm::after {
-  position: absolute;
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  content: '';
-}
-
-.runout-arm::before {
-  inset-block-start: calc(var(--d) * -0.05);
-  inline-size: calc(var(--d) * 0.1);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d9d0c0 0 28%, #5d554a 30%);
-}
-
-.runout-arm::after {
-  inset-block-end: calc(var(--d) * -0.02);
-  inline-size: calc(var(--d) * 0.055);
-  block-size: calc(var(--d) * 0.11);
-  border-radius: 2px;
-  background-color: var(--accent);
-}
-
-@keyframes runout-spin {
-  to {
-    rotate: 4turn;
-  }
-}
-
-@keyframes runout-track {
-  from {
-    rotate: 17deg;
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  :root[data-motion='on'] .runout-disc {
-    animation: runout-spin 1ms linear both;
-    animation-timeline: scroll(root);
-  }
-
-  :root[data-motion='on'] .runout-arm {
-    animation: runout-track 1ms linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-/* ── 3. The stamp card (features/listening/stamp-card.tsx) ────────────────────────────────
+/* ── 2. The stamp card (features/listening/stamp-card.tsx) ────────────────────────────────
  * A card of the same paper as the notes of the records, the same on both sides of the site:
  * paper does not change colour when the record is turned over.
  */
 .stamp-card {
+  /* How long a full card stays before it leaves: CARD_STAY_MS in features/listening/shelf.tsx. */
+  --stamp-card-stay: 2.6s;
   --paper-stock: #f4ecdb;
   --paper-ink: #2a231e;
 
@@ -244,7 +121,7 @@
   animation: stamp-press var(--dur-kyu) var(--ease-kyu) both;
 }
 
-/* ── 4. The hidden record (features/listening/shelf.tsx) ──────────────────────────────────
+/* ── 3. The hidden track (features/listening/shelf.tsx) ──────────────────────────────────
  * It comes out when the card is full. A promotional copy has a plain white disc, and says
  * what it is on its band.
  */
@@ -278,62 +155,18 @@
   letter-spacing: 0.12em;
 }
 
-/* ── 5. Paper that ages (features/discoveries/end-of-record.tsx) ──────────────────────────
- * After a few visits the paper of the records starts to show it: the inner sleeve of the vinyl
- * takes the ring of the disc it holds, and the notes yellow a little. Three levels, set on the
- * root as `data-wear`. Only paper drawn for this site ages: the covers are left as published.
+/*
+ * A full card has done its job: it says so, stays long enough to be read, then leaves the
+ * place to the hidden track (features/listening/shelf.tsx removes it once it has gone).
+ * Under reduced motion it simply stays until it is removed.
  */
-.lp-inner::after {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at 50% 50%,
-    transparent 0 44%,
-    rgb(120 96 60 / 0.5) 46% 47%,
-    transparent 49%
-  );
-  opacity: 0;
-  content: '';
-}
-
-:root[data-wear] .lp-inner::after {
-  opacity: 0.35;
-}
-
-:root[data-wear='2'] .lp-inner::after {
-  opacity: 0.6;
-}
-
-:root[data-wear='3'] .lp-inner::after {
-  opacity: 0.85;
-}
-
-:root[data-wear='2'] .object {
-  --paper-stock: #f1e7d2;
-}
-
-:root[data-wear='3'] .object {
-  --paper-stock: #eee1c8;
-}
-
-/* ── 6. The B-sides (features/tracklist/tracklist.tsx, features/cover/cover.tsx) ──────────
- * Some content belongs to one side of the record only. Both versions are in the page; the
- * side decides which one is displayed, so it is right at first paint and without JavaScript.
- * What appears when the record is turned over rises into place like the rest of the site.
- */
-:root[data-side='b'] .side-a-only,
-:root:not([data-side='b']) .side-b-only {
-  display: none;
-}
-
-@keyframes side-arrive {
-  from {
+@keyframes stamp-card-leave {
+  to {
     opacity: 0;
-    translate: 0 0.75rem;
+    translate: 0 -0.75rem;
   }
 }
 
-:root[data-motion='on'][data-side='b'] .side-b-only {
-  animation: side-arrive var(--dur-jo) var(--ease-jo) both;
-  animation-delay: calc(var(--dur-tick) * var(--order, 0));
+:root[data-motion='on'] .stamp-card[data-leaving] {
+  animation: stamp-card-leave var(--dur-jo) var(--ease-ha) var(--stamp-card-stay) forwards;
 }

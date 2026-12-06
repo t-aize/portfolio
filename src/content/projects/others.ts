@@ -1,18 +1,16 @@
 /**
- * The B-sides: projects that are not in the catalogue, shown only on the other side of the
- * record.
+ * Other projects: work that is not in the catalogue because it has no page of its own.
  *
- * A B-side is the track that did not make the front of the single. These three were listed on
- * the previous version of this site (September 2026) and are private, so they have no page and
- * no link: a title, the tools, and the sentence that described them there. They are a reward
- * for turning the record over, and a reason for the dark side to be more than a colour.
+ * These three were listed on the previous version of this site (September 2026) and are
+ * private, so they have no link: a title, the tools, and the sentence that described them
+ * there. They are listed under the catalogue, on both sides of the site.
  *
  * TODO(tom): these come from your old site. Remove any you would rather not show, and check
  * that the descriptions still hold.
  */
 import type { Localized } from '#/lib/locale'
 
-export interface BSide {
+export interface OtherProject {
   readonly id: string
   /** Proper noun, identical in every language. */
   readonly title: string
@@ -20,7 +18,7 @@ export interface BSide {
   readonly summary: Localized
 }
 
-export const bSides: readonly BSide[] = [
+export const otherProjects: readonly OtherProject[] = [
   {
     id: 'odm',
     title: 'ODM Monitoring',

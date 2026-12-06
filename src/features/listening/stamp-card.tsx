@@ -2,9 +2,9 @@
  * The stamp card: one stamp for each record that has been opened.
  *
  * Shops in Japan hand out cards like this one, and so do the "stamp rallies" of railway
- * stations: a stamp per visit, something at the end. Here the something is a fifth record,
- * which appears on the shelf when the card is full (`shelf.tsx`). Nothing else on the site
- * mentions it, apart from a few words scratched on one of the discs.
+ * stations: a stamp per visit, something at the end. Here the something is a hidden track,
+ * which takes the place of the card once it is full (`shelf.tsx`). Nothing else on the site
+ * mentions it.
  *
  * The card is paper, like the notes of the records, and drawn for this site. The stamps are
  * decoration; what they say is written under them as text ("2 sur 4"), and the change is
@@ -23,15 +23,22 @@ interface StampCardProps {
   readonly slugs: readonly string[]
   /** Slugs of the records opened so far. */
   readonly opened: readonly string[]
+  /** Set while a full card is on its way out (see `shelf.tsx`). */
+  readonly leaving?: boolean
 }
 
-export function StampCard({ slugs, opened }: StampCardProps) {
+export function StampCard({ slugs, opened, leaving = false }: StampCardProps) {
   const { t } = useTranslation()
   const count = slugs.filter((slug) => opened.includes(slug)).length
   const complete = count === slugs.length
 
   return (
-    <aside aria-labelledby="stamps-heading" data-reveal="row" className="stamp-card">
+    <aside
+      aria-labelledby="stamps-heading"
+      data-reveal="row"
+      data-leaving={leaving ? '' : undefined}
+      className="stamp-card"
+    >
       <h3 id="stamps-heading" className="stamp-card-title">
         {t.discoveries.card.heading}
       </h3>

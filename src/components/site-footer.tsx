@@ -3,13 +3,11 @@
  *
  * Contact closes every page rather than having one of its own: wherever a curious visitor ends
  * up, the way to say hello is at the bottom. It is links only, by choice: no form, so no
- * third-party service and nothing to moderate. Beside it, the record has reached its last
- * groove and can be turned over (`features/discoveries/end-of-record.tsx`).
+ * third-party service and nothing to moderate.
  */
 import { Link } from '@tanstack/react-router'
 
 import { site } from '#/content/site'
-import { EndOfRecord } from '#/features/discoveries/end-of-record'
 import { useTranslation } from '#/hooks/use-locale'
 import { localeParams } from '#/lib/locale'
 
@@ -31,7 +29,7 @@ export function SiteFooter() {
         className="relative isolate pt-10 pb-16 lg:pt-14 lg:pb-24"
       >
         <SectionGloss term="contact" />
-        <div className="grid gap-x-16 gap-y-12 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-start">
+        <div className="max-w-[34rem]">
           <div>
             <SectionHeading id="contact-heading" number={stopNumber('contact')}>
               {t.contact.heading}
@@ -52,7 +50,6 @@ export function SiteFooter() {
               </ExternalLink>
             </p>
           </div>
-          <EndOfRecord />
         </div>
       </section>
 

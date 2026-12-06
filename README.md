@@ -2,6 +2,8 @@
 
 Personal site of [Tom B.](https://github.com/t-aize), meant to be read the way a record plays: a cover, tracks (projects), liner notes, the music he listens to, and the run-out groove. It also holds his technology watch for the BTS SIO and a legal notice. French and English, static, no tracker.
 
+**Live:** [tombcode.vercel.app](https://tombcode.vercel.app) (moving to thisistom.dev)
+
 [![CI](https://github.com/t-aize/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/t-aize/portfolio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Bun](https://img.shields.io/badge/runtime-Bun-black?logo=bun)](https://bun.sh)
@@ -85,7 +87,7 @@ Every module starts with a comment that explains why it exists. The short versio
 - The background is one WebGL2 fragment shader (`src/features/backdrop`), loaded after the page is interactive, drawn at half resolution and paused when the tab is hidden. Without WebGL or with reduced motion, a CSS gradient stays.
 - The music of the Listening section is drawn as records, built with CSS 3D transforms (`src/design/objects.css`), without a 3D library. It is a way of showing music and nothing more: Tom listens to these tracks, he does not own the discs, and the copy never says he does. A release from before 1990 is drawn as a vinyl record in its sleeve, a later one as a compact disc in a jewel case. The covers are the official artwork. The paper bands, disc prints, labels and inserts are original drawings made for this site.
 - Names printed on the records are set at the size at which they fit (`src/features/listening/print-fit.ts`): a long credit shrinks and wraps inside its disc or its note, and a test fails if a release cannot fit.
-- A few things are left to find (`src/features/discoveries`, `src/design/discoveries.css`): words scratched near the centre of each disc, a stamp card that fills as the records are opened and brings out a hidden track, a record at the bottom of the page whose arm follows the scroll, paper that ages with the visits, and B-sides that only show on side B. Each has an equivalent for someone who does not see it. What the browser remembers for this (a count of visits, the records opened) stays in `localStorage` and is read back as untrusted input.
+- A few things are left to find (`src/features/discoveries`, `src/design/discoveries.css`): the label and the date of each release scratched near the centre of its disc, and a stamp card that fills as the records are opened. A full card leaves, and a hidden track takes its place, for good. Each has an equivalent for someone who does not see it. The only thing the browser remembers for this is the list of records opened: it stays in `localStorage` and is read back as untrusted input. What is said about each release (label, date, who made it) is sourced next to it in `src/content/listening.ts`.
 - Everything is in the prerendered HTML. Styles that hide something until it animates only apply once a script has run and motion is allowed.
 - Japanese is used in small doses. Every Japanese string lives in `src/content/japanese.ts` (plus the official titles in `src/content/listening.ts`), is rendered with `lang="ja"`, and only those glyphs are shipped.
 - The copy avoids the punctuation that marks machine-written text (em dashes, arrows, decorative dots). `tests/content/punctuation.test.tsx` fails if one comes back.
@@ -93,7 +95,7 @@ Every module starts with a comment that explains why it exists. The short versio
 ### Adding a release to the Listening section
 
 1. Find the release on Apple Music and copy the number at the end of its URL.
-2. Add one entry to `releases` in `src/content/listening.ts` (title, artist, year, `appleId`, a note in French and English).
+2. Add one entry to `releases` in `src/content/listening.ts` (title, artist, year, `appleId`, label, day of release, a note and a sourced fact in French and English).
 3. Run `bun run covers:fetch`. The cover is downloaded to `public/covers`, the format (vinyl or CD) follows from the year, and the tests check that the year matches the official release date.
 4. If the release has a Japanese title, also run `bun run fonts:subset`.
 

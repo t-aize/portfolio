@@ -52,14 +52,8 @@ export function Cover() {
       <h1 id="cover-name" className="arrive text-3xl [--at:0.5] lg:text-4xl">
         {site.name}
       </h1>
-      <p className="mt-3 max-w-[21ch] text-[clamp(2.75rem,min(1rem+6.2vw,10.5svh),7rem)] leading-none font-[450] tracking-[-0.03em] sm:min-h-[3lh] sm:max-w-[min(21ch,calc(100%_-_var(--sign)))] lg:mt-6">
-        {/*
-          One sentence per side of the record: section 6 of design/discoveries.css. The block
-          keeps the height of three lines, so the cover does not change size, and the sign
-          beside it does not lose its room, when the shorter sentence is shown.
-        */}
-        <SplitText className="side-a-only block">{t.home.statement}</SplitText>
-        <SplitText className="side-b-only block">{t.home.statementB}</SplitText>
+      <p className="mt-3 max-w-[21ch] text-[clamp(2.75rem,min(1rem+6.2vw,10.5svh),7rem)] leading-none font-[450] tracking-[-0.03em] sm:max-w-[min(21ch,calc(100%_-_var(--sign)))] lg:mt-6">
+        <SplitText>{t.home.statement}</SplitText>
       </p>
 
       <div className="mt-10 grid gap-x-12 gap-y-8 sm:pr-(--sign) lg:grid-cols-[1fr_auto] lg:items-end">

@@ -14,8 +14,8 @@
  *   through the tracks like the selector of a player (`lib/list-navigation.ts`).
  * - By touch, nothing moves until the tap, which opens the project.
  *
- * Turned to its B side, the site adds a second, shorter list under this one: the B-sides
- * (`content/projects/b-sides.ts`).
+ * A second, shorter list follows: other projects that have no page of their own
+ * (`content/projects/others.ts`).
  *
  * Each title carries a `view-transition-name` built from its slug. The project page gives the
  * same name to its heading, so the browser carries the title from the list to the page.
@@ -24,7 +24,7 @@ import { Link } from '@tanstack/react-router'
 import type { KeyboardEvent } from 'react'
 
 import { projects, trackNumber } from '#/content/projects'
-import { bSides } from '#/content/projects/b-sides'
+import { otherProjects } from '#/content/projects/others'
 import type { Project } from '#/content/schema'
 import { useTranslation } from '#/hooks/use-locale'
 import { cssVars } from '#/lib/css-vars'
@@ -94,22 +94,19 @@ export function Tracklist() {
         ))}
       </ol>
 
-      {/*
-        Only on the other side of the record (section 6 of design/discoveries.css): the tracks
-        that are not in the catalogue. They have no page, so they are text, not links.
-      */}
-      <div className="side-b-only mt-10 lg:mt-12">
-        <h3 className="small-print text-accent">{t.discoveries.bSides}</h3>
+      {/* Projects without a page: they are text, not links, and are not numbered as tracks. */}
+      <div data-other-projects className="mt-10 lg:mt-12">
+        <h3 data-reveal="rise" className="small-print text-accent">
+          {t.home.otherProjects}
+        </h3>
         <ul className="mt-2">
-          {bSides.map((track, index) => (
+          {otherProjects.map((track) => (
             <li
               key={track.id}
+              data-reveal="row"
               className="border-rule grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b py-4 last:border-b-0 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)_13rem] lg:items-baseline lg:gap-x-6"
             >
-              <span aria-hidden="true" className="small-print text-ink-soft pt-[0.7em] lg:pt-0">
-                B{index + 1}
-              </span>
-              <p className="text-ink-soft text-4xl lg:text-5xl">{track.title}</p>
+              <p className="text-ink-soft col-start-2 text-3xl lg:text-4xl">{track.title}</p>
               <p className="col-start-2 max-w-[46ch] text-lg leading-snug lg:col-start-3">
                 {track.summary[locale]}
               </p>

@@ -1002,10 +1002,10 @@
  * is opened. It is only hidden where a script is there to open it: `data-motion` is set by the
  * boot script, so without JavaScript the full details are simply shown.
  *
- * Beside the object (wide screens) the hidden text keeps its place, so opening a record moves
- * nothing else. Under the object (narrow screens) keeping its place would leave a hole between
- * two records, so there the block is folded to no height and unfolds when asked: a grid row
- * going from 0fr to 1fr, which is the one way to animate to a height that is not known.
+ * Closed, the block is folded to no height, so the section stays dense, and it unfolds when
+ * asked: a grid row going from 0fr to 1fr, which is the one way to animate to a height that is
+ * not known. An earlier version kept its place on wide screens so that opening a record moved
+ * nothing else, and the holes it left made the whole section look empty.
  */
 .release-more {
   display: grid;
@@ -1030,10 +1030,9 @@
   transition-delay: 0s, 0s, 0s, var(--dur-ha);
 }
 
-@media (width < 48rem) {
-  :root[data-motion] .release:not([data-open]) .release-more {
-    grid-template-rows: 0fr;
-  }
+/* Closed, the details take no room at all: the section stays dense until a record is opened. */
+:root[data-motion] .release:not([data-open]) .release-more {
+  grid-template-rows: 0fr;
 }
 
 /*

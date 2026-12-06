@@ -19,5 +19,4 @@ afterEach(() => {
   localStorage.clear()
   sessionStorage.clear()
   forgetMemory()
-  delete document.documentElement.dataset['wear']
 })
