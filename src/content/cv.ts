@@ -194,12 +194,27 @@ export const cv: Cv = {
       },
     },
     {
+      id: 'alstom-again',
+      period: periodOf('alstom-again'),
+      title: {
+        fr: 'Second stage de développeur, Alstom',
+        en: 'Second developer internship, Alstom',
+      },
+      text: {
+        fr: 'Reprise d’ODM, la supervision de plus de 600 équipements réseau : toute l’infrastructure refaite (NestJS, oRPC, TimescaleDB, Redis, Docker).',
+        en: 'Took ODM back, the monitoring of more than 600 network devices, and rebuilt its whole infrastructure (NestJS, oRPC, TimescaleDB, Redis, Docker).',
+      },
+    },
+    {
       id: 'alstom',
       period: periodOf('alstom'),
-      title: { fr: 'Stage de développeur, Alstom', en: 'Developer internship, Alstom' },
+      title: {
+        fr: 'Premier stage de développeur, Alstom',
+        en: 'First developer internship, Alstom',
+      },
       text: {
-        fr: 'Refonte de l’outil de supervision en temps réel du réseau d’un site industriel (Next.js, tRPC, Drizzle, SQLite), puis assistance technique.',
-        en: 'Rebuilt the real-time network monitoring tool of an industrial site (Next.js, tRPC, Drizzle, SQLite), then technical assistance.',
+        fr: 'Refonte de l’outil de supervision du réseau d’un site industriel (Next.js, tRPC, Drizzle, SQLite), puis assistance technique.',
+        en: 'Rebuilt the network monitoring tool of an industrial site (Next.js, tRPC, Drizzle, SQLite), then technical assistance.',
       },
     },
     {

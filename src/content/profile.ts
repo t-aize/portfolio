@@ -86,10 +86,19 @@ export const path: readonly PathEntry[] = [
   {
     id: 'alstom',
     period: { fr: 'Juin et juillet 2026', en: 'June and July 2026' },
-    title: { fr: 'Stage de développeur, Alstom', en: 'Developer internship, Alstom' },
+    title: { fr: 'Premier stage, Alstom', en: 'First internship, Alstom' },
     text: {
-      fr: 'Refonte d’un outil de supervision du réseau d’un site industriel, puis assistance technique.',
-      en: 'Rebuilt a network monitoring tool for an industrial site, then technical assistance.',
+      fr: 'Refonte de l’outil de supervision du réseau d’un site industriel (ODM), puis assistance technique.',
+      en: 'Rebuilt the network monitoring tool of an industrial site (ODM), then technical assistance.',
+    },
+  },
+  {
+    id: 'alstom-again',
+    period: { fr: 'Novembre et décembre 2026', en: 'November and December 2026' },
+    title: { fr: 'Second stage, Alstom', en: 'Second internship, Alstom' },
+    text: {
+      fr: 'Je reprends ODM et je refais toute son infrastructure : plusieurs services, une base de séries temporelles et une installation en une commande, pour plus de 600 équipements.',
+      en: 'I took ODM back and rebuilt its whole infrastructure: several services, a time-series database and a one-command install, for more than 600 devices.',
     },
   },
   {
