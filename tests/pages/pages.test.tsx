@@ -104,7 +104,7 @@ describe('<LinerNotes>', () => {
     await renderAt('/', <LinerNotes />)
 
     expect(screen.getByRole('heading', { name: 'Parcours' })).toBeInTheDocument()
-    expect(screen.getByText('Nyxo.js')).toBeInTheDocument()
+    expect(screen.getByText('Nyxo.js, puis Cordbun')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Cryptographie post-quantique' })).toHaveAttribute(
       'href',
       '/veille',

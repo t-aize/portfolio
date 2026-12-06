@@ -21,13 +21,17 @@ export const wyck: Project = {
   body: {
     fr: [
       'Wyck est un logiciel de visualisation et d’analyse des marchés financiers, un terminal de trading, pour les particuliers comme pour les professionnels.',
-      'L’application est écrite en Rust, avec GPUI. Le serveur et le site sont en TypeScript. Tout vit dans un seul dépôt.',
+      'Tout a commencé avec Aurum, un petit terminal en ligne de commande écrit avec OpenTUI, pour suivre mes positions sur cTrader et calculer leur taille automatiquement. Je passais mon temps à basculer entre Aurum et TradingView : j’ai voulu un seul outil pour les deux.',
+      'J’ai d’abord essayé un terminal web, mais il ramait. Je suis passé à une application native en Rust, avec GPUI, qui dessine toute l’interface avec la carte graphique. Le serveur et le site sont en TypeScript.',
+      'Le projet a d’abord été open source. Je l’ai ensuite fermé, et il est devenu Wyck.',
       'Je le conçois et je le développe seul, et je le commercialiserai par abonnement à partir de 2027, sous mon statut d’auto-entrepreneur. C’est le projet qui m’occupe le plus en ce moment, et celui où j’apprends le plus.',
       'Le dépôt est privé, donc sans lien ni capture pour l’instant. J’en dirai plus quand ce sera prêt.',
     ],
     en: [
       'Wyck is software for visualising and analysing financial markets, a trading terminal, for individuals and professionals alike.',
-      'The app is written in Rust, with GPUI. The server and the website are in TypeScript. Everything lives in a single repository.',
+      'It all started with Aurum, a small command-line terminal written with OpenTUI, to follow my positions on cTrader and size them automatically. I kept switching between Aurum and TradingView: I wanted one tool for both.',
+      'I first tried a web terminal, but it lagged. I moved to a native app in Rust, with GPUI, which draws the whole interface on the graphics card. The server and the website are in TypeScript.',
+      'The project was open source at first. Then I closed it, and it became Wyck.',
       'I design and build it on my own, and I will sell it by subscription from 2027, as a self-employed developer. It is where most of my time goes right now, and where I learn the most.',
       'The repository is private, so there is no link or screenshot for now. I will say more when it is ready.',
     ],

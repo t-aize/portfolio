@@ -5,8 +5,8 @@ import type { Project } from '../schema'
  * participants) and the framing ("technical proposal developed as part of an internship
  * application") are quoted from the repository's README.
  *
- * TODO(tom): confirm the framing. The README's first line also calls it an "internship project";
- * the more modest wording was kept.
+ * Confirmed by Tom: it was an application for a developer internship. It was accepted, and he
+ * chose another internship, closer to home.
  */
 export const borningChallenge: Project = {
   slug: 'borning-challenge',
@@ -21,12 +21,14 @@ export const borningChallenge: Project = {
   body: {
     fr: [
       'Le Borning Challenge est une compétition multisport interne à Alstom : treize semaines, des équipes de six, environ 350 participants attendus. On y compte le volume d’activité plutôt que la performance.',
-      'Ce dépôt est la proposition technique que j’ai développée pour une candidature de stage chez Alstom Belgium, à Charleroi. Elle contient les pages d’activités d’une personne et d’une équipe, un tableau de bord et quelques graphiques.',
+      'Ce dépôt est la proposition technique que j’ai développée pour une candidature de stage de développeur chez Alstom Belgium, à Charleroi. Elle contient les pages d’activités d’une personne et d’une équipe, un tableau de bord et quelques graphiques.',
+      'La candidature a été retenue. J’ai finalement choisi un autre stage : Charleroi était trop loin de chez moi.',
       'L’interface est en Flutter. Le serveur est une API FastAPI, avec MongoDB pour les données.',
     ],
     en: [
       'The Borning Challenge is an internal multisport competition at Alstom: thirteen weeks, teams of six, around 350 expected participants. It counts activity volume rather than performance.',
-      'This repository is the technical proposal I developed for an internship application at Alstom Belgium, in Charleroi. It holds the activity pages for a person and for a team, a dashboard and a few charts.',
+      'This repository is the technical proposal I developed for a developer internship application at Alstom Belgium, in Charleroi. It holds the activity pages for a person and for a team, a dashboard and a few charts.',
+      'The application was accepted. In the end I chose another internship: Charleroi was too far from home.',
       'The interface is written in Flutter. The server is a FastAPI service, with MongoDB for the data.',
     ],
   },

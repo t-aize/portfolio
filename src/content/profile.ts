@@ -6,8 +6,7 @@
  * since 5e, self-employed, building Wyck). Ages are written instead of an age in years so the
  * page does not go stale on his next birthday.
  *
- * TODO(tom): this copy was drafted for you. Read it once and correct anything that does not
- * sound like you.
+ * Drafted for Tom, then read and approved by him (December 2026).
  */
 import type { Localized } from '#/lib/locale'
 
@@ -60,9 +59,7 @@ export interface PathEntry {
 /**
  * The background, oldest first: the four experiences listed on the previous version of this
  * site (September 2026), in the same words where they still hold. Periods are written with
- * words, so no dash is needed between two years.
- *
- * TODO(tom): check the dates and say if one of these should go.
+ * words, so no dash is needed between two years. Dates checked by Tom (December 2026).
  */
 export const path: readonly PathEntry[] = [
   {
@@ -77,10 +74,10 @@ export const path: readonly PathEntry[] = [
   {
     id: 'nyxo',
     period: { fr: '2023 à 2025', en: '2023 to 2025' },
-    title: { fr: 'Nyxo.js', en: 'Nyxo.js' },
+    title: { fr: 'Nyxo.js, puis Cordbun', en: 'Nyxo.js, then Cordbun' },
     text: {
-      fr: 'Un paquet TypeScript open source pour écrire des bots Discord. Il est arrêté, mais c’est là que je me suis vraiment formé, pendant plus de deux ans.',
-      en: 'An open source TypeScript package for writing Discord bots. It is discontinued, but this is where I really learned, for more than two years.',
+      fr: 'Un paquet TypeScript open source pour écrire des bots Discord. Je l’ai renommé Cordbun pour le refaire autour de Bun, puis je l’ai arrêté : c’était trop de travail pour un sujet qui ne m’intéressait plus. C’est quand même là que je me suis vraiment formé, pendant plus de deux ans.',
+      en: 'An open source TypeScript package for writing Discord bots. I renamed it Cordbun to rebuild it around Bun, then stopped: it was too much work for something I no longer cared about. Still, this is where I really learned, for more than two years.',
     },
   },
   {
@@ -103,7 +100,7 @@ export const path: readonly PathEntry[] = [
   },
   {
     id: 'freelance',
-    period: { fr: 'À partir de 2027', en: 'From 2027' },
+    period: { fr: 'À partir de février 2027', en: 'From February 2027' },
     title: { fr: 'Auto-entrepreneur, Wyck', en: 'Self-employed, Wyck' },
     text: {
       fr: 'Je lance Wyck : un logiciel d’analyse des marchés financiers, vendu par abonnement aux particuliers et aux professionnels.',

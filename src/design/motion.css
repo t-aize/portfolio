@@ -438,6 +438,19 @@
   transition: opacity var(--dur-kyu) var(--ease-kyu);
 }
 
+/*
+ * On a wide screen a row of the catalogue is four columns of very different sizes: a small
+ * number, a large title, a paragraph and the small print of the stack. They hang from one
+ * line, the top of their capitals, as columns of a printed tracklist do. `text-box` trims
+ * the space a line keeps above its capitals and below its baseline, so the top of each cell
+ * is the top of its letters. A browser without it keeps the line boxes: nearly aligned.
+ */
+@media (width >= 64rem) {
+  :is(.track, [data-other-projects] li) > * {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
 .tracklist:has(.track:focus-within) .track:not(:focus-within) {
   opacity: 0.45;
 }

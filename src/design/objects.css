@@ -1086,3 +1086,48 @@
     transition-delay: 0s !important;
   }
 }
+
+/* ── The favourite's sticker ──────────────────────────────────────────────────────────────
+ * A round sticker on the plastic, in the top corner away from the band, the way a Japanese
+ * pressing carries one on its shrink-wrap. It is printed matter, so its colours do not change
+ * with the side of the record. Above the reflection of the plastic: it is stuck on top of it.
+ * Under a mouse, or with keyboard focus on the record, it straightens up and comes forward a
+ * little; on a touch screen it simply stays as it is.
+ */
+.hype-sticker {
+  position: absolute;
+  inset-block-start: 5%;
+  inset-inline-end: 5%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ef6a48, #c8381f 62%, #a82c17);
+  box-shadow:
+    inset 0 0 0 0.18em rgb(255 248 232 / 0.85),
+    0 0.12em 0.3em rgb(0 0 0 / 0.35);
+  color: #fff8e8;
+  rotate: -14deg;
+  transition:
+    rotate var(--dur-kyu) var(--ease-jo),
+    scale var(--dur-kyu) var(--ease-jo);
+}
+
+.hype-sticker-star {
+  inline-size: 56%;
+  block-size: 56%;
+}
+
+.object:focus-visible .hype-sticker {
+  rotate: 0deg;
+  scale: 1.1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .object:hover .hype-sticker {
+    rotate: 0deg;
+    scale: 1.1;
+  }
+}

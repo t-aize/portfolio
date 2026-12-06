@@ -5,8 +5,7 @@
  * so they have no link: a title, the tools, and the sentence that described them
  * there. They are listed under the catalogue, on both sides of the site.
  *
- * TODO(tom): these come from your old site. Remove any you would rather not show, and check
- * that the descriptions still hold.
+ * Checked by Tom (December 2026). Aurum is where Wyck began: see the Wyck page.
  */
 import type { Localized } from '#/lib/locale'
 
@@ -24,8 +23,8 @@ export const otherProjects: readonly OtherProject[] = [
     title: 'Aurum',
     stack: ['Bun', 'TypeScript', 'OpenTUI', 'Effect'],
     summary: {
-      fr: 'Un panneau de trading sur l’or, dans le terminal, branché sur cTrader.',
-      en: 'A gold trading panel, in the terminal, connected to cTrader.',
+      fr: 'Le premier pas vers Wyck : un petit terminal en ligne de commande, branché sur cTrader, pour suivre mes positions et calculer leur taille.',
+      en: 'The first step towards Wyck: a small command-line terminal, connected to cTrader, to follow my positions and size them.',
     },
   },
   {

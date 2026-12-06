@@ -20,7 +20,7 @@ import { recordOpened } from '#/features/discoveries/memory'
 import { useTranslation } from '#/hooks/use-locale'
 import { interpolateText } from '#/lib/interpolate'
 
-import { RecordObject } from './record-object'
+import { RecordObject, StarIcon } from './record-object'
 import {
   endsDrag,
   onObjectPointerDown,
@@ -101,6 +101,12 @@ export function ReleaseItem({ release, index }: ReleaseItemProps) {
           {/* What the release is, not what the drawing is: a single or an album, and its year. */}
           <span>{t.listening.kinds[release.kind]}</span>
           <span>{release.year}</span>
+          {release.favourite ? (
+            <span className="text-accent inline-flex items-center gap-1.5">
+              <StarIcon className="size-3" />
+              {t.listening.favourite}
+            </span>
+          ) : null}
         </p>
         {/* Titles and names are proper nouns: they keep their own language. */}
         <h4 className="mt-2 text-3xl font-[450] tracking-[-0.02em] lg:text-5xl xl:group-data-[shelf=row]/shelf:text-4xl">

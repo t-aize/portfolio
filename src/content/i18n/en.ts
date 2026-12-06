@@ -90,6 +90,8 @@ export const en: Dictionary = {
       cd: 'Open the case: {title}, {artist}',
     },
     view: 'View on Apple Music',
+    /** Printed beside the kind and the year of Tom's favourite record. */
+    favourite: 'Favourite',
     credit: 'Artwork: {line}',
     rights:
       'Album artwork belongs to the respective artists and labels. It is shown here for commentary, without any audio, and removed on request.',

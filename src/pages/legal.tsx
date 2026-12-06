@@ -10,9 +10,9 @@
  * browser) and whose the album covers are, and it gives the address to write to. No postal
  * address is printed, and none may be added by guessing.
  *
- * TODO(tom): it assumes the site is not part of your business. Once Wyck is sold (from 2027),
- * a site that promotes it as a self-employed activity must print your address and your SIREN
- * number as well. A personal site that only mentions it is not that.
+ * TODO(tom): it assumes the site is not part of your business. The business starts on
+ * 20 February 2027: if the site then promotes Wyck as a self-employed activity, it must print
+ * your address and your SIREN number as well. A personal site that only mentions it is not that.
  */
 import { PageHeader } from '#/components/headings'
 import { legal, LEGAL_SECTIONS } from '#/content/legal'

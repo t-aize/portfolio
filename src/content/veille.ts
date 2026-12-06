@@ -16,9 +16,8 @@
  * How to update it: read the feeds of `watchlist`, add the publication to `sources`, add a line
  * to `timeline` or `deadlines`, adjust `findings` if the picture changed, and move `updated`.
  *
- * TODO(tom): this text was updated for you in December 2026. Read it before your oral: you
- * must be able to defend every sentence. Complete `method` with the tools you really use to
- * follow these feeds (reader, alerts, newsletters): the jury will ask.
+ * Updated in December 2026, and read by Tom before his oral. `method` says how he really
+ * follows the subject, tools included: the jury asks.
  */
 import type { Localized } from '#/lib/locale'
 
@@ -97,11 +96,13 @@ export const method: Localized<readonly string[]> = {
     'Je pars des sources primaires : les organismes qui écrivent les normes, les agences qui fixent les calendriers et les opérateurs qui publient des mesures. La presse spécialisée me sert à repérer une nouveauté, pas à l’établir.',
     'Chaque fait de cette page renvoie à une source datée, listée en bas. Quand deux sources se contredisent, je garde la plus proche de l’origine.',
     'Je relis ces sources à chaque annonce importante, puis je mets la page à jour et je change la date en haut.',
+    'Pour être prévenu, je suis sur X et sur LinkedIn les comptes des chercheurs, des organismes et des entreprises du sujet, avec les notifications activées. Je me sers aussi de l’IA pour résumer un long document ou retrouver une source, mais je vérifie toujours dans la source elle-même.',
   ],
   en: [
     'I start from primary sources: the bodies that write the standards, the agencies that set the calendars and the operators that publish measurements. The trade press helps me notice something new, not establish it.',
     'Every fact on this page points to a dated source, listed at the bottom. When two sources disagree, I keep the one closest to the origin.',
     'I read these sources again after each important announcement, then I update the page and change the date at the top.',
+    'To hear about news, I follow the researchers, bodies and companies of the field on X and LinkedIn, with notifications on. I also use AI to summarise a long document or find a source again, but I always check in the source itself.',
   ],
 }
 

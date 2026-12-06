@@ -220,10 +220,10 @@ export const cv: Cv = {
     {
       id: 'nyxo',
       period: periodOf('nyxo'),
-      title: { fr: 'Nyxo.js, paquet open source', en: 'Nyxo.js, open source package' },
+      title: { fr: 'Nyxo.js, puis Cordbun, open source', en: 'Nyxo.js, then Cordbun, open source' },
       text: {
-        fr: 'Un paquet TypeScript pour écrire des bots Discord, développé pendant plus de deux ans. Le projet est arrêté. C’est là que je me suis formé.',
-        en: 'A TypeScript package for writing Discord bots, developed for more than two years. The project is discontinued. This is where I learned.',
+        fr: 'Un paquet TypeScript pour écrire des bots Discord, développé pendant plus de deux ans, renommé pour Bun, puis arrêté. C’est là que je me suis formé.',
+        en: 'A TypeScript package for writing Discord bots, developed for more than two years, renamed for Bun, then stopped. This is where I learned.',
       },
     },
     {

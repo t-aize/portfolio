@@ -106,6 +106,8 @@ export const fr = {
       cd: 'Ouvrir le boîtier : {title}, {artist}',
     },
     view: 'Voir sur Apple Music',
+    /** Printed beside the kind and the year of Tom's favourite record. */
+    favourite: 'Coup de cœur',
     /** Credit under each record. `{line}` is the copyright line published with the release. */
     credit: 'Pochette : {line}',
     rights:

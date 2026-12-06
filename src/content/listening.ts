@@ -48,6 +48,11 @@ export interface Release {
   readonly appleId: number
   /** A sentence of Tom's about the music. It talks about listening, never about owning. */
   readonly note: Localized
+  /**
+   * Tom's favourite. One record at most: it wears a sticker on its case, the way a Japanese
+   * pressing carries one on its shrink-wrap, and "Coup de cœur" is printed with its details.
+   */
+  readonly favourite?: true
   /** The label that released it, as it is written on the release. */
   readonly label: string
   /** Day of first release, `YYYY-MM-DD`. */
@@ -71,8 +76,7 @@ export interface Release {
  * Adding a record takes one entry here (find the `appleId` in the release's Apple Music URL)
  * and one run of `bun run covers:fetch`. The format, the cover and the link follow.
  *
- * TODO(tom): the notes were drafted for you: rewrite them in your own words. The facts are
- * sourced one by one: correct any you know better.
+ * The notes are Tom's own words (December 2026). The facts are sourced one by one.
  */
 export const releases: readonly Release[] = [
   {
@@ -105,9 +109,10 @@ export const releases: readonly Release[] = [
     kind: 'single',
     appleId: 1877617252,
     note: {
-      fr: 'Celui que j’écoute en travaillant.',
-      en: 'The one I listen to while I work.',
+      fr: 'Mon coup de cœur. C’est celui que j’écoute quand je travaille.',
+      en: 'My favourite. It is the one I listen to when I work.',
     },
+    favourite: true,
     label: 'Inaka Disco',
     released: '2026-03-04',
     // Source: Apple Music (date, label); dancingvinyl.com/release/1771841903/milk-talk-medusa (the duo).
@@ -125,8 +130,8 @@ export const releases: readonly Release[] = [
     kind: 'single',
     appleId: 6788689944,
     note: {
-      fr: 'Le même duo, quelques mois plus tard.',
-      en: 'The same duo, a few months later.',
+      fr: 'Le même duo, et un morceau que je réécoute souvent. Je l’aime beaucoup aussi.',
+      en: 'The same duo, and a track I come back to often. I love it too.',
     },
     label: 'Inaka Disco',
     released: '2026-08-05',
@@ -145,8 +150,8 @@ export const releases: readonly Release[] = [
     kind: 'album',
     appleId: 1536908399,
     note: {
-      fr: 'Le seul album que je cite par son nom.',
-      en: 'The one album I mention by name.',
+      fr: 'Le seul album que je cite par son nom, parce qu’il est vraiment bien, du premier au dernier titre.',
+      en: 'The one album I mention by name, because it is really good, from the first track to the last.',
     },
     label: 'RCA',
     released: '1977-03-25',
@@ -167,8 +172,8 @@ export const releases: readonly Release[] = [
     kind: 'single',
     appleId: 6826369313,
     note: {
-      fr: 'Tiré de Cyberpunk: Edgerunners 2.',
-      en: 'From Cyberpunk: Edgerunners 2.',
+      fr: 'Celui qu’on ne trouve qu’en ouvrant tous les autres.',
+      en: 'The one you only find by opening all the others.',
     },
     label: 'Milan Records',
     released: '2026-10-20',

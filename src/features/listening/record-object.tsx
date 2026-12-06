@@ -179,6 +179,7 @@ function CompactDisc({ release, kindLabel, note, credit, cover, etching }: Parts
             ) : null}
             <span className="obi-year print-caps">{release.year}</span>
           </span>
+          {release.favourite ? <HypeSticker /> : null}
         </span>
         <span className="cd-lid-edge" data-side="top" />
         <span className="cd-lid-edge" data-side="bottom" />
@@ -232,6 +233,7 @@ function Vinyl({ release, kindLabel, note, credit, cover, etching }: PartsProps)
 
       <span className="lp-front">
         <Artwork cover={cover} />
+        {release.favourite ? <HypeSticker /> : null}
       </span>
     </>
   )
@@ -340,6 +342,36 @@ function OfficialName({ original, fallback, title = false }: OfficialNameProps) 
       className={title ? 'obi-title' : undefined}
     >
       {original ?? fallback}
+    </span>
+  )
+}
+
+interface StarIconProps {
+  readonly className?: string
+}
+
+/** A five-pointed star, drawn rather than typed: a glyph would change with the font. */
+export function StarIcon({ className }: StarIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        fill="currentColor"
+        d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"
+      />
+    </svg>
+  )
+}
+
+/**
+ * The sticker of the favourite record. Japanese releases often carry a round sticker on the
+ * shrink-wrap (a "hype sticker") that says why this one matters; here it is a star, on the
+ * plastic of the case, above the artwork and never on it. It turns a little under the pointer
+ * (`.hype-sticker` in design/objects.css). The words are in the text beside the object.
+ */
+function HypeSticker() {
+  return (
+    <span className="hype-sticker">
+      <StarIcon className="hype-sticker-star" />
     </span>
   )
 }

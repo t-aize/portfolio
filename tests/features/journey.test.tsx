@@ -165,7 +165,7 @@ describe('<Shelf>', () => {
     expect(cd?.querySelector('.cd-note-in')).toHaveTextContent(
       shelfReleases[0]?.note.en ?? 'missing',
     )
-    expect(vinyl?.querySelector('.lp-card')).toHaveTextContent('The one album I mention by name.')
+    expect(vinyl?.querySelector('.lp-card')).toHaveTextContent('The one album I mention by name')
     expect(vinyl?.querySelector('.lp-label')).toHaveTextContent('TWILIGHT ZONE')
   })
 
@@ -192,14 +192,18 @@ describe('<Shelf>', () => {
     }
   })
 
-  test('the artwork is the only image of an object, and nothing is drawn over it but light', async () => {
+  test('the artwork is the only image of an object, and only the favourite wears a sticker', async () => {
     const { container } = await renderAt('/', <Shelf />)
     for (const object of container.querySelectorAll('.object')) {
       expect(object.querySelectorAll('img')).toHaveLength(1)
       const front = object.querySelector('img')?.parentElement
-      // The band is the one sibling of the artwork: it sits on the hinge, beside the image.
-      expect(front?.querySelectorAll(':scope > span:not(.obi)')).toHaveLength(0)
+      // The band sits on the hinge, beside the image. The sticker of the favourite is stuck on
+      // the plastic, in a corner. Nothing else is laid over the artwork.
+      expect(front?.querySelectorAll(':scope > span:not(.obi, .hype-sticker)')).toHaveLength(0)
     }
+    const stickers = container.querySelectorAll('.hype-sticker')
+    expect(stickers).toHaveLength(shelfReleases.filter((release) => release.favourite).length)
+    expect(stickers).toHaveLength(1)
   })
 
   test('official Japanese titles are marked as Japanese and stay readable', async () => {

@@ -76,8 +76,11 @@ export default defineConfig(({ mode }) => {
       // Output syntax: Vite default `baseline-widely-available` (TypeScript checks against ES2025,
       // but the shipped code stays compatible with every browser of the last ~2.5 years).
       target: 'baseline-widely-available',
-      // The repository is public: shipping source maps costs nothing and helps debugging.
-      sourcemap: true,
+      // No source maps in production. The Content Security Policy allows no connection at all
+      // (`connect-src 'none'`, scripts/csp.ts), so the browser's developer tools could not
+      // fetch them anyway and would print one blocked request per file. The code is public on
+      // GitHub, which is where to read it. Development keeps its maps.
+      sourcemap: false,
       reportCompressedSize: true,
       chunkSizeWarningLimit: 500,
     },
