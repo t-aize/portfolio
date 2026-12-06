@@ -16,10 +16,10 @@ import { site } from './site.ts'
 
 /**
  * Locale-free paths of the fixed pages. The home page is the whole journey (cover, catalogue,
- * notes, listening, contact). Three pages live apart from it: the technology watch, the
- * colophon and the legal notice.
+ * notes, listening, contact). Four pages live apart from it: the technology watch, the CV,
+ * the colophon and the legal notice.
  */
-export const STATIC_PATHS = ['/', '/veille', '/colophon', '/mentions-legales'] as const
+export const STATIC_PATHS = ['/', '/veille', '/cv', '/colophon', '/mentions-legales'] as const
 
 /** Locale-free path of a project page. */
 export function projectPath(slug: string): string {

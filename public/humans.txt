@@ -1,6 +1,9 @@
 /* WHO */
 Written, designed and built by: Tom B.
-Find me: https://github.com/t-aize
+Write to me: https://thisistom.dev/#contact
+GitHub: https://github.com/t-aize
+LinkedIn: https://www.linkedin.com/in/tom-bialecki-464a65270/
+CV: https://thisistom.dev/cv
 
 /* THANKS */
 Typefaces: Newsreader (Production Type), Geist Mono (Vercel), Shippori Mincho (FONTDASU)

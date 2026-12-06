@@ -13,6 +13,7 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125ColophonRouteImport } from './routes/{-$locale}/colophon'
+import { Route as Char123LocaleChar125CvRouteImport } from './routes/{-$locale}/cv'
 import { Route as Char123LocaleChar125MentionsLegalesRouteImport } from './routes/{-$locale}/mentions-legales'
 import { Route as Char123LocaleChar125VeilleRouteImport } from './routes/{-$locale}/veille'
 import { Route as Char123LocaleChar125CatalogueSlugRouteImport } from './routes/{-$locale}/catalogue/$slug'
@@ -40,6 +41,11 @@ const Char123LocaleChar125ColophonRoute =
     path: '/colophon',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125CvRoute = Char123LocaleChar125CvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
+  getParentRoute: () => Char123LocaleChar125RouteRoute,
+} as any)
 const Char123LocaleChar125MentionsLegalesRoute =
   Char123LocaleChar125MentionsLegalesRouteImport.update({
     id: '/mentions-legales',
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/404': typeof R404Route
   '/{-$locale}/colophon': typeof Char123LocaleChar125ColophonRoute
+  '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
   '/{-$locale}/mentions-legales': typeof Char123LocaleChar125MentionsLegalesRoute
   '/{-$locale}/veille': typeof Char123LocaleChar125VeilleRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/{-$locale}/colophon': typeof Char123LocaleChar125ColophonRoute
+  '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
   '/{-$locale}/mentions-legales': typeof Char123LocaleChar125MentionsLegalesRoute
   '/{-$locale}/veille': typeof Char123LocaleChar125VeilleRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
@@ -81,6 +89,7 @@ export interface FileRoutesById {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/404': typeof R404Route
   '/{-$locale}/colophon': typeof Char123LocaleChar125ColophonRoute
+  '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
   '/{-$locale}/mentions-legales': typeof Char123LocaleChar125MentionsLegalesRoute
   '/{-$locale}/veille': typeof Char123LocaleChar125VeilleRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
@@ -92,6 +101,7 @@ export interface FileRouteTypes {
     | '/{-$locale}'
     | '/404'
     | '/{-$locale}/colophon'
+    | '/{-$locale}/cv'
     | '/{-$locale}/mentions-legales'
     | '/{-$locale}/veille'
     | '/{-$locale}/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
   to:
     | '/404'
     | '/{-$locale}/colophon'
+    | '/{-$locale}/cv'
     | '/{-$locale}/mentions-legales'
     | '/{-$locale}/veille'
     | '/{-$locale}'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/{-$locale}'
     | '/404'
     | '/{-$locale}/colophon'
+    | '/{-$locale}/cv'
     | '/{-$locale}/mentions-legales'
     | '/{-$locale}/veille'
     | '/{-$locale}/'
@@ -150,6 +162,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125ColophonRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/cv': {
+      id: '/{-$locale}/cv'
+      path: '/cv'
+      fullPath: '/{-$locale}/cv'
+      preLoaderRoute: typeof Char123LocaleChar125CvRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
     '/{-$locale}/mentions-legales': {
       id: '/{-$locale}/mentions-legales'
       path: '/mentions-legales'
@@ -176,6 +195,7 @@ declare module '@tanstack/react-router' {
 
 interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125ColophonRoute: typeof Char123LocaleChar125ColophonRoute
+  Char123LocaleChar125CvRoute: typeof Char123LocaleChar125CvRoute
   Char123LocaleChar125MentionsLegalesRoute: typeof Char123LocaleChar125MentionsLegalesRoute
   Char123LocaleChar125VeilleRoute: typeof Char123LocaleChar125VeilleRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
@@ -185,6 +205,7 @@ interface Char123LocaleChar125RouteRouteChildren {
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
   {
     Char123LocaleChar125ColophonRoute: Char123LocaleChar125ColophonRoute,
+    Char123LocaleChar125CvRoute: Char123LocaleChar125CvRoute,
     Char123LocaleChar125MentionsLegalesRoute:
       Char123LocaleChar125MentionsLegalesRoute,
     Char123LocaleChar125VeilleRoute: Char123LocaleChar125VeilleRoute,

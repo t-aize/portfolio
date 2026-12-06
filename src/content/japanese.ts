@@ -4,7 +4,7 @@
  * Why one file: the author is a beginner in Japanese and nobody has proofread these yet. Keeping
  * the whole vocabulary here makes a future review a five-minute job, and it is also the input of
  * `scripts/subset-fonts.ts`, which ships only the glyphs listed below (a few kilobytes instead
- * of a 1.4 MB font).
+ * of a 1.4 MB font). The list of those glyphs is computed in `japanese-characters.ts`.
  *
  * Rules for this file:
  * - Only standard, unambiguous words. No sentence, no wordplay, nothing "translated".
@@ -12,7 +12,6 @@
  *   carries information on its own, which is why components hide it from assistive technology.
  * - After any change, run `bun run fonts:subset`. A test fails if the font is out of date.
  */
-import { listeningCharacters } from './listening.ts'
 import type { JapaneseTerm } from './schema'
 
 export const japanese = {
@@ -47,18 +46,3 @@ export const japanese = {
 } as const satisfies Record<string, JapaneseTerm>
 
 export type JapaneseKey = keyof typeof japanese
-
-/**
- * Every distinct character the Japanese font must contain, sorted: the vocabulary above (Latin
- * letters of "A面" included, so the whole word is set in one typeface) and the official
- * Japanese titles and names of the records on the listening shelf. Those are proper nouns
- * copied from the releases, not words written for this site.
- */
-export function japaneseCharacters(): string[] {
-  const characters = new Set<string>()
-  for (const term of Object.values(japanese)) {
-    for (const character of term.text) characters.add(character)
-  }
-  for (const character of listeningCharacters()) characters.add(character)
-  return [...characters].toSorted()
-}

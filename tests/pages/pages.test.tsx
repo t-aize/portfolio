@@ -5,6 +5,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { screen, within } from '@testing-library/react'
 
+import { site } from '#/content/site'
 import { sources } from '#/content/veille'
 import { LinerNotes } from '#/features/liner-notes/liner-notes'
 import { LegalPage } from '#/pages/legal'
@@ -86,15 +87,16 @@ describe('<LegalPage>', () => {
     expect(screen.getByText(/Vercel Inc\./u)).toBeInTheDocument()
   })
 
-  test('prints no e-mail address and no family name: contact goes through GitHub', async () => {
+  test('gives an address to write to, signs with an initial and prints no postal address', async () => {
     const { container } = await renderAt('/en/mentions-legales', <LegalPage />)
 
-    expect(container.textContent).not.toContain('@')
-    expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
-    expect(screen.getByRole('link', { name: /github\.com/u })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: site.email })).toHaveAttribute(
       'href',
-      'https://github.com/t-aize',
+      `mailto:${site.email}`,
     )
+    expect(container.textContent).toContain('Tom B.')
+    expect(container.textContent).not.toContain('Bialecki,')
+    expect(container.textContent).toContain('does not print his home address')
   })
 })
 

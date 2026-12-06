@@ -191,7 +191,7 @@ describe('one site on both sides', () => {
     expect(rows[0]).toHaveTextContent('ODM Monitoring')
   })
 
-  test('the contact section is a sentence and a link, with nothing to operate', async () => {
+  test('the contact section is a sentence and a list of links, with nothing to operate', async () => {
     const { container } = await renderAt('/', <SiteFooter />)
     const contact = container.querySelector('section')
 

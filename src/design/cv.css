@@ -1,0 +1,623 @@
+/*
+ * The CV: one sheet of A4, on screen and on paper, and the window that previews it.
+ *
+ * The same markup (features/cv/cv-sheet.tsx) is shown in three places: on its own page, in
+ * the preview window of the contact section, and in the PDF files printed from that page by
+ * scripts/cv-pdf.ts. It must look the same in all three, at any width. Hence one rule:
+ *
+ *   nothing inside the sheet is sized in pixels or rems.
+ *
+ * The sheet is a size container, and every length inside it is a fraction of its width:
+ * `--u` is a millimetre of paper (the sheet is 210 of them wide) and `--t` a typographic
+ * point (595.28 of them). On paper the sheet is 210mm wide, so `--u` is a real millimetre and
+ * the text has its real size. On a screen the sheet is as wide as it can be and everything
+ * follows, like a photograph of the page.
+ *
+ * A phone is the exception: a page of A4 shrunk to its width cannot be read. Under a certain
+ * width the sheet stops being a picture of the paper and becomes an ordinary column of text
+ * (section 3). Print never takes that path.
+ *
+ * The file is part of what scripts/cv-pdf.ts fingerprints: after a change here, the PDF files
+ * have to be printed again (`bun run cv:pdf`), and a test says so.
+ */
+
+/* ── 1. The paper ─────────────────────────────────────────────────────────────────────────
+ * The CV is always on side A, whatever side the visitor has chosen: it is a document to print
+ * and to hand over, and the day palette is the one drawn for paper. The sheet therefore sets
+ * the colours of side A on itself. They are copied from design/tokens.css, and a test fails
+ * if the two lists ever differ.
+ */
+.cv-sheet {
+  --paper: #f5ecdc;
+  --surface: #ecdfc9;
+  --ink: #221c18;
+  --ink-soft: #564c41;
+  --rule: #cdbb9e;
+  --accent: #9e3019;
+  --wash-a: #f5d9ad;
+  --wash-b: #f2cbb2;
+  --obi: #e6d6bb;
+
+  container: cv / inline-size;
+  inline-size: 100%;
+  max-inline-size: 210mm;
+  margin-inline: auto;
+  color: var(--ink);
+  color-scheme: light;
+  /* The two pools of the living background, at half strength: paper with a little warmth. */
+  background:
+    radial-gradient(
+      120% 80% at 85% 0%,
+      color-mix(in srgb, var(--wash-a) 50%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      110% 70% at 5% 100%,
+      color-mix(in srgb, var(--wash-b) 45%, transparent),
+      transparent 66%
+    ),
+    var(--paper);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent),
+    0 1.5rem 3.5rem -1.5rem rgb(34 28 24 / 0.45);
+  /* A browser drops backgrounds when it prints, unless the page asks to keep them. */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.cv-sheet ::selection {
+  background-color: var(--accent);
+  color: var(--paper);
+}
+
+/* ── 2. The page ──────────────────────────────────────────────────────────────────────────
+ * A band of paper down the left edge, like the spine of the site, then two columns under a
+ * header: what I did on the left, what I know on the right. Dates are set small, in capitals,
+ * at the right end of each line, so the eye finds them in one vertical sweep.
+ */
+.cv-page {
+  --u: calc(100cqw / 210);
+  --t: calc(100cqw / 595.28);
+
+  display: grid;
+  grid-template-columns: calc(var(--u) * 10) 1fr;
+  min-block-size: calc(var(--u) * 297);
+  font-size: calc(var(--t) * 9.6);
+  line-height: 1.42;
+  font-variant-numeric: lining-nums;
+}
+
+.cv-page :where(h1, h2, h3, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+.cv-page :where(ul) {
+  list-style: none;
+}
+
+.cv-page a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: calc(var(--t) * 0.5);
+  text-underline-offset: 0.2em;
+}
+
+/* The small print of the sheet: dates, labels, headings. The site's own, at paper size. */
+.cv-small {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--t) * 6.8);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The band comes after the text in the markup and is placed first by the grid. A PDF is read
+ * by machines too (the software recruiters file applications with), in the order of the
+ * markup: the first words they meet must be the name, not the band.
+ */
+.cv-spine {
+  position: relative;
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-block-end: calc(var(--u) * 10);
+  border-inline-end: calc(var(--u) * 0.2) solid var(--rule);
+  background-color: color-mix(in srgb, var(--obi) 70%, transparent);
+  color: var(--ink-soft);
+}
+
+/*
+ * The line along the band is ordinary horizontal text, turned a quarter around its top right
+ * corner so that it reads upwards. Vertical writing would look the same, but a PDF would then
+ * hold it letter by letter, and whoever copies the text of the file gets a column of letters.
+ */
+.cv-spine-text {
+  position: absolute;
+  inset-block-start: calc(var(--u) * 13);
+  inset-inline-end: 50%;
+  white-space: nowrap;
+  transform: translateX(-0.7em) rotate(-90deg);
+  transform-origin: 100% 0;
+}
+
+.cv-spine-seal {
+  color: var(--accent);
+  font-size: calc(var(--t) * 11);
+  line-height: 1;
+  writing-mode: vertical-rl;
+}
+
+.cv-body {
+  display: flex;
+  grid-area: 1 / 2;
+  flex-direction: column;
+  gap: calc(var(--u) * 7);
+  min-inline-size: 0;
+  padding: calc(var(--u) * 13) calc(var(--u) * 13) calc(var(--u) * 8) calc(var(--u) * 12);
+}
+
+/* The header: the name, what I do, what I am looking for; the ways to reach me beside it. */
+.cv-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(var(--u) * 8);
+  align-items: end;
+}
+
+/*
+ * With a portrait (content/cv.ts says how to add one) the header has three columns, and the
+ * name gives up a little size so that it still fits on one line next to it. Without one, none
+ * of this applies and nothing is drawn: there is no empty frame waiting.
+ */
+.cv-head[data-photo] {
+  grid-template-columns: auto 1fr auto;
+  gap: calc(var(--u) * 6);
+}
+
+.cv-head[data-photo] .cv-name {
+  font-size: calc(var(--t) * 30);
+}
+
+.cv-photo {
+  display: block;
+  align-self: center;
+  inline-size: calc(var(--u) * 22);
+  block-size: calc(var(--u) * 27.5);
+  object-fit: cover;
+  border: calc(var(--u) * 0.2) solid var(--rule);
+}
+
+.cv-name {
+  font-size: calc(var(--t) * 36);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.cv-role {
+  margin-block-start: calc(var(--u) * 3.6);
+  font-size: calc(var(--t) * 12);
+  line-height: 1.3;
+}
+
+.cv-objective {
+  margin-block-start: calc(var(--u) * 1);
+  color: var(--accent);
+  font-size: calc(var(--t) * 12);
+  line-height: 1.3;
+}
+
+.cv-contact {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: calc(var(--u) * 1.3) calc(var(--u) * 3.5);
+  align-items: baseline;
+}
+
+.cv-contact dt {
+  color: var(--ink-soft);
+}
+
+.cv-contact dd {
+  font-size: calc(var(--t) * 9.2);
+  line-height: 1.3;
+}
+
+.cv-profile {
+  max-inline-size: calc(var(--u) * 150);
+  font-size: calc(var(--t) * 11);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.cv-columns {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr calc(var(--u) * 56);
+  gap: calc(var(--u) * 9);
+  align-items: start;
+}
+
+.cv-column {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6.6);
+  min-inline-size: 0;
+}
+
+/* A heading is a line of small print in the accent colour, standing on a hairline. */
+.cv-heading {
+  padding-block-end: calc(var(--u) * 1.3);
+  border-block-end: calc(var(--u) * 0.2) solid var(--rule);
+  color: var(--accent);
+}
+
+.cv-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3.3);
+  margin-block-start: calc(var(--u) * 3);
+}
+
+.cv-entry-head {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cv-entry-title {
+  font-size: calc(var(--t) * 11);
+  font-weight: 560;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.cv-entry-when {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+.cv-entry-stack {
+  margin-block-start: calc(var(--u) * 0.7);
+  color: var(--ink-soft);
+}
+
+.cv-entry-text {
+  margin-block-start: calc(var(--u) * 0.9);
+  text-wrap: pretty;
+}
+
+.cv-entry-link {
+  flex: none;
+  font-size: calc(var(--t) * 9);
+}
+
+/* The side column is set a little smaller: lists, not sentences. */
+.cv-column[data-side] {
+  font-size: calc(var(--t) * 9.1);
+}
+
+.cv-column[data-side] .cv-entry-title {
+  font-size: calc(var(--t) * 10.2);
+}
+
+.cv-fact dt {
+  color: var(--ink-soft);
+}
+
+.cv-fact dd {
+  margin-block-start: calc(var(--u) * 0.7);
+  text-wrap: pretty;
+}
+
+.cv-foot {
+  display: flex;
+  gap: calc(var(--u) * 6);
+  justify-content: space-between;
+  padding-block-start: calc(var(--u) * 2);
+  border-block-start: calc(var(--u) * 0.2) solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.cv-foot a {
+  text-decoration: none;
+}
+
+/* ── 3. On a narrow screen: a column of text ──────────────────────────────────────────────
+ * Below this width a scaled page has letters two millimetres tall. The sheet keeps its paper,
+ * its order and its words, and lets go of the format: fixed, readable sizes, one column, and
+ * the band folded down to a line at the top. Screens only: paper is always wider than this.
+ */
+@media screen {
+  @container cv (inline-size < 36rem) {
+    .cv-page {
+      --u: 0.115rem;
+      --t: 0.105rem;
+
+      grid-template-columns: 1fr;
+      min-block-size: 0;
+    }
+
+    .cv-spine {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: calc(var(--u) * 5) calc(var(--u) * 10);
+      border-inline-end: 0;
+      border-block-end: calc(var(--u) * 0.2) solid var(--rule);
+    }
+
+    .cv-spine-text {
+      position: static;
+      transform: none;
+    }
+
+    .cv-spine-seal {
+      writing-mode: horizontal-tb;
+    }
+
+    .cv-body {
+      grid-area: 2 / 1;
+      gap: calc(var(--u) * 12);
+      padding: calc(var(--u) * 12) calc(var(--u) * 10) calc(var(--u) * 10);
+    }
+
+    .cv-head,
+    .cv-head[data-photo],
+    .cv-columns {
+      grid-template-columns: 1fr;
+    }
+
+    .cv-name {
+      font-size: calc(var(--t) * 24);
+    }
+
+    /* An address is long: its label goes above it, and it keeps the whole line. */
+    .cv-contact {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .cv-contact dd {
+      margin-block-end: calc(var(--u) * 4);
+      overflow-wrap: anywhere;
+    }
+
+    .cv-list {
+      gap: calc(var(--u) * 9);
+      margin-block-start: calc(var(--u) * 6);
+    }
+
+    .cv-entry-head {
+      flex-direction: column-reverse;
+      gap: calc(var(--u) * 0.8);
+    }
+
+    .cv-columns,
+    .cv-column {
+      gap: calc(var(--u) * 12);
+    }
+
+    .cv-foot {
+      flex-direction: column;
+      gap: calc(var(--u) * 1);
+    }
+  }
+}
+
+/* ── 4. The page of the CV, around the sheet ──────────────────────────────────────────────*/
+.cv-screen {
+  padding-block: 2.5rem 4rem;
+}
+
+.cv-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  max-inline-size: 210mm;
+  margin: 0 auto 1.5rem;
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+/* The one filled button of the site: ink on paper, reversed. It says "take the file". */
+.cv-download {
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background-color: var(--ink);
+  color: var(--paper);
+  transition: background-color var(--dur-kyu) var(--ease-kyu);
+
+  &:hover {
+    background-color: var(--accent);
+  }
+}
+
+/* ── 5. The preview window ────────────────────────────────────────────────────────────────
+ * A real modal `<dialog>`: the browser keeps the focus inside, closes it on Escape and gives
+ * the focus back. It covers the screen: a bar with the actions, and under it the sheet, which
+ * scrolls. The page behind is dimmed in its own paper colour and blurred, so the sheet of
+ * side A reads as a lit piece of paper on both sides of the record.
+ */
+.cv-dialog {
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.cv-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.cv-dialog::backdrop {
+  background-color: color-mix(in srgb, var(--paper) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/*
+ * The bar: what this is, what to do with it, and the way out. On a phone the two actions go
+ * under the name, and the way out stays in the corner where a thumb looks for it.
+ */
+.cv-dialog-bar {
+  display: grid;
+  grid-template: 'title close' auto 'actions actions' auto / 1fr auto;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  padding: 0.5rem 1.25rem 0.75rem;
+  border-block-end: 1px solid var(--rule);
+  background-color: var(--surface);
+
+  @media (min-width: 40rem) {
+    grid-template: 'title actions close' auto / 1fr auto auto;
+    padding-block: 0.75rem;
+  }
+}
+
+.cv-dialog-bar > p {
+  grid-area: title;
+}
+
+.cv-dialog-bar > .cv-actions {
+  grid-area: actions;
+}
+
+.cv-dialog-bar > .cv-close {
+  grid-area: close;
+}
+
+.cv-dialog-scroll {
+  padding: 2rem 1.25rem 4rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.cv-close {
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.7rem 0.25rem;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: color var(--dur-kyu) var(--ease-kyu);
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+
+/* While the window is open the page behind does not scroll, and does not jump sideways. */
+:root:has(.cv-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/*
+ * The window opens like the rest of the site moves: the bar comes down, the sheet settles,
+ * on the tempo. Only with motion on (design/boot-script.ts): otherwise it is simply there.
+ */
+:root[data-motion='on'] .cv-dialog[open] .cv-dialog-bar {
+  animation: cv-bar var(--dur-ha) var(--ease-jo) both;
+}
+
+:root[data-motion='on'] .cv-dialog[open] .cv-sheet {
+  animation: cv-settle var(--dur-jo) var(--ease-jo) both;
+}
+
+:root[data-motion='on'] .cv-dialog[open]::backdrop {
+  animation: cv-dim var(--dur-ha) var(--ease-ha) both;
+}
+
+@keyframes cv-bar {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes cv-settle {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes cv-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── 6. On paper ──────────────────────────────────────────────────────────────────────────
+ * Printing the page of the CV gives the sheet and nothing else: no spine, no footer, no
+ * margin added by the browser. The sheet is exactly one page of A4 and whatever would not fit
+ * is cut rather than pushed to a second page: scripts/cv-pdf.ts measures the sheet before it
+ * prints and refuses to write a file if anything overflows.
+ *
+ * The page size belongs to a named page, so that printing any other page of the site keeps
+ * the margins of the browser.
+ */
+@page cv {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  :root:has(.cv-screen) {
+    background: none;
+  }
+
+  :root:has(.cv-screen) body {
+    min-block-size: 0;
+  }
+
+  :root:has(.cv-screen) :is(.spine, .backdrop, .intro, footer, .cv-chrome) {
+    display: none;
+  }
+
+  /* The frame of the site gives the page room on its sides. Paper has its own edges. */
+  :root:has(.cv-screen) :is(body > div, main > div, .cv-screen) {
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cv-screen .cv-sheet {
+    page: cv;
+    inline-size: 210mm;
+    max-inline-size: none;
+    block-size: 297mm;
+    margin: 0;
+    overflow: hidden;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .cv-screen .cv-page {
+    block-size: 297mm;
+    min-block-size: 0;
+  }
+}

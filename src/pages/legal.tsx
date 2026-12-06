@@ -2,18 +2,21 @@
  * The legal notice ("mentions légales").
  *
  * French law asks every site to say who publishes it and who hosts it. A person who publishes
- * a site outside any professional activity may stay anonymous, as long as the host is named
- * and knows who they are: that is the case here, and the page says so with its legal basis.
+ * a site outside any professional activity may keep their details to themselves, as long as
+ * the host is named and knows who they are: that is the case here, and the page says so with
+ * its legal basis.
  *
  * It also says, in plain words, what the site does with personal data (nothing leaves the
- * browser) and whose the album covers are. No address or family name is printed, and none may
- * be added by guessing.
+ * browser) and whose the album covers are, and it gives the address to write to. No postal
+ * address is printed, and none may be added by guessing.
  *
- * TODO(tom): this notice assumes the site is not part of your business. If you use it to find
- * clients as a self-employed developer, the law asks for your full name, an address and your
- * registration number instead. Decide, and rewrite the first section if needed.
+ * TODO(tom): two things to decide.
+ * - The notice signs "Tom B." while the CV, one click away, prints your full name. That is
+ *   allowed, but you may prefer the notice to carry the full name too.
+ * - It assumes the site is not part of your business. If you use it to find clients as a
+ *   self-employed developer, the law asks for your full name, an address and your registration
+ *   number instead. A site that looks for a work-study contract is not that.
  */
-import { ExternalLink } from '#/components/external-link'
 import { PageHeader } from '#/components/headings'
 import { legal, LEGAL_SECTIONS } from '#/content/legal'
 import { site } from '#/content/site'
@@ -45,9 +48,9 @@ export function LegalPage() {
                 ))}
                 {key === 'contact' ? (
                   <p>
-                    <ExternalLink href={site.links.github} className="text-link">
-                      github.com/{site.handle}
-                    </ExternalLink>
+                    <a href={`mailto:${site.email}`} className="text-link">
+                      {site.email}
+                    </a>
                   </p>
                 ) : null}
               </div>

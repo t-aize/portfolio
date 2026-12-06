@@ -29,6 +29,7 @@ export const en: Dictionary = {
     contact: 'Contact',
     colophon: 'Colophon',
     veille: 'Tech watch',
+    cv: 'CV',
     legal: 'Legal notice',
   },
 
@@ -138,7 +139,21 @@ export const en: Dictionary = {
 
   contact: {
     heading: 'Contact',
-    body: 'The record is over. The easiest way to find me is GitHub.',
+    body: 'E-mail is the most direct way to reach me. I am also on LinkedIn and on GitHub.',
+    channels: {
+      email: 'E-mail',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      cv: 'CV',
+    },
+  },
+
+  cv: {
+    title: 'CV',
+    description:
+      'My CV on one page: experience, education, projects and skills. Read it here or download it as a PDF.',
+    preview: 'Preview',
+    previewLabel: 'Preview the CV',
   },
 
   notFound: {

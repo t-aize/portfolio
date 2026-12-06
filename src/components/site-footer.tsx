@@ -3,7 +3,8 @@
  *
  * Contact closes every page rather than having one of its own: wherever a curious visitor ends
  * up, the way to say hello is at the bottom. It is links only, by choice: no form, so no
- * third-party service and nothing to moderate.
+ * third-party service and nothing to moderate. The links themselves are in
+ * `contact-channels.tsx`.
  */
 import { Link } from '@tanstack/react-router'
 
@@ -11,6 +12,7 @@ import { site } from '#/content/site'
 import { useTranslation } from '#/hooks/use-locale'
 import { localeParams } from '#/lib/locale'
 
+import { ContactChannels } from './contact-channels'
 import { ExternalLink } from './external-link'
 import { SectionGloss, SectionHeading } from './headings'
 import { stopId, stopNumber } from './navigation'
@@ -29,28 +31,16 @@ export function SiteFooter() {
         className="relative isolate pt-10 pb-16 lg:pt-14 lg:pb-24"
       >
         <SectionGloss term="contact" />
-        <div className="max-w-[34rem]">
-          <div>
-            <SectionHeading id="contact-heading" number={stopNumber('contact')}>
-              {t.contact.heading}
-            </SectionHeading>
-            <p
-              data-reveal="rise"
-              className="mt-8 max-w-[36ch] text-xl leading-snug lg:text-2xl lg:leading-snug"
-            >
-              {t.contact.body}
-            </p>
-            <p
-              data-reveal="rise"
-              className="mt-8 text-4xl font-[450] tracking-[-0.02em] lg:text-6xl"
-            >
-              {/* TODO(tom): add an e-mail link here once `site.links` has one. */}
-              <ExternalLink href={site.links.github} className="text-link">
-                github.com/{site.handle}
-              </ExternalLink>
-            </p>
-          </div>
-        </div>
+        <SectionHeading id="contact-heading" number={stopNumber('contact')}>
+          {t.contact.heading}
+        </SectionHeading>
+        <p
+          data-reveal="rise"
+          className="mt-8 max-w-[36ch] text-xl leading-snug lg:text-2xl lg:leading-snug"
+        >
+          {t.contact.body}
+        </p>
+        <ContactChannels />
       </section>
 
       <div className="small-print border-rule text-ink-soft flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t py-6">
@@ -64,6 +54,11 @@ export function SiteFooter() {
             <li>
               <Link to="/{-$locale}/veille" params={localeParams(locale)} className={QUIET_LINK}>
                 {t.nav.veille}
+              </Link>
+            </li>
+            <li>
+              <Link to="/{-$locale}/cv" params={localeParams(locale)} className={QUIET_LINK}>
+                {t.nav.cv}
               </Link>
             </li>
             <li>

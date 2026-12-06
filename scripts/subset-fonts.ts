@@ -3,7 +3,7 @@
  *
  * Why: a Japanese typeface holds thousands of glyphs (Shippori Mincho is 1.4 MB as WOFF2) and
  * this site uses about thirty of them. This script reads every Japanese string of the site
- * (`japaneseCharacters()` in `src/content/japanese.ts`), keeps exactly those glyphs, and writes three files next to
+ * (`japaneseCharacters()` in `src/content/japanese-characters.ts`), keeps exactly those glyphs, and writes three files next to
  * the other design assets:
  *
  * - `shippori-mincho-subset.woff2`: the font itself, a few kilobytes.
@@ -23,7 +23,7 @@ import path from 'node:path'
 
 import subsetFont from 'subset-font'
 
-import { japaneseCharacters } from '../src/content/japanese.ts'
+import { japaneseCharacters } from '../src/content/japanese-characters.ts'
 
 /** Medium weight: a mincho set small next to Latin text needs slightly more ink than Regular. */
 const WEIGHT = 500

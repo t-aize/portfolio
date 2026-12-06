@@ -37,7 +37,8 @@
     "analyze": "vite build --mode analyze",
     "fonts:subset": "bun scripts/subset-fonts.ts",
     "covers:fetch": "bun scripts/fetch-covers.ts",
-    "icons": "bun scripts/icons.ts"
+    "icons": "bun scripts/icons.ts",
+    "cv:pdf": "bun run build && bun scripts/cv-pdf.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "5.3.1",

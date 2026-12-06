@@ -3,7 +3,7 @@
  *
  * Almost every component reads the language from the URL or renders a link, so it needs a
  * router around it. This helper builds a small one in memory with the same paths as the site
- * (home, watch, colophon, legal notice, project pages, with the optional locale prefix) and renders the given
+ * (home, watch, CV, colophon, legal notice, project pages, with the optional locale prefix) and renders the given
  * element at its root, whatever the URL: the test chooses the URL, the component reacts to it.
  */
 import {
@@ -30,6 +30,7 @@ const routeTree = rootRoute.addChildren([
     createRoute({ getParentRoute: () => localeRoute, path: '/' }),
     createRoute({ getParentRoute: () => localeRoute, path: 'colophon' }),
     createRoute({ getParentRoute: () => localeRoute, path: 'veille' }),
+    createRoute({ getParentRoute: () => localeRoute, path: 'cv' }),
     createRoute({ getParentRoute: () => localeRoute, path: 'mentions-legales' }),
     createRoute({ getParentRoute: () => localeRoute, path: 'catalogue/$slug' }),
   ]),

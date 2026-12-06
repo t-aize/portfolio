@@ -38,6 +38,7 @@ export const fr = {
     contact: 'Contact',
     colophon: 'Colophon',
     veille: 'Veille',
+    cv: 'CV',
     legal: 'Mentions légales',
   },
 
@@ -158,7 +159,28 @@ export const fr = {
 
   contact: {
     heading: 'Contact',
-    body: 'Le disque est fini. Le plus simple pour me trouver, c’est GitHub.',
+    body: 'Écrivez-moi par e-mail, c’est le plus direct. Je suis aussi sur LinkedIn et sur GitHub.',
+    /** Names of the rows of the contact list. */
+    channels: {
+      email: 'E-mail',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      cv: 'CV',
+    },
+  },
+
+  /**
+   * What the frame of the site says about the CV: the title of its page and the link that
+   * opens its preview. The CV itself, and the words of its window, are in `content/cv.ts`,
+   * which only loads when the CV is shown.
+   */
+  cv: {
+    title: 'CV',
+    description:
+      'Mon CV sur une page : expérience, formation, projets et compétences. À lire ici ou à télécharger en PDF.',
+    /** Visible text of the link that opens the preview, then its full accessible name. */
+    preview: 'Prévisualiser',
+    previewLabel: 'Prévisualiser le CV',
   },
 
   notFound: {

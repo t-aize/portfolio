@@ -9,6 +9,7 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.pdf binary
 
 # Generated files: hide from diffs and language stats.
 bun.lock linguist-generated=true -diff

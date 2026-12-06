@@ -20,6 +20,7 @@ import { Glob } from 'bun'
 import { NotFound } from '#/components/not-found'
 import { SiteFooter } from '#/components/site-footer'
 import { Spine } from '#/components/spine'
+import { cv, cvHeadings, cvInterface } from '#/content/cv'
 import { en } from '#/content/i18n/en'
 import { fr } from '#/content/i18n/fr'
 import { releases } from '#/content/listening'
@@ -28,6 +29,7 @@ import { projects } from '#/content/projects'
 import * as veille from '#/content/veille'
 import { pageTitle } from '#/lib/seo'
 import { ColophonPage } from '#/pages/colophon'
+import { CvPage } from '#/pages/cv'
 import { HomePage } from '#/pages/home'
 import { LegalPage } from '#/pages/legal'
 import { VeillePage } from '#/pages/veille'
@@ -93,7 +95,7 @@ describe('source files', () => {
 describe('content', () => {
   const french = [fr, about.fr, now.fr, nowUpdated.fr]
   const english = [en, about.en, now.en, nowUpdated.en]
-  const shared = [projects, releases, background, veille]
+  const shared = [projects, releases, background, veille, cv, cvHeadings, cvInterface]
 
   test('no dash and no ornament in any string, in either language', () => {
     for (const pattern of [DASHES, ORNAMENTS]) {
@@ -128,6 +130,8 @@ describe('rendered pages', () => {
     ['/en/colophon', <ColophonPage key="colophon" />],
     ['/veille', <VeillePage key="veille" />],
     ['/en/veille', <VeillePage key="veille" />],
+    ['/cv', <CvPage key="cv" />],
+    ['/en/cv', <CvPage key="cv" />],
     ['/mentions-legales', <LegalPage key="legal" />],
     ['/en/mentions-legales', <LegalPage key="legal" />],
     ['/', <NotFound key="404" />],

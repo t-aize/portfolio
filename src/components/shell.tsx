@@ -38,9 +38,10 @@ export function Shell({ children }: ShellProps) {
       {/*
         The spine is pinned to the left edge: the page starts after it. Nothing may widen the
         page sideways (the large signs behind the text reach past their own box), so what
-        sticks out is clipped here, without turning this into a scrolling box.
+        sticks out is clipped here, without turning this into a scrolling box. On paper there
+        is no spine (it is hidden in print), so the page takes its room back.
       */}
-      <div className="overflow-x-clip pl-(--spine)">
+      <div className="overflow-x-clip pl-(--spine) print:pl-0">
         {/* Focused from script only (skip link, route changes): no focus ring on the region. */}
         <main id={MAIN_ID} ref={main} tabIndex={-1} className="outline-none">
           <div className="mx-auto max-w-[100rem] px-5 sm:px-8 lg:px-10">{children}</div>
