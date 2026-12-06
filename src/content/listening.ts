@@ -172,8 +172,8 @@ export const releases: readonly Release[] = [
     kind: 'single',
     appleId: 6826369313,
     note: {
-      fr: 'Celui qu’on ne trouve qu’en ouvrant tous les autres.',
-      en: 'The one you only find by opening all the others.',
+      fr: 'Hearts burning bright, we’ll find the light',
+      en: 'Hearts burning bright, we’ll find the light',
     },
     label: 'Milan Records',
     released: '2026-10-20',
