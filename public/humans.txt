@@ -1,0 +1,15 @@
+/* WHO */
+Written, designed and built by: Tom B.
+Find me: https://github.com/t-aize
+
+/* THANKS */
+Typefaces: Newsreader (Production Type), Geist Mono (Vercel), Shippori Mincho (FONTDASU)
+Music: the artists and labels of the releases shown in the Listening section
+Artwork: the official covers, credited one by one on the page
+
+/* SITE */
+Languages: French, English
+Made with: TanStack Start, React, Tailwind CSS, TypeScript, Bun
+Source: https://github.com/t-aize/portfolio
+Trackers: none
+Things to find: a few. Open the records.

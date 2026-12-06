@@ -1,0 +1,18 @@
+/*
+ * Global stylesheet. It only orders the layers of the design system:
+ *
+ *   fonts   the three self-hosted typefaces
+ *   tokens  colour, type and time, and their Tailwind theme
+ *   base    element defaults and a few named utilities
+ *   motion  everything that moves
+ *   objects the 3D records of the listening shelf
+ *
+ * Components are styled with Tailwind utilities in their own files.
+ */
+@import 'tailwindcss';
+@import './design/fonts.css';
+@import './design/tokens.css';
+@import './design/base.css';
+@import './design/motion.css';
+@import './design/objects.css';
+@import './design/discoveries.css';

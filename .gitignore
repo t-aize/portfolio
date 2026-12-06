@@ -1,86 +1,39 @@
-# build output
-dist/
-build/
-.next/
-out/
-
-# generated types
-next-env.d.ts
-*.tsbuildinfo
-
-# dependencies
+# Dependencies
 node_modules/
-.pnpm-store/
 
-# testing / coverage
-coverage/
-*.lcov
-
-# logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.production
-!.env.example
-
-# editor/tooling caches
-.cache/
-.turbo/
-.biome-cache/
-
-# deployment platform artifacts
-.vercel/
-.netlify/
+# Build output
+dist/
+dist-ssr/
+.output/
+.nitro/
+.tanstack/
+.vinxi/
 .wrangler/
 
-# husky (local overrides only, hooks themselves are tracked)
-.husky/_/
+# Tests
+coverage/
 
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
+# Environment
+.env
+.env.*
+!.env.example
+*.local
 
-# Windows
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-*.lnk
+# Logs
+*.log
+logs/
 
-# Linux
-*~
-.directory
-
-# Claude Code skill-management artifacts, not project content
-skills-lock.json
-.claude/
-
-# editors
+# Editors & OS
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.history/
-# .vscode/ and .zed/ are intentionally tracked (shared team config),
-# only machine-local overrides are ignored below
 .vscode/*
-!.vscode/settings.json
 !.vscode/extensions.json
-!.vscode/launch.json
-!.vscode/tasks.json
-.zed/*
-!.zed/settings.json
-!.zed/tasks.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# Misc
+__unconfig*
+*.tsbuildinfo
+
+# Local AI tooling
+.claude/

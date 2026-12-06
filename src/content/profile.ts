@@ -1,0 +1,106 @@
+/**
+ * The liner notes: who Tom is, and what he is doing now.
+ *
+ * Voice: first person, short sentences, no superlatives. The facts come from Tom's own answers
+ * (born in 2007, BTS SIO SLAM student, TypeScript for about seven years, Scratch in CM2, serious
+ * since 5e, self-employed, building WYCK). Ages are written instead of an age in years so the
+ * page does not go stale on his next birthday.
+ *
+ * TODO(tom): this copy was drafted for you. Read it once and correct anything that does not
+ * sound like you.
+ */
+import type { Localized } from '#/lib/locale'
+
+/** The about text, one string per paragraph. */
+export const about: Localized<readonly string[]> = {
+  fr: [
+    'J’ai commencé avec Scratch, en CM2. J’avais une dizaine d’années et je voulais comprendre pourquoi les choses bougeaient à l’écran.',
+    'En cinquième, c’est devenu sérieux, et je n’ai pas arrêté depuis. TypeScript est resté ma langue principale depuis sept ans, de Next.js et NestJS à Elysia et Effect. Quand le problème le demande, j’écris aussi du Rust, du C, et un peu de PHP, de Python et de Dart.',
+    'Aujourd’hui je prépare un BTS SIO, option SLAM. À côté, je suis auto-entrepreneur et je construis WYCK, un terminal de trading natif. Ensuite, je vise l’ingénierie logicielle, avec la cybersécurité au cœur du travail.',
+    'Je suis quelqu’un de calme et je préfère faire peu de choses, mais bien. J’écoute énormément de musique japonaise, de la city pop des années 80 à ce qui sort cette semaine. Ça se voit un peu ici.',
+  ],
+  en: [
+    'I started with Scratch, in my last year of primary school. I was about ten and I wanted to understand why things moved on the screen.',
+    'Two years later it became serious, and I have not stopped since. TypeScript has stayed my main language for seven years, from Next.js and NestJS to Elysia and Effect. When the problem asks for it, I also write Rust, C, and some PHP, Python and Dart.',
+    'Today I am studying for a BTS SIO, a French two-year software diploma, on the SLAM track. On the side, I am self-employed and I am building WYCK, a native trading terminal. Next, I am aiming for software engineering, with security at the centre of the work.',
+    'I am a calm person and I would rather make few things, but well. I listen to a lot of Japanese music, from eighties city pop to whatever came out this week. It shows a little here.',
+  ],
+}
+
+/**
+ * The "now" list: a handful of present-tense lines, to be rewritten every few months.
+ * `nowUpdated` is shown under the list so a stale page is at least honestly dated.
+ */
+export const now: Localized<readonly string[]> = {
+  fr: [
+    'Je construis WYCK.',
+    'Je prépare mon BTS SIO, option SLAM.',
+    'J’apprends le japonais. Je débute.',
+    'Je suis ouvert à une alternance, en développement ou en sécurité.',
+  ],
+  en: [
+    'I am building WYCK.',
+    'I am studying for my BTS SIO, SLAM track.',
+    'I am learning Japanese. I am a beginner.',
+    'I am open to a work-study position, in software or in security.',
+  ],
+}
+
+export const nowUpdated: Localized = {
+  fr: 'Mis à jour en décembre 2026.',
+  en: 'Updated in December 2026.',
+}
+
+/** One line of the background: when, what, and a sentence about it. */
+export interface PathEntry {
+  readonly id: string
+  readonly period: Localized
+  readonly title: Localized
+  readonly text: Localized
+}
+
+/**
+ * The background, oldest first: the four experiences listed on the previous version of this
+ * site (September 2026), in the same words where they still hold. Periods are written with
+ * words, so no dash is needed between two years.
+ *
+ * TODO(tom): check the dates and say if one of these should go.
+ */
+export const path: readonly PathEntry[] = [
+  {
+    id: 'town-hall',
+    period: { fr: '2023', en: '2023' },
+    title: { fr: 'Support informatique', en: 'IT support' },
+    text: {
+      fr: 'Stage en mairie : maintenance du matériel, administration du réseau, support de premier niveau.',
+      en: 'Internship at a town hall: hardware maintenance, network administration, first-level support.',
+    },
+  },
+  {
+    id: 'nyxo',
+    period: { fr: '2023 à 2025', en: '2023 to 2025' },
+    title: { fr: 'Nyxo.js', en: 'Nyxo.js' },
+    text: {
+      fr: 'Un paquet TypeScript open source pour écrire des bots Discord. Il est arrêté, mais c’est là que je me suis vraiment formé, pendant plus de deux ans.',
+      en: 'An open source TypeScript package for writing Discord bots. It is discontinued, but this is where I really learned, for more than two years.',
+    },
+  },
+  {
+    id: 'alstom',
+    period: { fr: 'Juin et juillet 2026', en: 'June and July 2026' },
+    title: { fr: 'Stage de développeur, Alstom', en: 'Developer internship, Alstom' },
+    text: {
+      fr: 'Refonte d’un outil de supervision du réseau d’un site industriel, puis assistance technique.',
+      en: 'Rebuilt a network monitoring tool for an industrial site, then technical assistance.',
+    },
+  },
+  {
+    id: 'freelance',
+    period: { fr: 'En cours', en: 'Ongoing' },
+    title: { fr: 'Développement en indépendant', en: 'Freelance development' },
+    text: {
+      fr: 'Des sites web complets pour des clients, sous mon statut d’auto-entrepreneur.',
+      en: 'Full websites for clients, as a self-employed developer.',
+    },
+  },
+]

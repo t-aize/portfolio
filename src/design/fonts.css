@@ -1,0 +1,15 @@
+/*
+ * Typefaces. All three are self-hosted (no request leaves the site) and under the SIL Open
+ * Font License 1.1.
+ *
+ * - Newsreader (Production Type): variable weight, roman and italic. Fontsource splits it by
+ *   script with `unicode-range`, so a French or English page downloads the Latin file only.
+ *   The roman Latin file is preloaded in routes/__root.tsx; the italic loads when first used.
+ * - Geist Mono (Vercel): variable weight, for catalogue numbers, years and track numbers.
+ * - Shippori Mincho (FONTDASU): a subset of a few kilobytes built by scripts/subset-fonts.ts
+ *   from the strings of content/japanese.ts.
+ */
+@import '@fontsource-variable/newsreader/wght.css';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import './fonts/shippori-mincho-subset.css';

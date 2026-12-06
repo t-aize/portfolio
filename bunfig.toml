@@ -1,0 +1,42 @@
+# Bun configuration — https://bun.com/docs/runtime/bunfig
+
+[install]
+# Pin exact versions in package.json; upgrades go through `bun run deps:update` (taze).
+exact = true
+
+[test]
+preload = ["./tests/happydom.ts", "./tests/setup.ts"]
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "coverage"
+
+[fmt]
+printWidth = 100
+semi = false
+singleQuote = true
+trailingComma = "all"
+sortImports = true
+sortPackageJson = true
+sortTailwindcss = true
+ignorePatterns = ["src/routeTree.gen.ts", "src/design/fonts/", "bun.lock"]
+
+[lint]
+# Rules that need type information (no-floating-promises, no-misused-promises, ...).
+typeAware = true
+ignorePatterns = ["src/routeTree.gen.ts", "dist/", ".output/", "coverage/"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "warn"
+perf = "warn"
+
+[lint.rules]
+"eqeqeq" = ["error", "smart"]
+"no-console" = ["warn", { allow = ["warn", "error"] }]
+"prefer-const" = "error"
+"unicorn/prefer-node-protocol" = "error"
+"@typescript-eslint/consistent-type-imports" = "error"
+"@typescript-eslint/no-floating-promises" = "error"
+"jsx-a11y/alt-text" = "error"
+"jsx-a11y/anchor-is-valid" = "error"
+"jsx-a11y/no-autofocus" = "warn"

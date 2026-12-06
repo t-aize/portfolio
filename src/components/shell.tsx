@@ -1,0 +1,52 @@
+/**
+ * The frame every page sits in.
+ *
+ * Back to front: the living background, the page (main region and footer), the spine, and for
+ * the first seconds of a visit the intro sheet. There is no header: the spine on the left edge
+ * is the navigation.
+ *
+ * The shell also owns the one piece of behaviour that belongs to the frame rather than to a
+ * page: after a client-side navigation, focus moves to the main region (`useRouteFocus`), so
+ * keyboard and screen-reader users land in the new content.
+ */
+import { type ReactNode, useRef } from 'react'
+
+import { Backdrop } from '#/features/backdrop/backdrop'
+import { Intro } from '#/features/intro/intro'
+import { useReveals } from '#/hooks/use-reveals'
+import { useRouteFocus } from '#/hooks/use-route-focus'
+
+import { SiteFooter } from './site-footer'
+import { MAIN_ID, SkipLink } from './skip-link'
+import { Spine } from './spine'
+
+interface ShellProps {
+  readonly children: ReactNode
+}
+
+export function Shell({ children }: ShellProps) {
+  const main = useRef<HTMLElement>(null)
+  useRouteFocus(main)
+  useReveals()
+
+  return (
+    <>
+      <SkipLink />
+      <Intro />
+      <Backdrop />
+      <Spine />
+      {/*
+        The spine is pinned to the left edge: the page starts after it. Nothing may widen the
+        page sideways (the large signs behind the text reach past their own box), so what
+        sticks out is clipped here, without turning this into a scrolling box.
+      */}
+      <div className="overflow-x-clip pl-(--spine)">
+        {/* Focused from script only (skip link, route changes): no focus ring on the region. */}
+        <main id={MAIN_ID} ref={main} tabIndex={-1} className="outline-none">
+          <div className="mx-auto max-w-[100rem] px-5 sm:px-8 lg:px-10">{children}</div>
+        </main>
+        <SiteFooter />
+      </div>
+    </>
+  )
+}

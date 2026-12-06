@@ -1,0 +1,1054 @@
+/*
+ * The records of the listening shelf, as physical objects.
+ *
+ * Why CSS 3D transforms and not a WebGL scene: each object is a few dozen rectangles and two
+ * circles. With `perspective` and `preserve-3d` the browser's compositor does everything a 3D
+ * library would, the cover stays a real <img>, the object stays a real <button>, and the cost
+ * in JavaScript is zero. A 3D library would weigh more than the rest of the site.
+ *
+ * Two objects, chosen by the year of the release (see `formatOf` in content/listening.ts):
+ * - a compact disc: a jewel case with its four walls, a paper band (obi) folded around the
+ *   hinge, a lid that swings open, a disc that lifts out of its tray, and a folded note that
+ *   was lying under the disc;
+ * - a vinyl record: a cardboard sleeve with its edges, a paper inner sleeve, a record that
+ *   rolls out to the right, and a card that slips out after it.
+ *
+ * How depth is built. Every part is a flat element placed in the space of `.object-body`:
+ * `translateZ` stacks the layers from the back of the object (0) to its front (`--t`, the
+ * thickness), and the walls are strips rotated a quarter turn around the edge they share with
+ * the back. Parts are at least a pixel and a half apart: closer than that, two planes seen at
+ * a steep angle flicker through each other.
+ *
+ * How opening is sequenced. A part never moves through another one: the lid has to be out of
+ * the way before the disc lifts, and the disc has to be above the wall before it slides. Each
+ * part therefore has one transition and two delays, one per direction. The delay written on
+ * the part itself is used when closing, the one under `[data-open]` when opening. Because they
+ * are transitions, not keyframes, a press in the middle of the movement turns every part
+ * around from where it is.
+ *
+ * State comes from two places:
+ * - `data-open` on the surrounding `.release` (React state in features/listening);
+ * - the tilt, set from the pointer position by features/listening/tilt.ts: `--rx` / `--ry` in
+ *   degrees, added to a resting angle so the objects always show an edge, and the same lean
+ *   as plain numbers from -1 to 1, `--tx` / `--ty`, for everything that is not an angle.
+ *
+ * How they catch the light. A volume reads as one because its faces are not lit alike and
+ * because the light moves when it turns. So: every wall has its own shade, which brightens or
+ * darkens with the lean; a band of reflection crosses the plastic and the cardboard as the
+ * object turns; the wedges of light on the discs rotate; and the shadow on the page slides the
+ * other way. The discs and the lid are slabs, a few layers thick, never a single plane.
+ *
+ * The cover image itself is never filtered, cropped or recoloured: reflections are separate
+ * layers above it, and the band sits on the hinge of the case, beside the artwork. The band,
+ * the print on the disc, the labels and the papers are drawn for this site (`--tint` is the
+ * colour given to each record by features/listening/record-object.tsx).
+ */
+
+.object {
+  /* Side of the square cover. Everything else is derived from it, type included. */
+  --s: clamp(9rem, 44vw, 15rem);
+  --rx: 0deg;
+  --ry: 0deg;
+  --tx: 0;
+  --ty: 0;
+  /* Seen a little from above and from the left: the top edge and the spine are visible. */
+  --rest-x: -7deg;
+  --rest-y: 15deg;
+  --tint: #ad3a21;
+  --paper-stock: #f4ecdb;
+  --paper-ink: #2a231e;
+
+  position: relative;
+  display: block;
+  inline-size: calc(var(--s) * 1.66);
+  block-size: var(--s);
+  /* A long lens: the open lid comes far towards the viewer and must not balloon. */
+  perspective: 100rem;
+  /* The print on the objects is set in ems of this: it scales with the object. */
+  font-size: calc(var(--s) * 0.04);
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+}
+
+/*
+ * Three compact discs side by side (features/listening/shelf.tsx). Each has a third of the
+ * page, so the case is sized for its open state to fit there: the lid leaning out on the left,
+ * the disc slid out on the right. The case steps further aside than in a row of its own, far
+ * enough for the lid of the first one to stay clear of the spine of the site.
+ */
+@media (width >= 80rem) {
+  [data-shelf='row'] .object {
+    --s: clamp(11rem, calc((100vw - 14rem) / 5.6), 15rem);
+  }
+
+  [data-shelf='row'] [data-open] .object[data-format='cd'] .object-body {
+    translate: calc(var(--s) * 0.34) 0;
+  }
+}
+
+/* With the keyboard there is no pointer to tilt the object: focus turns it a little instead. */
+.object:focus-visible {
+  --rx: 4deg;
+  --ry: -9deg;
+  --tx: -0.55;
+  --ty: -0.25;
+}
+
+/*
+ * What the object stands on, outside the 3D space: a tight dark contact shadow under its
+ * lower edge and a wide soft one around it. It slides against the lean, as a shadow does when
+ * the thing above it turns under a fixed lamp.
+ */
+.object::before {
+  position: absolute;
+  inset-block-end: -12%;
+  inset-inline: -4% 32%;
+  block-size: 20%;
+  background:
+    radial-gradient(50% 22% at 50% 38%, rgb(0 0 0 / 0.42), transparent),
+    radial-gradient(closest-side, rgb(0 0 0 / 0.26), transparent);
+  translate: calc(var(--tx) * -5%) calc(var(--ty) * -12%);
+  transition: translate var(--dur-kyu) var(--ease-jo);
+  content: '';
+}
+
+.object-body {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--s);
+  transform: rotateX(calc(var(--rest-x) + var(--rx))) rotateY(calc(var(--rest-y) + var(--ry)));
+  transform-style: preserve-3d;
+  transition:
+    transform var(--dur-kyu) var(--ease-jo),
+    translate var(--dur-ha) var(--ease-ha);
+}
+
+/* `:where` keeps this reset weaker than any class below. */
+.object-body :where(span) {
+  position: absolute;
+  display: block;
+}
+
+.object img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The small print of the objects: what a pressing plant sets in capitals. */
+.object .print-caps {
+  font-family: var(--font-mono);
+  font-size: calc(0.82em * var(--fit, 1));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/*
+ * Fitted print. Names come in every length and the places they are printed on are small, so
+ * each printed text carries `--fit`, the scale at which it fits its area, and `--lines`, the
+ * number of lines that area takes (both from features/listening/print-fit.ts). Every type
+ * size of the objects is multiplied by `--fit`. The clamp is only a safety: should a text
+ * still be too long, it ends cleanly instead of running over an edge or under a fold.
+ */
+.object .fit {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  line-clamp: var(--lines);
+  text-wrap: balance;
+}
+
+/* ── Walls ────────────────────────────────────────────────────────────────────────────────
+ * A wall is a strip as deep as the object is thick, lying on the back along one edge and
+ * turned a quarter turn around that edge, so it stands up towards the viewer.
+ *
+ * Physical properties (top, left, width) on purpose, here and for the band further down: these
+ * boxes are geometry, and some of them set their text vertically, which would turn the logical
+ * properties a quarter turn with it.
+ */
+.wall[data-side='top'] {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--t);
+  transform: rotateX(90deg);
+  transform-origin: top;
+}
+
+.wall[data-side='bottom'] {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--t);
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+}
+
+.wall[data-side='left'] {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--t);
+  transform: rotateY(-90deg);
+  transform-origin: left;
+}
+
+.wall[data-side='right'] {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--t);
+  transform: rotateY(90deg);
+  transform-origin: right;
+}
+
+/* ── Compact disc ─────────────────────────────────────────────────────────────────────────
+ * Back to front: the floor of the case (0), the tray, the folded note, the disc, and the lid
+ * at the full thickness. A jewel case is wider than its booklet: the hinge takes a strip on
+ * the left, and that strip is where the paper band is folded.
+ */
+.object[data-format='cd'] .object-body {
+  --hinge: calc(var(--s) * 0.115);
+  --t: max(calc(var(--s) * 0.08), 14px);
+  /* The lid is a slab of plastic this thick; the walls of the base stop under it. */
+  --lid: 2.5px;
+
+  inline-size: calc(var(--s) + var(--hinge));
+}
+
+/* An open lid leans out to the left of its hinge: the case steps aside to leave it room. */
+[data-open] .object[data-format='cd'] .object-body {
+  translate: calc(var(--s) * 0.14) 0;
+}
+
+.cd-floor {
+  inset: 0;
+  border-radius: 2px;
+  background-color: #17141a;
+}
+
+.cd-wall {
+  background: linear-gradient(180deg, #e2dfdd, #b4b0b3);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+  transition: filter var(--dur-kyu) var(--ease-jo);
+}
+
+.cd-wall[data-side='top'],
+.cd-wall[data-side='bottom'] {
+  height: calc(var(--t) - var(--lid));
+}
+
+.cd-wall[data-side='left'],
+.cd-wall[data-side='right'] {
+  width: calc(var(--t) - var(--lid));
+}
+
+/* The top catches the lamp, more so when the object leans back; the spine when it turns. */
+.cd-wall[data-side='top'] {
+  filter: brightness(calc(1.04 - var(--ty) * 0.12));
+}
+
+.cd-wall[data-side='left'] {
+  filter: brightness(calc(0.9 + var(--tx) * 0.1));
+}
+
+.cd-wall[data-side='bottom'],
+.cd-wall[data-side='right'] {
+  background: linear-gradient(180deg, #8f8b90, #77737a);
+}
+
+/* The spine of the case: the band is folded around it, so it is paper, with the names on it. */
+.cd-wall[data-side='left'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--s) * 0.09) 0 calc(var(--s) * 0.05);
+  background: linear-gradient(180deg, var(--tint) 0 5%, var(--paper-stock) 5%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  color: var(--paper-ink);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+.cd-wall[data-side='left'] {
+  gap: 1em;
+}
+
+.cd-wall[data-side='left'] span {
+  position: static;
+  font-size: 0.8em;
+}
+
+/* The tray: smoked plastic, a ridged strip over the hinge, the well of the disc and its hub. */
+.cd-tray {
+  inset: 0;
+  transform: translateZ(1.5px);
+  border-radius: 2px;
+  background:
+    radial-gradient(
+      circle at calc(var(--hinge) + var(--s) * 0.5) 50%,
+      #3a353e 0 calc(var(--s) * 0.035),
+      #0f0d11 calc(var(--s) * 0.038) calc(var(--s) * 0.07),
+      #2d2931 calc(var(--s) * 0.074) calc(var(--s) * 0.082),
+      transparent calc(var(--s) * 0.086) calc(var(--s) * 0.452),
+      rgb(255 255 255 / 0.09) calc(var(--s) * 0.456) calc(var(--s) * 0.464),
+      transparent calc(var(--s) * 0.468)
+    ),
+    repeating-linear-gradient(180deg, #2f2a33 0 2px, #1c191f 2px 4px) left / var(--hinge) 100%
+      no-repeat,
+    linear-gradient(135deg, #2a262e, #1b181e);
+}
+
+/* The folded note under the disc. Its lower half is a flap that opens once the disc is out. */
+.cd-note {
+  inset-block-start: calc(var(--s) * 0.15);
+  inset-inline-start: calc(var(--hinge) + var(--s) * 0.065);
+  /* Sized for the longest it has to hold: two lines of title, two of names, one of date. */
+  inline-size: calc(var(--s) * 0.44);
+  block-size: calc(var(--s) * 0.37);
+  transform: translateZ(3px) rotate(-3deg);
+  transform-style: preserve-3d;
+  color: var(--paper-ink);
+}
+
+.cd-note-top,
+.cd-note-in,
+.cd-note-out {
+  inset: 0;
+  padding: 9% 8%;
+  background-color: var(--paper-stock);
+}
+
+.cd-note-top {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+.cd-note-flap {
+  inset-block-start: 100%;
+  inset-inline: 0;
+  block-size: 100%;
+  /* Folded back over the upper half. One degree short of flat, so the two never coincide. */
+  transform: rotateX(179deg);
+  transform-origin: top;
+  transform-style: preserve-3d;
+  /* Closing: the flap folds first, quickly, before the disc comes back over it. */
+  transition: transform var(--dur-kyu) var(--ease-ha);
+}
+
+[data-open] .cd-note-flap {
+  transform: rotateX(0deg);
+  /* Opening: it waits for the disc to have left. */
+  transition-duration: var(--dur-ha);
+  transition-delay: calc(var(--dur-ha) * 2 - var(--dur-tick));
+}
+
+.cd-note-in,
+.cd-note-out {
+  backface-visibility: hidden;
+}
+
+/* The crease: a little shade where the paper was folded. */
+.cd-note-in {
+  background-image: linear-gradient(180deg, rgb(0 0 0 / 0.1), transparent 14%);
+}
+
+.cd-note-out {
+  display: grid;
+  place-items: center;
+  transform: rotateX(180deg);
+  background-image: linear-gradient(0deg, rgb(0 0 0 / 0.08), transparent 14%);
+  color: var(--tint);
+  font-size: 2.4em;
+}
+
+.cd-note-out span {
+  position: static;
+}
+
+.object .paper-title {
+  position: static;
+  font-size: calc(1.2em * var(--fit, 1));
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.object .paper-line {
+  position: static;
+  margin-block-start: 0.5em;
+}
+
+.object .paper-line:not(.print-caps) {
+  font-size: calc(1em * var(--fit, 1));
+}
+
+/* The copyright line of the release: the smallest print, two lines at most. The whole line
+ * is in the text beside the object. */
+.object .paper-credit {
+  position: static;
+  display: -webkit-box;
+  overflow: hidden;
+  margin-block-start: 0.6em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/*
+ * The disc. Two nested elements, because it does two different things:
+ * - `.cd-disc` travels: it lifts above the walls, then slides to the right;
+ * - `.cd-disc-turn` rolls a little on the way, and turns over under the pointer to show its
+ *   data side. The hover is read on the outer element, which does not turn: read on the part
+ *   that turns, it would be lost when the disc is edge-on and the disc would flutter.
+ */
+.cd-disc {
+  inset-block-start: calc(var(--s) * 0.05);
+  inset-inline-start: calc(var(--hinge) + var(--s) * 0.05);
+  inline-size: calc(var(--s) * 0.9);
+  block-size: calc(var(--s) * 0.9);
+  transform: translateZ(7.5px);
+  transform-style: preserve-3d;
+  border-radius: 50%;
+  /* It cannot be pointed at until it is out: see the turn-over below. */
+  pointer-events: none;
+  /* Closing: slide back above the tray, then come down into it. */
+  transition:
+    translate var(--dur-ha) var(--ease-ha) var(--dur-kyu),
+    transform var(--dur-kyu) var(--ease-ha) calc(var(--dur-ha) + var(--dur-kyu)),
+    pointer-events 0s;
+  transition-behavior: allow-discrete;
+}
+
+[data-open] .cd-disc {
+  translate: calc(var(--s) * 0.5) 0;
+  transform: translateZ(calc(var(--t) + 7px));
+  pointer-events: auto;
+  /* Opening: wait for the lid, lift, and only then slide. Pointable once it has arrived. */
+  transition-delay: var(--dur-ha), var(--dur-kyu), calc(var(--dur-ha) * 2);
+}
+
+/*
+ * Turning the disc over. Half of the disc still hangs over the case when it is out, and a disc
+ * turning on its axis sweeps a sphere: turned where it lies, it would cut through the case.
+ * So it is picked up first, higher than its own radius, turned over up there, and it stays in
+ * the hand for as long as the pointer is on it. Letting go plays the same steps backwards:
+ * turn back, then come down. The three properties are independent (the roll of the disc, its
+ * turn, its height), each with one delay per direction, so any interruption is safe: the
+ * height is always the first to go up and the last to come down.
+ */
+.cd-disc-turn {
+  inset: 0;
+  rotate: -28deg;
+  transform-style: preserve-3d;
+  transition:
+    rotate var(--dur-ha) var(--ease-ha) var(--dur-kyu),
+    transform var(--dur-ha) var(--ease-ha),
+    translate var(--dur-kyu) var(--ease-ha) var(--dur-ha);
+}
+
+[data-open] .cd-disc-turn {
+  rotate: 0deg;
+  transition-delay: var(--dur-ha), 0s, var(--dur-ha);
+}
+
+@media (hover: hover) {
+  [data-open] .cd-disc:hover .cd-disc-turn {
+    translate: 0 0 calc(var(--s) * 0.5);
+    transform: rotateY(180deg);
+    transition-delay: var(--dur-ha), var(--dur-kyu), 0s;
+  }
+}
+
+/*
+ * A disc is a slab of clear plastic, not a sheet: the two faces are a few pixels apart, with
+ * layers of its edge colour between them. Seen at an angle, the stack reads as a rim.
+ */
+.cd-rim {
+  inset: 0;
+  border-radius: 50%;
+  background-color: #c4c8cc;
+  mask-image: radial-gradient(circle, transparent 0 7.6%, #000 8%);
+}
+
+.cd-rim:nth-of-type(1) {
+  transform: translateZ(-0.9px);
+}
+
+.cd-rim:nth-of-type(3) {
+  transform: translateZ(0.9px);
+}
+
+.cd-face {
+  inset: 0;
+  transform: translateZ(1.8px);
+  border-radius: 50%;
+  backface-visibility: hidden;
+  /* The hole in the middle is a real hole: the tray shows through it. */
+  mask-image: radial-gradient(circle, transparent 0 7.6%, #000 8%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+
+/* The light on the disc: wedges that turn with the tilt, as they would under a lamp. */
+.cd-face::after {
+  position: absolute;
+  inset: 0;
+  rotate: calc(var(--ry) * 4 + var(--rx) * 3);
+  border-radius: 50%;
+  transition: rotate var(--dur-kyu) var(--ease-jo);
+  content: '';
+}
+
+/* Label side, from the centre out: clear hub, stacking ring, mirror band, then the print. */
+.cd-print {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      circle,
+      rgb(236 233 228 / 0.92) 0 15.5%,
+      rgb(150 146 144 / 0.9) 16% 17%,
+      #dcd8d2 17.5% 31%,
+      rgb(0 0 0 / 0.18) 31.4% 32%,
+      transparent 32.4%
+    ),
+    var(--tint);
+  color: var(--paper-stock);
+  text-align: center;
+}
+
+.cd-print::after {
+  background: conic-gradient(
+    from 20deg,
+    transparent 0 8%,
+    rgb(255 255 255 / 0.22) 13%,
+    transparent 19% 52%,
+    rgb(255 255 255 / 0.14) 59%,
+    transparent 66%
+  );
+}
+
+/*
+ * The print stays on the coloured ring, clear of the edge of the disc and of the mirror band:
+ * the names above the band, in a column narrow enough for the curve, the title and the year
+ * below it.
+ */
+.cd-print span {
+  inset-inline: 14%;
+}
+
+.cd-print .cd-print-artist {
+  inset-block-start: 13%;
+  inset-inline: 22%;
+}
+
+.cd-print-title {
+  inset-block-end: 20%;
+  font-size: calc(1.35em * var(--fit, 1));
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.cd-print-year {
+  inset-block-end: 11%;
+}
+
+/* Data side: the same rings, and the rainbow a disc throws back. */
+.cd-data {
+  transform: rotateY(180deg) translateZ(1.8px);
+  background:
+    radial-gradient(
+      circle,
+      rgb(236 233 228 / 0.92) 0 15.5%,
+      rgb(150 146 144 / 0.9) 16% 17%,
+      #dcd8d2 17.5% 31%,
+      rgb(0 0 0 / 0.2) 31.4% 32%,
+      transparent 32.4%
+    ),
+    conic-gradient(
+      from 40deg,
+      #d9d6d0,
+      #f3e7c9 8%,
+      #f0bfd0 15%,
+      #b9c9f0 23%,
+      #d7d5d0 32%,
+      #aeaba6 50%,
+      #d7d5d0 60%,
+      #bfe6d2 70%,
+      #f3dcba 80%,
+      #d9d6d0
+    );
+}
+
+.cd-data::after {
+  background: conic-gradient(
+    from 200deg,
+    transparent 0 10%,
+    rgb(255 255 255 / 0.5) 16%,
+    transparent 24% 55%,
+    rgb(255 255 255 / 0.3) 62%,
+    transparent 70%
+  );
+}
+
+/* The lid: hinged on the left edge, at the full thickness of the case. */
+.cd-lid {
+  inset: 0;
+  transform: translateZ(var(--t)) rotateY(0deg);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  /* Closing: the lid comes down last, once the disc is back in its tray. */
+  transition: transform var(--dur-ha) var(--ease-ha) calc(var(--dur-ha) + var(--dur-kyu));
+}
+
+[data-open] .cd-lid {
+  transform: translateZ(var(--t)) rotateY(-116deg);
+  transition-delay: 0s;
+}
+
+.cd-lid-front,
+.cd-lid-back {
+  inset: 0;
+  border-radius: 2px;
+  backface-visibility: hidden;
+}
+
+/* Front of the lid: the booklet behind clear plastic, to the right of the hinge. */
+.cd-lid-front {
+  padding-inline-start: var(--hinge);
+  overflow: hidden;
+  background-color: #cfcbcd;
+}
+
+/*
+ * The reflection on the plastic: a band of light, wider than the lid, that slides across as
+ * the case turns. It is a layer above the artwork, never a filter on it. The frame drawn by
+ * the shadows is the bevel of the plastic: a light line, then a dark one.
+ */
+.cd-lid-front::after {
+  position: absolute;
+  inset: 0 -70%;
+  background: linear-gradient(
+    108deg,
+    transparent 34%,
+    rgb(255 255 255 / 0.3) 44%,
+    rgb(255 255 255 / 0.06) 50%,
+    transparent 58%
+  );
+  translate: calc(var(--tx) * -28% - 12%) 0;
+  transition: translate var(--dur-kyu) var(--ease-jo);
+  content: '';
+}
+
+.cd-lid-front::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    inset 0 0 0 2px rgb(0 0 0 / 0.14),
+    inset 0 -3px 4px -2px rgb(0 0 0 / 0.25);
+  content: '';
+}
+
+/* The three free edges of the slab (the fourth is the hinge). They go back from the front. */
+.cd-lid-edge {
+  background-color: #dedbdc;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.5);
+}
+
+.cd-lid-edge[data-side='top'] {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--lid);
+  transform: rotateX(-90deg);
+  transform-origin: top;
+}
+
+.cd-lid-edge[data-side='bottom'] {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--lid);
+  transform: rotateX(90deg);
+  transform-origin: bottom;
+  background-color: #a9a5a8;
+}
+
+.cd-lid-edge[data-side='right'] {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--lid);
+  transform: rotateY(-90deg);
+  transform-origin: right;
+  background-color: #bfbbbe;
+}
+
+/* Inside of the lid: the back of the booklet, plain paper held by four tabs. */
+.cd-lid-back {
+  transform: translateZ(calc(var(--lid) * -1)) rotateY(180deg);
+  background:
+    linear-gradient(270deg, #bdb9bc 0 var(--hinge), transparent var(--hinge)),
+    radial-gradient(circle at 0 22%, rgb(120 116 120 / 0.5) 0 2.2%, transparent 2.6%),
+    radial-gradient(circle at 0 78%, rgb(120 116 120 / 0.5) 0 2.2%, transparent 2.6%),
+    linear-gradient(90deg, transparent 0 49.6%, rgb(0 0 0 / 0.07) 50%, transparent 50.4%),
+    linear-gradient(180deg, #f6f2ea, #e9e3d6);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+
+/*
+ * The band (obi): a strip of paper folded around the hinge side of the case. Set vertically,
+ * like the real ones, with the official Japanese title when the release has one.
+ */
+.obi {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  width: var(--hinge);
+  padding-bottom: calc(var(--s) * 0.06);
+  background-color: var(--paper-stock);
+  box-shadow:
+    inset -1px 0 0 rgb(0 0 0 / 0.12),
+    1px 0 2px rgb(0 0 0 / 0.18);
+  color: var(--paper-ink);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+.obi span {
+  position: static;
+}
+
+.obi > span {
+  font-size: calc(1em * var(--fit, 1));
+}
+
+/* The mark and the year keep their size: only the names give way to each other. */
+.obi > .obi-mark,
+.obi > .obi-year {
+  --fit: 1;
+}
+
+.obi-mark {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 0.9em 0;
+  background-color: var(--tint);
+  color: var(--paper-stock);
+}
+
+.obi > .obi-title {
+  font-size: calc(1.3em * var(--fit, 1));
+  font-weight: 600;
+}
+
+.obi-year {
+  margin-top: auto;
+  color: var(--tint);
+}
+
+/* ── Vinyl ────────────────────────────────────────────────────────────────────────────────
+ * Back to front: the back of the sleeve (0), the inner sleeve, the record, the card, and the
+ * front of the sleeve with the artwork. The sleeve is open on the right: there is no wall
+ * there, which is where everything comes out.
+ */
+.object[data-format='vinyl'] .object-body {
+  --t: max(calc(var(--s) * 0.035), 6px);
+}
+
+/* A twelve-inch sleeve is a larger thing than a jewel case: where there is room, it shows. */
+@media (width >= 48rem) {
+  .object[data-format='vinyl'] {
+    --s: 18.5rem;
+  }
+}
+
+.lp-back {
+  inset: 0;
+  background-color: #cbbfa9;
+}
+
+.lp-edge {
+  background: linear-gradient(180deg, #efe6d3, #d6cab3);
+  transition: filter var(--dur-kyu) var(--ease-jo);
+}
+
+.lp-edge[data-side='top'] {
+  filter: brightness(calc(1.03 - var(--ty) * 0.12));
+}
+
+.lp-edge[data-side='bottom'] {
+  background: #b3a892;
+}
+
+/* The spine of the sleeve: a line of colour, as a title would be at this size. */
+.lp-edge[data-side='left'] {
+  background: linear-gradient(
+    180deg,
+    #e6dcc8 0 8%,
+    var(--tint) 8% 34%,
+    #e6dcc8 34% 38%,
+    var(--paper-ink) 38% 62%,
+    #e6dcc8 62%
+  );
+  filter: brightness(calc(0.92 + var(--tx) * 0.1));
+}
+
+/*
+ * The paper inner sleeve, in front of the record it holds. It comes out a hand's width, and
+ * its opening has the half-moon cut every inner sleeve has, through which the label shows.
+ */
+.lp-inner {
+  inset: 1.5%;
+  transform: translateZ(calc(var(--t) * 0.5));
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 30% 70%, rgb(0 0 0 / 0.06)), #f1e9da;
+  mask-image: radial-gradient(
+    circle at 100% 50%,
+    transparent 0 calc(var(--s) * 0.19),
+    #000 calc(var(--s) * 0.193)
+  );
+  transition: translate var(--dur-ha) var(--ease-jo) var(--dur-kyu);
+}
+
+[data-open] .lp-inner {
+  translate: 20.5% 0;
+  transition-delay: 0s;
+}
+
+/* The record travels; the disc inside it rolls; the light on top stays where the lamp is. */
+.lp-record {
+  inset: 2.5%;
+  transform: translateZ(calc(var(--t) * 0.25));
+  transform-style: preserve-3d;
+  border-radius: 50%;
+  transition: translate var(--dur-jo) var(--ease-jo) var(--dur-tick);
+}
+
+/* The edge of the record: a second disc just behind the first, so it is not a film. */
+.lp-rim {
+  inset: 0;
+  transform: translateZ(-1.2px);
+  border-radius: 50%;
+  background-color: #0c0a09;
+}
+
+[data-open] .lp-record {
+  translate: 71.5% 0;
+}
+
+/* From the centre out: the dead wax around the label, then the grooves. */
+.lp-disc {
+  inset: 0;
+  rotate: -150deg;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #131110 0 33.5%, transparent 34%),
+    repeating-radial-gradient(circle, #171413 0 0.5%, #25211f 0.5% 1%);
+  transition: rotate var(--dur-jo) var(--ease-jo) var(--dur-tick);
+}
+
+[data-open] .lp-disc {
+  rotate: 0deg;
+}
+
+.lp-record::after {
+  position: absolute;
+  inset: 0;
+  rotate: calc(var(--ry) * 3 + var(--rx) * 2);
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0 6%,
+    rgb(255 255 255 / 0.17) 11%,
+    transparent 17% 50%,
+    rgb(255 255 255 / 0.1) 58%,
+    transparent 66%
+  );
+  mask-image: radial-gradient(circle, transparent 0 21%, #000 21.5%);
+  transition: rotate var(--dur-kyu) var(--ease-jo);
+  content: '';
+}
+
+/* The centre label, with the spindle hole. */
+.lp-label {
+  inset: 32%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #16121b 0 4.4%, transparent 5%),
+    radial-gradient(circle, transparent 0 46%, rgb(0 0 0 / 0.14) 46.5% 48%, transparent 48.5%),
+    var(--tint);
+  color: var(--paper-stock);
+  text-align: center;
+}
+
+.lp-label span {
+  inset-inline: 12%;
+  line-height: 1.1;
+}
+
+.object .lp-label-artist {
+  inset-block-start: 19%;
+  font-size: calc(0.7em * var(--fit, 1));
+}
+
+.lp-label-title {
+  inset-block-end: 24%;
+  font-size: calc(0.8em * var(--fit, 1));
+  font-weight: 600;
+}
+
+.object .lp-label-year {
+  inset-block-end: 11%;
+  font-size: 0.7em;
+}
+
+/*
+ * The card: it was between the cover and the inner sleeve, and comes out after the record.
+ * A sleeve is closed on three sides, so the card can only leave the way the record did. It
+ * moves in two steps, on two nested elements: `.lp-card` slides straight out of the opening
+ * until it is entirely clear of the sleeve, and only then does `.lp-card-sheet` drop and lean.
+ * Going back, the sheet straightens first. Moved in one diagonal step, the card went through
+ * the bottom edge of the sleeve.
+ */
+.lp-card {
+  inset-block-start: 36%;
+  inset-inline-start: 46%;
+  inline-size: 50%;
+  block-size: 61%;
+  transform: translateZ(calc(var(--t) * 0.75));
+  /* Closing: wait for the sheet to straighten, then slide in. */
+  transition: translate var(--dur-ha) var(--ease-ha) var(--dur-kyu);
+}
+
+[data-open] .lp-card {
+  translate: 112% 0;
+  transition-delay: var(--dur-ha);
+}
+
+.lp-card-sheet {
+  inset: 0;
+  padding: 6.5% 7% 5.5%;
+  background-color: var(--paper-stock);
+  background-image: linear-gradient(180deg, var(--tint) 0 3%, transparent 3%);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  color: var(--paper-ink);
+  transition:
+    translate var(--dur-kyu) var(--ease-ha),
+    rotate var(--dur-kyu) var(--ease-ha);
+}
+
+[data-open] .lp-card-sheet {
+  translate: 0 44%;
+  rotate: -5deg;
+  transition-duration: var(--dur-ha);
+  transition-timing-function: var(--ease-jo);
+  transition-delay: calc(var(--dur-ha) * 2);
+}
+
+.lp-front {
+  inset: 0;
+  transform: translateZ(var(--t));
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+/*
+ * Cardboard: a hairline around, a darker edge where the sleeve opens, and a soft band of
+ * light that slides across as the sleeve turns. Layers above the artwork, not filters on it.
+ */
+.lp-front::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.12), transparent 4% 90%, rgb(0 0 0 / 0.2));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  content: '';
+}
+
+.lp-front::after {
+  position: absolute;
+  inset: 0 -70%;
+  background: linear-gradient(
+    106deg,
+    transparent 36%,
+    rgb(255 255 255 / 0.16) 46%,
+    rgb(255 255 255 / 0.04) 52%,
+    transparent 60%
+  );
+  translate: calc(var(--tx) * -28% - 10%) 0;
+  transition: translate var(--dur-kyu) var(--ease-jo);
+  content: '';
+}
+
+/* ── The text beside the object ───────────────────────────────────────────────────────────
+ * Title and artist are always visible. The rest (note, format, link) appears when the object
+ * is opened. It is only hidden where a script is there to open it: `data-motion` is set by the
+ * boot script, so without JavaScript the full details are simply shown.
+ *
+ * Beside the object (wide screens) the hidden text keeps its place, so opening a record moves
+ * nothing else. Under the object (narrow screens) keeping its place would leave a hole between
+ * two records, so there the block is folded to no height and unfolds when asked: a grid row
+ * going from 0fr to 1fr, which is the one way to animate to a height that is not known.
+ */
+.release-more {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    opacity var(--dur-ha) var(--ease-jo),
+    translate var(--dur-ha) var(--ease-jo),
+    grid-template-rows var(--dur-ha) var(--ease-ha),
+    visibility 0s;
+}
+
+.release-more > div {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+:root[data-motion] .release:not([data-open]) .release-more {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.75rem;
+  /* Hidden only once it has faded: `visibility` flips at the end when closing. */
+  transition-delay: 0s, 0s, 0s, var(--dur-ha);
+}
+
+@media (width < 48rem) {
+  :root[data-motion] .release:not([data-open]) .release-more {
+    grid-template-rows: 0fr;
+  }
+}
+
+/*
+ * Reduced motion: the objects still open, since opening is what shows their content, but
+ * every part goes straight to its place. Nothing crosses anything on the way because nothing
+ * is on the way.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .object::before,
+  .object-body,
+  .object-body *,
+  .object-body *::before,
+  .object-body *::after,
+  .release-more {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}

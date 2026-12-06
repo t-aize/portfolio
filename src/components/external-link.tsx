@@ -1,0 +1,49 @@
+/**
+ * A link that leaves the site.
+ *
+ * Outbound links open in a new tab so the visitor keeps their place on the record. That is only
+ * polite if it is announced: sighted visitors get a small arrow, screen-reader users get the
+ * words "(new tab)" in their language. `rel="noopener noreferrer"` keeps the destination from learning
+ * where the visitor came from, and from reaching back into this page.
+ */
+import type { ReactNode } from 'react'
+
+import { useTranslation } from '#/hooks/use-locale'
+
+interface ExternalLinkProps {
+  readonly href: string
+  readonly children: ReactNode
+  readonly className?: string | undefined
+}
+
+export function ExternalLink({ href, children, className }: ExternalLinkProps) {
+  const { t } = useTranslation()
+
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+      <OutboundArrow />
+      <span className="sr-only"> {t.a11y.externalLink}</span>
+    </a>
+  )
+}
+
+/**
+ * The outbound arrow, drawn rather than typed: an arrow character is not part of the Latin
+ * subset of the text typeface, so it would be rendered by whatever fallback font the system
+ * has. A drawn arrow looks the same everywhere and takes the colour of the text.
+ */
+function OutboundArrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 10 10"
+      className="ml-[0.3em] inline-block size-[0.55em] -translate-y-[0.1em]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+    >
+      <path d="M2 8 8 2M3.5 2H8v4.5" />
+    </svg>
+  )
+}

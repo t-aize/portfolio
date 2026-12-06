@@ -1,36 +1,30 @@
 version: 2
 updates:
-  - package-ecosystem: "bun"
-    directory: "/"
+  - package-ecosystem: 'bun'
+    directory: '/'
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
+      interval: 'weekly'
+    labels:
+      - 'dependencies'
     commit-message:
-      prefix: "chore(deps)"
+      prefix: 'chore(deps)'
     groups:
-      next:
+      minor-and-patch:
         patterns:
-          - "next"
-          - "next-intl"
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-      animation:
-        patterns:
-          - "gsap"
-          - "@gsap/*"
-          - "lenis"
-      tooling:
-        patterns:
-          - "@biomejs/*"
-          - "husky"
-          - "lint-staged"
-          - "typescript"
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
+    labels:
+      - 'dependencies'
     commit-message:
-      prefix: "chore(ci)"
+      prefix: 'chore(ci)'
+    groups:
+      github-actions:
+        patterns:
+          - '*'

@@ -1,0 +1,7 @@
+# Security contact for thisistom.dev, in the format of RFC 9116.
+# Reports go through GitHub's private vulnerability reporting, so they stay
+# confidential until fixed. This file is renewed before the date below.
+Contact: https://github.com/t-aize/portfolio/security/advisories/new
+Expires: 2027-11-30T23:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://thisistom.dev/.well-known/security.txt

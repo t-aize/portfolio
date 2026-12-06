@@ -1,56 +1,123 @@
-# Tom B. · Portfolio
+# Portfolio
 
-Personal backend-developer portfolio, built with [Next.js](https://nextjs.org)
-(App Router) and [React](https://react.dev): Server Components by default,
-`"use client"` only on the sections that actually animate (GSAP scroll
-reveals, Lenis smooth-scroll) or hold interactive state. The site has one
-real content page (home, in sections), a "Veille" tech-watch article, and a
-French-only legal-notice page — no server data, no forms, no application
-routing to speak of.
+Personal site of [Tom B.](https://github.com/t-aize), meant to be read the way a record plays: a cover, tracks (projects), liner notes, the music he listens to, and the run-out groove. It also holds his technology watch for the BTS SIO and a legal notice. French and English, static, no tracker.
 
-Bilingual (FR default, EN), routed via [`next-intl`](https://next-intl.dev/)
-with an always-prefixed locale (`/fr/...`, `/en/...`).
+[![CI](https://github.com/t-aize/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/t-aize/portfolio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Bun](https://img.shields.io/badge/runtime-Bun-black?logo=bun)](https://bun.sh)
 
-Migrated from an earlier Astro build — see `MIGRATION_NOTES.md` for the full
-rationale and open questions from that migration, and `AGENTS.md` for a
-condensed map of the codebase.
+## Tech stack
 
-## Stack
+- [Bun](https://bun.com) as package manager, runtime, test runner (`bun test`), formatter (`bun fmt`), type checker (`bun check`) and linter (`bun lint`)
+- [TanStack Start](https://tanstack.com/start) (React 19, TanStack Router, file-based routing, static prerendering of every page in both languages)
+- [Vite 8](https://vite.dev) with the [React Compiler](https://react.dev/learn/react-compiler)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [TypeScript 7](https://www.typescriptlang.org)
 
-- **Next.js 16** (App Router, Turbopack, React Compiler) + **React 19**
-- **TypeScript 7**, strict
-- **Tailwind CSS v4** (`@tailwindcss/postcss`)
-- **next-intl** for i18n/routing
-- **GSAP 3** (`@gsap/react`, ScrollTrigger, SplitText) + **Lenis** for
-  smooth-scroll
-- **Biome** for lint + format
-- **Bun** as the runtime and package manager
-- **Vercel** for hosting, analytics, and speed insights
+No animation library and no 3D library: motion is CSS (View Transitions, scroll-driven animations, 3D transforms) plus one hand-written WebGL2 shader for the background.
 
 ## Getting started
 
-```bash
+Prerequisite: [Bun](https://bun.sh) >= 1.4.5.
+
+```sh
 bun install
 bun run dev
 ```
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `bun run dev` | Start the dev server (Turbopack) |
-| `bun run build` | Production build |
-| `bun run start` | Serve the production build |
-| `bun run typecheck` | `tsc --noEmit` |
-| `bun run lint` / `lint:check` | Biome lint (write / check-only) |
-| `bun run format` / `format:check` | Biome format (write / check-only) |
-| `bun run check` | Biome check (lint + format + assist, write) |
-| `bun run ci` | Biome check, CI mode (no writes, fails on any issue) |
-| `bun run validate` | `ci` + `typecheck` + `build`, in that order |
+| Script                  | Description                                                   |
+| ----------------------- | ------------------------------------------------------------- |
+| `bun run dev`           | Start the development server                                  |
+| `bun run build`         | Build the static site into `dist/client`                      |
+| `bun run preview`       | Preview the production build                                  |
+| `bun run analyze`       | Build and write a bundle treemap to `dist/stats.html`         |
+| `bun run lint`          | Lint the code                                                 |
+| `bun run lint:fix`      | Lint and apply fixes                                          |
+| `bun run format`        | Format the code                                               |
+| `bun run format:check`  | Check formatting                                              |
+| `bun run typecheck`     | Type-check the project                                        |
+| `bun run test`          | Run the tests                                                 |
+| `bun run check`         | Run format check, lint, typecheck and tests                   |
+| `bun run test:watch`    | Run the tests in watch mode                                   |
+| `bun run test:coverage` | Run the tests with coverage                                   |
+| `bun run fonts:subset`  | Rebuild the Japanese subset font from the strings of the site |
+| `bun run covers:fetch`  | Download the covers of the releases of the Listening section  |
+| `bun run icons`         | Redraw the icons, the manifest and the social images          |
+| `bun run audit`         | Check the dependencies against known vulnerabilities          |
+| `bun run deps:check`    | List dependency updates (taze, majors too)                    |
+| `bun run deps:update`   | Apply every dependency update                                 |
+
+> [!NOTE]
+> `bun lint` only ships in Bun canary for now, so the `lint` script runs a pinned canary build through `bunx`. Once it lands in a stable release, the script can become plain `bun lint`.
+
+Git hooks are managed by [Husky](https://typicode.github.io/husky): on commit, staged files are formatted (`bun fmt --staged`) and linted (`bun lint --staged`). No lint-staged needed.
+
+## Project structure
+
+```text
+src/routes       File-based routes, kept thin: params, <head>, and one page component
+src/pages        One component per page (home, project, colophon)
+src/features     The parts with behaviour: intro, backdrop, cover, tracklist,
+                 liner-notes, listening, side-flip
+src/components   The frame shared by every page: shell, spine, footer, headings
+src/content      Everything that is written: dictionaries (fr, en), projects, profile,
+                 listening shelf, Japanese vocabulary, list of pages
+src/design       Tokens, base styles, motion, 3D objects, fonts, tempo and easings
+src/motion       Motion helpers without UI: view transitions, split text, follow
+src/lib          Locale, SEO, small typed helpers
+src/hooks        React hooks
+scripts          Build-time scripts (font subset, cover fetch)
+public           Static assets, record covers included
+tests            Tests and helpers, mirroring src (bun test + happy-dom)
+```
+
+## Design notes
+
+Every module starts with a comment that explains why it exists. The short version:
+
+- The home page is the whole read, and there is no header. The only fixed element is the spine, a narrow band of paper on the left edge inspired by the obi (帯) of Japanese records. It lists the five stops, marks the current one and holds the language and theme controls. It is deliberately quiet: the same paper as the page, one shade deeper.
+- The light theme is side A (A面) and the dark theme is side B (B面). The site follows the system until the visitor flips the record, and the choice is kept in `localStorage`.
+- Every duration is a note value of a single tempo (`src/design/tempo.ts`, mirrored in `src/design/tokens.css`), and every curve is one of three (`src/design/easings.ts`). Tests fail if code and stylesheet drift apart.
+- The intro is a count-in of four beats, followed by the arrival of the cover, written as one sequence in `src/design/motion.css`. Later loads in the same tab count one beat instead of four. Any key, click or scroll skips the count. A page reloaded in the middle of its scroll has no intro, and neither have crawlers, visitors without JavaScript or visitors who asked for reduced motion.
+- Further down, each part of the page comes in once, the first time it is scrolled into view (`src/motion/reveal.ts`). Headings, text, rows and records each have their own gesture. What is already on screen when the page loads never animates.
+- The background is one WebGL2 fragment shader (`src/features/backdrop`), loaded after the page is interactive, drawn at half resolution and paused when the tab is hidden. Without WebGL or with reduced motion, a CSS gradient stays.
+- The music of the Listening section is drawn as records, built with CSS 3D transforms (`src/design/objects.css`), without a 3D library. It is a way of showing music and nothing more: Tom listens to these tracks, he does not own the discs, and the copy never says he does. A release from before 1990 is drawn as a vinyl record in its sleeve, a later one as a compact disc in a jewel case. The covers are the official artwork. The paper bands, disc prints, labels and inserts are original drawings made for this site.
+- Names printed on the records are set at the size at which they fit (`src/features/listening/print-fit.ts`): a long credit shrinks and wraps inside its disc or its note, and a test fails if a release cannot fit.
+- A few things are left to find (`src/features/discoveries`, `src/design/discoveries.css`): words scratched near the centre of each disc, a stamp card that fills as the records are opened and brings out a hidden track, a record at the bottom of the page whose arm follows the scroll, paper that ages with the visits, and B-sides that only show on side B. Each has an equivalent for someone who does not see it. What the browser remembers for this (a count of visits, the records opened) stays in `localStorage` and is read back as untrusted input.
+- Everything is in the prerendered HTML. Styles that hide something until it animates only apply once a script has run and motion is allowed.
+- Japanese is used in small doses. Every Japanese string lives in `src/content/japanese.ts` (plus the official titles in `src/content/listening.ts`), is rendered with `lang="ja"`, and only those glyphs are shipped.
+- The copy avoids the punctuation that marks machine-written text (em dashes, arrows, decorative dots). `tests/content/punctuation.test.tsx` fails if one comes back.
+
+### Adding a release to the Listening section
+
+1. Find the release on Apple Music and copy the number at the end of its URL.
+2. Add one entry to `releases` in `src/content/listening.ts` (title, artist, year, `appleId`, a note in French and English).
+3. Run `bun run covers:fetch`. The cover is downloaded to `public/covers`, the format (vinyl or CD) follows from the year, and the tests check that the year matches the official release date.
+4. If the release has a Japanese title, also run `bun run fonts:subset`.
+
+### Album artwork
+
+Album artwork © the respective labels and artists, shown for commentary; removed on request. The covers are the official images, fetched unmodified through the public iTunes Search API; each record is credited and links to its release. No audio is hosted or embedded. The MIT licence of this repository covers the code, not the files in `public/covers`.
+
+## Security
+
+The site is static: no application server, no database, no form, no third-party request. What is left to harden is what the browser is allowed to do with the pages.
+
+- **Content Security Policy.** Each page allows nothing by default, then scripts, styles, fonts and images from its own origin only, and no connection at all. The inline scripts (the boot script and the ones TanStack Start writes for hydration) are allowed one by one by their SHA-256 hash, never with `'unsafe-inline'`. Their text changes with every build, so `scripts/csp.ts` computes the hashes at the end of `bun run build`, writes them into each page as a `<meta>`, then reads every page again and fails the build if anything would be refused. A nonce was not an option: it needs a server answering each request. `style` attributes are allowed (`style-src-attr`), because the pages carry many and they cannot load anything; `<style>` elements are not.
+- **Headers** (`vercel.json`). A second policy carries what a `<meta>` cannot: `frame-ancestors 'none'`, with `X-Frame-Options: DENY` for older browsers. Then `Strict-Transport-Security` (two years, subdomains included), `X-Content-Type-Options`, `Referrer-Policy`, a `Permissions-Policy` that turns off every device feature, `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy` (`same-origin`, except the social images, which other sites must be able to show).
+- **HSTS preload** is left out on purpose. It is a one-way commitment for the whole domain and every subdomain, and the domain is not bought yet. Once it is, and once every subdomain is known to serve HTTPS, add `; preload` and submit it at hstspreload.org.
+- **Subresource Integrity** does not apply: every script and stylesheet comes from the same origin and the same deployment as the page that loads it, so there is no third party whose file could change.
+- **Trusted Types** are not enforced. The code of the site has no HTML sink (a test checks that the reviewed boot script is the only use of `dangerouslySetInnerHTML`), but React and the router create elements in ways a `require-trusted-types-for` policy would refuse or would need a pass-through policy for, which protects nothing.
+- **Input.** The only input the site reads is its own `localStorage`. It is versioned, bounded and validated field by field (`src/features/discoveries/memory.ts`), and never written to the page as markup. Outbound links carry `rel="noopener noreferrer"`.
+- **Supply chain.** Dependencies are pinned to exact versions, installed from a frozen lockfile, and no package is allowed to run an install script (`trustedDependencies` is an empty list, which also turns off Bun's default allowance). CI runs `bun audit`, CodeQL and GitHub's dependency review.
+- **Reporting.** `/.well-known/security.txt` (RFC 9116) points to GitHub's private vulnerability reporting. Its `Expires` date has to be renewed once a year, and a test fails when it has passed.
 
 ## Deployment
 
-Deployed on [Vercel](https://vercel.com) as a standard Next.js app (server
-runtime, not a static export) — required for locale negotiation in
-`src/proxy.ts`, per-route `generateMetadata`, and the dynamic OG images
-under `app/[locale]/opengraph-image.tsx`.
+The site is static: `bun run build` writes it to `dist/client`, with a sitemap and one HTML file per page and language. `vercel.json` configures Vercel to serve that folder with clean URLs and long-lived caching for hashed assets. The canonical origin is set in `src/content/site.ts`.
+
+## License
+
+Released under the [MIT License](LICENSE).

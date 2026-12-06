@@ -1,0 +1,30 @@
+import type { Project } from '../schema'
+
+/**
+ * ALL4SPORT, a school project. The README states that the company, the call for tenders and
+ * all data are fictional, and that the work was done by two students: the copy says both.
+ */
+export const all4sport: Project = {
+  slug: 'all4sport',
+  title: 'ALL4SPORT',
+  year: 2026,
+  status: 'archived',
+  stack: ['PHP', 'Laravel 13', 'Inertia', 'React', 'TypeScript'],
+  summary: {
+    fr: 'Projet de BTS : refondre le système de vente d’une enseigne de sport fictive.',
+    en: 'School project: rebuilding the sales system of a fictional sports retailer.',
+  },
+  body: {
+    fr: [
+      'Un site marchand et un module de traitement des commandes, en réponse à un cas d’étude du BTS SIO, option SLAM. L’entreprise, l’appel d’offres et toutes les données sont fictifs.',
+      'Côté client : un catalogue, un panier fusionné à la connexion, le stock affiché par magasin. Côté équipe : un parcours de commande où chaque étape est saisie par le rôle qui en est responsable, et une API REST pour le lot logistique.',
+      'Réalisé à deux, avec Laravel, Inertia et React. Le projet est terminé et archivé en lecture seule.',
+    ],
+    en: [
+      'An online shop and an order-processing module, built for a case study of my software diploma (BTS SIO, SLAM track). The company, the call for tenders and all the data are fictional.',
+      'For customers: a catalogue, a basket merged at login, stock shown per shop. For staff: an order workflow where each step is entered by the role that owns it, and a REST API for the logistics team.',
+      'Built by two people, with Laravel, Inertia and React. The project is finished and archived read-only.',
+    ],
+  },
+  repository: 'https://github.com/t-aize/all4sport',
+}

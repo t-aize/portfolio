@@ -1,0 +1,131 @@
+/*
+ * Design tokens: colour, type, space and time.
+ *
+ * Two layers:
+ *  1. Raw custom properties on :root. They change with the side of the record (A面 / B面) and
+ *     carry the tempo. Tests read this file: contrast ratios, easing curves and the BPM are
+ *     checked against their TypeScript mirrors (design/tempo.ts, design/easings.ts).
+ *  2. A Tailwind theme that maps those properties to utilities (bg-paper, text-ink, ease-jo and so on).
+ *     Tailwind's default palette is removed on purpose: the site has a dozen colours, and a
+ *     stray `text-gray-500` should fail to exist rather than quietly dilute them.
+ */
+
+/* ── A面, side A, day ─────────────────────────────────────────────────────────────────────
+ * Warm unbleached paper and sumi ink. The one strong colour is vermilion (朱), the red of a
+ * seal: it marks the signature, the links and the current stop. Nothing here is blue: side A
+ * is a late afternoon, lit from the side.
+ *
+ * --wash-a and --wash-b are the two tints the living background (features/backdrop) moves
+ * between, on top of --paper. They are kept light enough for body text to stay AA on any of
+ * them: tests/design/contrast.test.ts checks every pair.
+ */
+:root {
+  --paper: #f5ecdc;
+  --surface: #ecdfc9;
+  --ink: #221c18;
+  --ink-soft: #564c41;
+  --rule: #cdbb9e;
+  --accent: #9e3019;
+  --signal: #d8432a;
+
+  --wash-a: #f5d9ad;
+  --wash-b: #f2cbb2;
+  --wash-glow: #fff8e8;
+
+  /*
+   * The spine is a band of paper wrapped around the sleeve. It used to be vermilion and it
+   * shouted over the page: it is now a sheet of the same stock, one shade deeper, laid over
+   * the living background at part opacity (see components/spine.tsx). Its ink is the page's.
+   */
+  --obi: #e6d6bb;
+
+  color-scheme: light;
+}
+
+/* ── B面, side B, night ───────────────────────────────────────────────────────────────────
+ * The same room after dark: aubergine shadows instead of black, cream ink, and the amber of a
+ * lamp as the accent. No-JavaScript visitors stay on side A: the side is set by boot-script.ts.
+ */
+:root[data-side='b'] {
+  --paper: #16121b;
+  --surface: #211a26;
+  --ink: #f1e7d6;
+  --ink-soft: #b0a393;
+  --rule: #3d3344;
+  --accent: #ffb35a;
+  --signal: #ff6f61;
+
+  --wash-a: #2b1838;
+  --wash-b: #47202f;
+  --wash-glow: #6a3a22;
+
+  --obi: #241c2a;
+
+  color-scheme: dark;
+}
+
+/* ── Time ─────────────────────────────────────────────────────────────────────────────────
+ * One tempo, and note values derived from it. See design/tempo.ts for the reasoning and the
+ * jo-ha-kyū (序破急) mapping. Changing --bpm retimes the whole site.
+ */
+:root {
+  --bpm: 112;
+  --beat: calc(60s / var(--bpm));
+
+  --dur-ma: calc(var(--beat) * 2);
+  --dur-jo: calc(var(--beat) * 1.5);
+  --dur-ha: var(--beat);
+  --dur-kyu: calc(var(--beat) * 0.5);
+  --dur-tick: calc(var(--beat) * 0.25);
+  --dur-step: calc(var(--beat) * 0.125);
+}
+
+/* ── Space ────────────────────────────────────────────────────────────────────────────────
+ * The width of the spine, the band fixed to the left edge. The page is offset by the same
+ * amount, and the intro lands its own band exactly on it.
+ */
+:root {
+  --spine: 2.5rem;
+
+  @media (min-width: 64rem) {
+    --spine: 3.25rem;
+  }
+}
+
+/* ── Tailwind theme ───────────────────────────────────────────────────────────────────────*/
+@theme {
+  /* Remove the default palette: only the colours above exist. */
+  --color-*: initial;
+}
+
+/*
+ * The three curves of jo-ha-kyū (see design/easings.ts). `static` keeps the variables in the
+ * output even when no utility uses them, because design/motion.css reads them directly.
+ */
+@theme static {
+  --ease-jo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ha: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-kyu: cubic-bezier(0.3, 0, 0, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --color-obi: var(--obi);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /*
+   * Three families, each with one job. Newsreader sets every Latin text. Geist Mono sets what
+   * a sleeve prints small: catalogue numbers, years, track numbers. The Japanese stack starts
+   * with the subset built by scripts/subset-fonts.ts and falls back to the system mincho.
+   */
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  --font-ja: 'Shippori Mincho Subset', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+}

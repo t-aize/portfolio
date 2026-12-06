@@ -1,0 +1,574 @@
+/*
+ * Motion: everything that moves by itself or with the page, in one file.
+ * (The 3D records of the listening shelf have their own file, design/objects.css.)
+ *
+ * Three rules hold for every block below.
+ *
+ *  1. Content first. A style that hides something until it animates is always written under
+ *     `[data-motion='on']` or `[data-intro]`, attributes set by design/boot-script.ts. Without
+ *     JavaScript, or with "reduce motion" asked from the system, the selectors do not match and
+ *     the element is simply there. Reduced motion reduces; it never breaks.
+ *  2. One tempo. Durations are note values of --bpm and curves are jo, ha or kyū (see
+ *     design/tempo.ts and design/easings.ts). No number is picked by eye.
+ *  3. Compositor only. Animations touch opacity, translate, scale and clip-path, nothing that
+ *     forces layout, which is what keeps them at sixty frames a second.
+ */
+
+/* ── 1. The intro: a count-in ─────────────────────────────────────────────────────────────
+ * A band counts four beats before a song starts; the site does the same. A sheet of paper
+ * covers the screen, four dots light up one per beat, then the sheet slides away to the left.
+ * Its right edge is a strip of the spine's paper, exactly as wide as the spine: the sheet
+ * stops when only that strip is left, precisely on top of the real spine, and is removed. The
+ * band that crossed the screen has become the navigation.
+ *
+ * There are three versions, and they differ by one number only, the wait before the sheet
+ * leaves. Everything after that wait is the same movement at the same speed:
+ * - "full", the first page of a visit: four beats, counted by the four dots;
+ * - "short", later loads in the same tab: one beat, the last dot only, like a pickup note;
+ * - "skip", when the visitor asks to get on with it: no wait at all.
+ * A version must never be a faster copy of another: speed changes are what makes a sequence
+ * feel broken. Shorter means fewer beats, not shorter beats.
+ *
+ * `data-intro` is set by design/boot-script.ts and stays until the whole arrival (section 2)
+ * has played; `data-intro-sheet` is set by features/intro when the sheet starts to leave and
+ * when it has left. Without the first attribute the markup is `display: none`, so crawlers,
+ * no-JavaScript visitors and reduced-motion visitors never meet it.
+ *
+ * The "skip" version uses keyframes with other names (same content): a new animation name is
+ * what makes the browser start the movement now, from the beginning, instead of jumping into
+ * the middle of the one that was waiting.
+ */
+.intro {
+  display: none;
+}
+
+[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: block;
+}
+
+[data-intro-sheet='gone'] .intro {
+  display: none;
+}
+
+[data-intro='full'] {
+  --intro-wait: calc(var(--beat) * 4);
+}
+
+[data-intro='short'] {
+  --intro-wait: var(--beat);
+}
+
+[data-intro='skip'] {
+  --intro-wait: 0s;
+}
+
+@keyframes intro-leave {
+  to {
+    translate: calc(-100% + var(--spine)) 0;
+  }
+}
+
+@keyframes intro-leave-skip {
+  to {
+    translate: calc(-100% + var(--spine)) 0;
+  }
+}
+
+@keyframes intro-beat {
+  from {
+    scale: 1.9;
+    background-color: var(--signal);
+  }
+
+  to {
+    scale: 1;
+    background-color: var(--ink);
+  }
+}
+
+.intro-sheet {
+  position: absolute;
+  inset: 0;
+  /* The same paper as the spine, at the same opacity: the strip lands on it without a seam. */
+  border-inline-end: var(--spine) solid color-mix(in srgb, var(--obi) 55%, transparent);
+  background-color: var(--paper);
+  animation: intro-leave var(--dur-jo) var(--ease-ha) var(--intro-wait) both;
+}
+
+[data-intro='skip'] .intro-sheet {
+  animation-name: intro-leave-skip;
+}
+
+.intro-beat {
+  background-color: var(--rule);
+  animation: intro-beat var(--beat) var(--ease-jo) calc(var(--beat) * var(--beat-index)) both;
+}
+
+/* The pickup: one dot, on the one beat. */
+[data-intro='short'] .intro-beat {
+  display: none;
+}
+
+[data-intro='short'] .intro-beat:last-child {
+  display: block;
+  animation-delay: 0s;
+}
+
+/* The way to skip is only offered while there is something to skip. */
+.intro-skip {
+  transition: opacity var(--dur-kyu) var(--ease-kyu);
+}
+
+[data-intro='short'] .intro-skip {
+  display: none;
+}
+
+[data-intro='skip'] .intro-skip,
+[data-intro-sheet] .intro-skip {
+  opacity: 0;
+}
+
+/* ── 2. Arrival ───────────────────────────────────────────────────────────────────────────
+ * One movement, written as a score. While the sheet is still leaving, the parts of the page
+ * come in one after the other: every part makes the same gesture (it rises a little and
+ * fades in, over a beat and a half, on the jo curve) and only its entry differs. The entry is
+ * `--at`, counted in beats from the moment the sheet is almost half-way out, so each part
+ * starts while the previous one is still settling and nothing waits for anything to finish.
+ *
+ * On the cover (features/cover): the signature at 0, the name at a half, the words of the
+ * statement from 1, an eighth of a beat apart, the introduction at 2, and the three facts
+ * from 2.5, a quarter of a beat apart. A page that has less to bring in uses fewer entries.
+ *
+ * Fill mode `both` holds each part hidden until its entry. When `data-intro` goes away, at
+ * the very end, every animation has finished and removing them changes nothing on screen.
+ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 0.75rem);
+  }
+}
+
+@keyframes rise-in-skip {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 0.75rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-skip {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-intro] {
+  --arrival: calc(var(--intro-wait) + var(--dur-jo) * 0.45);
+
+  .arrive,
+  .split-word {
+    animation: rise-in var(--dur-jo) var(--ease-jo) both;
+    animation-delay: calc(var(--arrival) + var(--beat) * var(--at, 0));
+  }
+
+  /* Words of a <SplitText>: large type, so the rise is measured in its own size. */
+  .split-word {
+    --at: calc(1 + var(--word-index) * 0.125);
+    --rise: 0.3em;
+  }
+
+  /* The signature only fades: its position belongs to the scroll (section 4). */
+  .cover-sign {
+    animation: fade-in var(--dur-jo) var(--ease-jo) var(--arrival) both;
+  }
+}
+
+[data-intro='skip'] {
+  .arrive,
+  .split-word {
+    animation-name: rise-in-skip;
+  }
+
+  .cover-sign {
+    animation-name: fade-in-skip;
+  }
+}
+
+/* ── 3. Scroll ────────────────────────────────────────────────────────────────────────────
+ * The page appears little by little: each part comes in once, the first time it is scrolled
+ * into view. motion/reveal.ts decides when (and explains why this is not a scroll timeline);
+ * this section decides how. The gesture depends on what the part is:
+ * - a heading is wiped in from the left, the way a line is written;
+ * - running text rises a little and fades in, exactly like the parts of the cover;
+ * - the rows of a list do the same from further down, and a beat shorter;
+ * - a record settles: it comes up from below, slightly small, over two beats.
+ * Parts that enter together are a sixteenth note apart (`--reveal-order`).
+ *
+ * Nothing here applies without `data-reveals="on"`, which the script sets once it runs and
+ * only after marking what is already on screen, or `data-intro`, which the boot script sets:
+ * see the three rules in motion/reveal.ts.
+ * The animations fill backwards only: once played they let go of the element, so the hover
+ * and focus styles of a row or a record are never fighting a finished animation.
+ *
+ * The line on the spine is the one thing here that follows the scroll itself: it fills as the
+ * page is read. It is absent where scroll timelines are not supported. The 1ms duration is
+ * required by Firefox for a scroll-driven animation to apply.
+ */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes reveal-row {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes reveal-settle {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+    scale: 0.93;
+  }
+}
+
+/* The insets above and below are negative so the tails of the letters are never cut. */
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(-0.2em 100% -0.25em 0);
+  }
+
+  to {
+    clip-path: inset(-0.2em -5% -0.25em 0);
+  }
+}
+
+/* Hidden while waiting: once the script watches, and from the first paint under the intro. */
+:is([data-reveals='on'], [data-intro]) [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+:is([data-reveals='on'], [data-intro]) [data-reveal='wipe']:not([data-revealed]) {
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
+}
+
+[data-revealed='in'] {
+  animation: reveal-rise var(--dur-jo) var(--ease-jo) backwards;
+  animation-delay: calc(var(--reveal-order, 0) * var(--dur-tick));
+}
+
+[data-revealed='in'][data-reveal='wipe'] {
+  animation-name: reveal-wipe;
+  animation-timing-function: var(--ease-ha);
+}
+
+[data-revealed='in'][data-reveal='row'] {
+  animation-name: reveal-row;
+  animation-duration: var(--dur-ha);
+}
+
+[data-revealed='in'][data-reveal='settle'] {
+  animation-name: reveal-settle;
+  animation-duration: var(--dur-ma);
+}
+
+/*
+ * The first screen. Parts that are on screen while the intro plays do not wait for a scroll:
+ * they are the last beats of the arrival (section 2), with the gesture of their kind. `--at`
+ * is their entry and `--late` how long after the start of the intro the script set them up,
+ * both written by motion/reveal.ts. A skipped count starts over from now, so it is never late.
+ */
+@keyframes reveal-wipe-skip {
+  from {
+    clip-path: inset(-0.2em 100% -0.25em 0);
+  }
+
+  to {
+    clip-path: inset(-0.2em -5% -0.25em 0);
+  }
+}
+
+[data-intro] [data-revealed='arrival'] {
+  animation: reveal-rise var(--dur-jo) var(--ease-jo) both;
+  animation-delay: calc(var(--arrival) + var(--beat) * var(--at, 0) - var(--late, 0ms));
+}
+
+[data-intro] [data-revealed='arrival'][data-reveal='wipe'] {
+  animation-name: reveal-wipe;
+  animation-timing-function: var(--ease-ha);
+}
+
+[data-intro] [data-revealed='arrival'][data-reveal='row'] {
+  animation-name: reveal-row;
+}
+
+[data-intro='skip'] [data-revealed='arrival'] {
+  --late: 0ms !important;
+
+  animation-name: rise-in-skip;
+}
+
+[data-intro='skip'] [data-revealed='arrival'][data-reveal='wipe'] {
+  animation-name: reveal-wipe-skip;
+}
+
+@keyframes progress {
+  from {
+    scale: 1 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .spine-progress {
+    animation: progress 1ms linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .spine-progress {
+    display: none;
+  }
+}
+
+/* ── 4. The words in the paper ────────────────────────────────────────────────────────────
+ * Each section has a large Japanese word behind it (components/headings.tsx), tinted so
+ * lightly that it reads as a watermark, and the cover has the signature in full colour. Both
+ * move a little slower than the page: the word drifts while its section crosses the screen,
+ * the signature sinks as the cover leaves. That small difference in speed is what puts the
+ * text in front of them and gives the page its depth. These follow the scroll itself, in both
+ * directions, which is what a scroll timeline is for.
+ */
+.gloss {
+  color: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+@keyframes drift {
+  from {
+    translate: 0 3.5rem;
+  }
+
+  to {
+    translate: 0 -3.5rem;
+  }
+}
+
+@keyframes sink {
+  to {
+    translate: 0 7rem;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-motion='on'] .gloss {
+    animation: drift 1ms linear both;
+    animation-timeline: view();
+  }
+
+  [data-motion='on'] .cover-sign {
+    animation: sink 1ms linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+
+  /* During the arrival the signature runs both: fading in with time, sinking with the scroll. */
+  [data-intro] .cover-sign {
+    animation:
+      fade-in var(--dur-jo) var(--ease-jo) var(--arrival) both,
+      sink 1ms linear both;
+    animation-timeline: auto, scroll(root);
+    animation-range:
+      normal,
+      0 100svh;
+  }
+
+  [data-intro='skip'] .cover-sign {
+    animation-name: fade-in-skip, sink;
+  }
+}
+
+/* ── 5. The tracklist ─────────────────────────────────────────────────────────────────────
+ * The catalogue answers the pointer with type. Every letter of a title has its own weight,
+ * `--w` from 0 (regular) to 1 (bold), on the weight axis of the variable font:
+ * - under a mouse, features/tracklist/pointer.ts sets `--w` per letter from its distance to
+ *   the cursor, so a swell follows the pointer along the word;
+ * - with the keyboard, focus swells the whole title, letter after letter;
+ * - without JavaScript, hovering thickens the title evenly.
+ * Meanwhile the other rows step back, and a small tag follows the cursor.
+ */
+.track-letter {
+  font-weight: calc(400 + 320 * var(--w, 0));
+  transition: font-weight var(--dur-kyu) var(--ease-jo);
+}
+
+.track:hover .track-letter {
+  --w: 0.5;
+}
+
+.track:focus-within .track-letter {
+  --w: 1;
+  transition-delay: calc(var(--letter-index) * var(--dur-step) / 3);
+}
+
+.track {
+  transition: opacity var(--dur-kyu) var(--ease-kyu);
+}
+
+.tracklist:has(.track:hover) .track:not(:hover),
+.tracklist:has(.track:focus-within) .track:not(:focus-within) {
+  opacity: 0.45;
+}
+
+.track-tag {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.9;
+  transform-origin: 0 0;
+  transition:
+    opacity var(--dur-kyu) var(--ease-kyu),
+    scale var(--dur-kyu) var(--ease-jo);
+  will-change: translate;
+}
+
+.track-tag[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ── 6. Page transitions ──────────────────────────────────────────────────────────────────
+ * The router wraps each navigation in a View Transition and labels it with a type computed
+ * in motion/view-transitions.ts. The incoming page arrives over a full beat (jo curve: fast
+ * at first, long to settle), shifted slightly in the direction of travel, and dissolves over
+ * the outgoing one. The outgoing page does not fade: it stays put underneath until it is
+ * covered, so the background never dips towards plain paper between two pages.
+ * Browsers without View Transitions navigate instantly, which is fine.
+ */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: var(--page-shift-x, 0) var(--page-shift-y, 0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: page-in var(--dur-ha) var(--ease-jo) both;
+  mix-blend-mode: normal;
+}
+
+/* Going into a project: the page comes from the right. Coming back: from the left. */
+html:active-view-transition-type(deeper) {
+  --page-shift-x: 1.5rem;
+}
+
+html:active-view-transition-type(shallower) {
+  --page-shift-x: -1.5rem;
+}
+
+/* Moving between pages of the same level: a small rise. A language switch only cross-fades. */
+html:active-view-transition-type(lateral) {
+  --page-shift-y: 0.75rem;
+}
+
+/*
+ * The spine does not take part in the dissolve: it is the fixed point of the site, and the
+ * page changes beside it.
+ */
+.spine {
+  view-transition-name: spine;
+}
+
+::view-transition-group(spine) {
+  animation-duration: var(--dur-kyu);
+}
+
+/*
+ * A track title travels from the tracklist to the top of its page (and back). Each title has
+ * its own view-transition-name, set inline from the project slug; this class times them all.
+ */
+.track-title {
+  view-transition-class: track-title;
+}
+
+::view-transition-group(.track-title) {
+  animation-duration: var(--dur-ha);
+  animation-timing-function: var(--ease-ha);
+}
+
+/* ── 7. Flipping the record (A面 to B面 and back) ────────────────────────────────────────────────
+ * features/side-flip sets `data-flip` on <html> for the length of the transition. The new
+ * side is revealed by a hard edge sweeping from the spine across the sleeve, while the old
+ * side stays still underneath. Named elements are flattened into the page for the occasion so
+ * the edge crosses everything at once.
+ */
+@keyframes flip-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+html[data-flip] * {
+  view-transition-name: none !important;
+}
+
+html[data-flip]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-flip]::view-transition-new(root) {
+  animation: flip-wipe var(--dur-jo) var(--ease-ha) both;
+  mix-blend-mode: normal;
+}
+
+/* ── 8. Reduced motion ────────────────────────────────────────────────────────────────────
+ * Nothing travels. Page changes become a short cross-fade (a sixteenth note), which keeps the
+ * sense that something happened without any movement. The intro, the pulse, the reveals and
+ * the living background are already off: they only exist under `[data-motion='on']`.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    --page-shift-x: 0 !important;
+    --page-shift-y: 0 !important;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 1ms !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--dur-tick) !important;
+    animation-timing-function: linear !important;
+  }
+
+  .track-tag {
+    display: none;
+  }
+}

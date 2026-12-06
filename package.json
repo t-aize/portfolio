@@ -1,56 +1,80 @@
 {
   "name": "portfolio",
-  "type": "module",
-  "version": "0.0.1",
+  "version": "0.0.0",
   "private": true,
+  "description": "Personal portfolio of t-aize, built with TanStack Start and Bun.",
+  "homepage": "https://github.com/t-aize/portfolio#readme",
+  "bugs": {
+    "url": "https://github.com/t-aize/portfolio/issues"
+  },
   "license": "MIT",
-  "packageManager": "bun@1.4.2",
-  "engines": {
-    "node": ">=22.12.0"
+  "author": "Tom B. (https://github.com/t-aize)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t-aize/portfolio.git"
+  },
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "format": "biome format --write .",
-    "format:check": "biome format .",
-    "lint": "biome lint --write .",
-    "lint:check": "biome lint .",
-    "check": "biome check --write .",
-    "ci": "biome ci .",
-    "validate": "bun run ci && bun run typecheck && bun run build",
-    "prepare": "husky"
+    "dev": "vite dev",
+    "build": "vite build && bun scripts/csp.ts",
+    "preview": "vite preview",
+    "lint": "bun x bun@1.4.5-canary.20261205.1 lint --no-script --max-warnings 0",
+    "lint:fix": "bun run lint --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "typecheck": "bun check --no-script",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "test:coverage": "bun test --coverage",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun test",
+    "audit": "bun audit",
+    "deps:check": "bun x taze major --force",
+    "deps:update": "bun x taze major --force -w && bun install",
+    "prepare": "husky",
+    "analyze": "vite build --mode analyze",
+    "fonts:subset": "bun scripts/subset-fonts.ts",
+    "covers:fetch": "bun scripts/fetch-covers.ts",
+    "icons": "bun scripts/icons.ts"
   },
   "dependencies": {
-    "@fontsource/shippori-mincho": "^5.3.0",
-    "@fontsource/zen-kaku-gothic-new": "^5.3.0",
-    "@gsap/react": "^2.1.2",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "gsap": "^3.15.0",
-    "lenis": "^1.3.26",
-    "lucide-react": "^1.41.0",
-    "next": "^16.3.4",
-    "next-intl": "^4.7.6",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.12",
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^26.4.1",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.7",
-    "babel-plugin-react-compiler": "^1.0.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.5.0",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2"
+    "@babel/core": "8.1.5",
+    "@fontsource/shippori-mincho": "5.3.1",
+    "@happy-dom/global-registrator": "21.0.4",
+    "@resvg/resvg-js": "2.6.2",
+    "@rolldown/plugin-babel": "0.3.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/devtools-vite": "0.8.7",
+    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-router-devtools": "1.167.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "babel-plugin-react-compiler": "1.0.0",
+    "husky": "9.1.7",
+    "rollup-plugin-visualizer": "7.3.0",
+    "subset-font": "2.10.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
   },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc,css}": [
-      "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
-    ]
-  }
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "packageManager": "bun@1.4.5",
+  "trustedDependencies": []
 }

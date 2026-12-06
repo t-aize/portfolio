@@ -2,56 +2,47 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
-  workflow_dispatch:
-
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
 
 env:
-  FORCE_COLOR: "1"
+  HUSKY: 0
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ci:
-    name: Lint, type-check & build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
+      - uses: actions/checkout@v7
 
-      - name: Install Bun
-        uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: "1.4.2"
+          bun-version-file: 'package.json'
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Biome (format, lint, assist)
-        run: bun run ci
+      # Known vulnerabilities in the dependency tree. Fails the run when one is published.
+      - name: Audit dependencies
+        run: bun audit
 
-      - name: Type-check
+      - name: Format check
+        run: bun run format:check
+
+      - name: Lint
+        run: bun run lint --format github
+
+      - name: Typecheck
         run: bun run typecheck
+
+      - name: Test
+        run: bun run test
 
       - name: Build
         run: bun run build
-
-      - name: Upload build output
-        uses: actions/upload-artifact@v7.0.1
-        with:
-          name: build-output
-          path: .next/
-          retention-days: 7
-          if-no-files-found: error
-          # .next/ is a dot-directory — upload-artifact's glob excludes
-          # hidden paths by default, which silently matches nothing here.
-          include-hidden-files: true

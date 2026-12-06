@@ -1,0 +1,146 @@
+/*
+ * Base styles: what every element looks like before a component styles it, plus a handful of
+ * named utilities for patterns that repeat across the site.
+ */
+
+@theme inline {
+  /* Preflight reads these two: serif is the default voice of the site, not sans. */
+  --default-font-family: var(--font-serif);
+  --default-mono-font-family: var(--font-mono);
+}
+
+/*
+ * `side-b:` styles an element when the record is on its B side (dark theme). Used for the few
+ * things that must differ per side without waiting for React, such as the theme button.
+ */
+@custom-variant side-b (:root[data-side='b'] &);
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Sections reached from the spine stop a little below the top edge. */
+    scroll-padding-block-start: 2rem;
+  }
+
+  /*
+   * The body has no background of its own: the living background (features/backdrop) sits
+   * between the paper colour of <html> and the content.
+   */
+  body {
+    min-height: 100dvh;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    /* Old-style figures sit in running text like lowercase letters. Mono text opts out below. */
+    font-variant-numeric: oldstyle-nums;
+  }
+
+  /*
+   * Headings are composed, not just big: balanced lines and tight leading. Their weight sits a
+   * step above the text (450 on the variable axis), which is what gives a large serif enough
+   * colour to hold its place over a moving background.
+   */
+  h1,
+  h2,
+  h3 {
+    font-weight: 450;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Japanese text. `lang="ja"` is what selects Japanese glyph forms and lets the browser pick
+   * the right fallback font, so the attribute, not a class, carries the typeface.
+   */
+  :lang(ja) {
+    font-family: var(--font-ja);
+    font-weight: 500;
+    font-variant-numeric: normal;
+    letter-spacing: 0;
+  }
+
+  /* One focus style everywhere: visible on paper and at night, never removed. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--paper);
+  }
+}
+
+/*
+ * The small print of a record sleeve: catalogue numbers, years, labels. Monospaced, uppercase,
+ * widely spaced.
+ */
+@utility small-print {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Vertical setting (縦書き, tategaki): lines run top to bottom and stack right to left.
+ * Japanese stays upright and Latin text turns on its side, exactly as on a printed obi.
+ */
+@utility tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Running text links: underlined, with the underline in the accent colour. */
+@utility text-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--accent);
+  transition: text-decoration-color var(--dur-kyu) var(--ease-kyu);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/*
+ * The living background, before (or without) its shader: two soft pools of the wash colours on
+ * the paper. This is what reduced-motion visitors, no-JavaScript visitors and browsers without
+ * WebGL keep; the canvas fades in above it once the first frame is drawn.
+ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 80% at 85% 0%, var(--wash-a), transparent 62%),
+    radial-gradient(110% 70% at 5% 100%, var(--wash-b), transparent 66%), var(--paper);
+}
+
+.backdrop canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity var(--dur-ma) var(--ease-ha);
+}
+
+.backdrop canvas[data-live] {
+  opacity: 1;
+}

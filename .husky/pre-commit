@@ -1,1 +1,2 @@
-bunx lint-staged
+bun fmt --staged
+bun run lint --staged --no-error-on-unmatched-pattern
