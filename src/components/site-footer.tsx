@@ -28,7 +28,7 @@ export function SiteFooter() {
       <section
         id={stopId('contact')}
         aria-labelledby="contact-heading"
-        className="relative isolate pt-10 pb-16 lg:pt-14 lg:pb-24"
+        className="relative isolate pt-10 pb-[calc(4rem+var(--safe-bottom))] lg:pt-14 lg:pb-[calc(6rem+var(--safe-bottom))]"
       >
         <SectionGloss term="contact" />
         <SectionHeading id="contact-heading" number={stopNumber('contact')}>

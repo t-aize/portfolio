@@ -1,12 +1,17 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
 import {
+  BARS_ATTRIBUTE,
   bootScript,
   CONSOLE_CREDITS,
   INTRO_STORAGE_KEY,
   SCROLLED_STORAGE_KEY,
+  SIDE_CHANGE_EVENT,
+  SIDE_PAPER,
   SIDE_STORAGE_KEY,
 } from '#/design/boot-script'
+
+import { declarations, readTokens } from '../helpers/tokens'
 
 const root = document.documentElement
 const realMatchMedia = globalThis.matchMedia
@@ -30,6 +35,11 @@ function setSystem({ dark, calm }: { dark: boolean; calm: boolean }): void {
 function boot(): void {
   // eslint-disable-next-line no-new-func, @typescript-eslint/no-implied-eval
   Reflect.apply(new Function(bootScript), undefined, [])
+}
+
+/** The theme-color tags written by the boot script. */
+function bars(): NodeListOf<HTMLMetaElement> {
+  return document.head.querySelectorAll(`meta[name="theme-color"][${BARS_ATTRIBUTE}]`)
 }
 
 describe('boot script', () => {
@@ -101,6 +111,32 @@ describe('boot script', () => {
     sessionStorage.setItem(SCROLLED_STORAGE_KEY, '/somewhere-else')
     boot()
     expect(root.dataset['intro']).toBe('short')
+  })
+
+  test('the browser bars take the paper of the side, not of the system', () => {
+    document.head.innerHTML = ''
+
+    // The system is light, but the visitor chose side B.
+    setSystem({ dark: false, calm: false })
+    localStorage.setItem(SIDE_STORAGE_KEY, 'b')
+    boot()
+    expect(bars()).toHaveLength(1)
+    expect(bars()[0]?.getAttribute('media')).toBeNull()
+    expect(bars()[0]?.getAttribute('content')).toBe(SIDE_PAPER.b)
+
+    // The record is flipped with the button: the bars turn with it.
+    root.dataset['side'] = 'a'
+    document.dispatchEvent(new Event(SIDE_CHANGE_EVENT))
+    expect(bars()[0]?.getAttribute('content')).toBe(SIDE_PAPER.a)
+    document.head.innerHTML = ''
+  })
+
+  test.each([
+    ['a', ':root'],
+    ['b', ":root[data-side='b']"],
+  ] as const)('the paper of side %s matches --paper in tokens.css', async (side, selector) => {
+    const tokens = declarations(await readTokens(), selector)
+    expect(tokens['--paper']).toBe(SIDE_PAPER[side])
   })
 
   test('reduced motion: no intro at all', () => {

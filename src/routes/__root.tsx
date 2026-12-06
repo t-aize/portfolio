@@ -37,7 +37,9 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      // `viewport-fit=cover`: the page runs under the notch and the home indicator, and the
+      // spine keeps its controls clear of them with `env(safe-area-inset-*)` (spine.tsx).
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { name: 'author', content: site.name },
       { name: 'color-scheme', content: 'light dark' },
     ],
@@ -87,13 +89,11 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         {/*
-          The browser chrome takes the paper colour of each side. Written here and not in
-          head(): the router keeps one meta per name, and there are two of these. They follow
-          the system preference, not the button: a meta tag cannot read a stored choice.
+          Sets the side of the record and the motion preference before the first paint. It
+          also writes the one `theme-color` tag, which takes the paper of the side shown
+          (`paintBars` in boot-script.ts): a tag rendered here could only follow the system
+          preference, and React reorders and restores the tags it renders.
         */}
-        <meta name="theme-color" content="#f5ecdc" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#16121b" media="(prefers-color-scheme: dark)" />
-        {/* Sets the side of the record and the motion preference before the first paint. */}
         <script dangerouslySetInnerHTML={bootScriptHtml} />
       </head>
       <body>

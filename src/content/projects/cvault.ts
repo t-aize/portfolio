@@ -6,7 +6,7 @@ import type { Project } from '../schema'
  */
 export const cvault: Project = {
   slug: 'cvault',
-  title: 'cvault',
+  title: 'Cvault',
   year: 2026,
   status: 'archived',
   stack: ['C', 'libsodium', 'CMake'],

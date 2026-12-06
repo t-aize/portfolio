@@ -94,13 +94,20 @@ export function startBackdrop(canvas: HTMLCanvasElement): (() => void) | undefin
     canvas.height = height
     gl.viewport(0, 0, width, height)
     gl.uniform2f(resolution, width, height)
+    // Setting the size empties the canvas. Left empty until the next animation frame, the
+    // compositor can show it for one frame: a flash of black, since the canvas is opaque.
+    // Drawing at once, with the last values, closes that gap.
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 
   // Pointer position in the shader's space: 0 to 1, origin at the bottom left. It starts in
   // the upper right, where the light of the cover comes from, until a pointer says otherwise.
   const target = { x: 0.78, y: 0.72 }
   const pointer = { ...target }
+  // A mouse only. On a touch screen a pointer exists only while a finger is down, mostly to
+  // scroll: the glow would jump to every touch and chase the page as it moves.
   const onPointerMove = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
     target.x = event.clientX / innerWidth
     target.y = 1 - event.clientY / innerHeight
   }

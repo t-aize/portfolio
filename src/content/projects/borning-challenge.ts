@@ -10,7 +10,7 @@ import type { Project } from '../schema'
  */
 export const borningChallenge: Project = {
   slug: 'borning-challenge',
-  title: 'Borning Challenge',
+  title: 'Borning challenge',
   year: 2026,
   status: 'archived',
   stack: ['Dart', 'Flutter', 'Python', 'FastAPI', 'MongoDB'],

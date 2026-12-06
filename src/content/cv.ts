@@ -150,8 +150,8 @@ export const cv: Cv = {
   },
 
   profile: {
-    fr: 'J’écris du TypeScript depuis sept ans, de Next.js et NestJS à Elysia et Effect, et du Rust ou du C quand le problème le demande. Je prépare un BTS SIO. À côté, je travaille comme auto-entrepreneur et je construis WYCK, un terminal de trading natif. Je préfère faire peu de choses, mais bien.',
-    en: 'I have been writing TypeScript for seven years, from Next.js and NestJS to Elysia and Effect, and Rust or C when the problem asks for it. I am studying for a BTS SIO. On the side, I work as a self-employed developer and I am building WYCK, a native trading terminal. I would rather make few things, but well.',
+    fr: 'J’écris du TypeScript depuis sept ans, de Next.js et NestJS à Elysia et Effect, et du Rust ou du C quand le problème le demande. Je prépare un BTS SIO. À côté, je travaille comme auto-entrepreneur et je construis Wyck, un terminal de trading natif. Je préfère faire peu de choses, mais bien.',
+    en: 'I have been writing TypeScript for seven years, from Next.js and NestJS to Elysia and Effect, and Rust or C when the problem asks for it. I am studying for a BTS SIO. On the side, I work as a self-employed developer and I am building Wyck, a native trading terminal. I would rather make few things, but well.',
   },
 
   // TODO(tom): a city and a phone number belong here if you want them on paper.
@@ -177,8 +177,8 @@ export const cv: Cv = {
         en: 'Freelance developer, self-employed',
       },
       text: {
-        fr: 'Des sites web complets pour des clients. En parallèle, je conçois et je développe WYCK, mon projet principal.',
-        en: 'Full websites for clients. Alongside, I design and build WYCK, my main project.',
+        fr: 'Des sites web complets pour des clients. En parallèle, je conçois et je développe Wyck, mon projet principal.',
+        en: 'Full websites for clients. Alongside, I design and build Wyck, my main project.',
       },
     },
     {

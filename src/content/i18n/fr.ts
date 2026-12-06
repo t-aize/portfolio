@@ -51,7 +51,7 @@ export const fr = {
     facts: [
       { label: 'Études', value: 'BTS SIO, option SLAM' },
       { label: 'Langage', value: 'TypeScript, depuis sept ans' },
-      { label: 'En cours', value: 'WYCK' },
+      { label: 'En cours', value: 'Wyck' },
     ],
     catalogueHeading: 'Catalogue',
     /** Heading of the short list under the catalogue: projects without a page. */

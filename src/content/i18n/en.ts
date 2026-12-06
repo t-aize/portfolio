@@ -40,7 +40,7 @@ export const en: Dictionary = {
     facts: [
       { label: 'Studies', value: 'BTS SIO in France, software track' },
       { label: 'Language', value: 'TypeScript, for seven years' },
-      { label: 'In progress', value: 'WYCK' },
+      { label: 'In progress', value: 'Wyck' },
     ],
     catalogueHeading: 'Catalogue',
     otherProjects: 'Other projects',

@@ -21,7 +21,7 @@ export interface OtherProject {
 export const otherProjects: readonly OtherProject[] = [
   {
     id: 'odm',
-    title: 'ODM Monitoring',
+    title: 'ODM monitoring',
     stack: ['Next.js', 'tRPC', 'Drizzle', 'SQLite'],
     summary: {
       fr: 'La supervision en temps réel du réseau d’un site industriel, refaite pendant mon stage chez Alstom.',

@@ -3,7 +3,7 @@
  *
  * Voice: first person, short sentences, no superlatives. The facts come from Tom's own answers
  * (born in 2007, BTS SIO SLAM student, TypeScript for about seven years, Scratch in CM2, serious
- * since 5e, self-employed, building WYCK). Ages are written instead of an age in years so the
+ * since 5e, self-employed, building Wyck). Ages are written instead of an age in years so the
  * page does not go stale on his next birthday.
  *
  * TODO(tom): this copy was drafted for you. Read it once and correct anything that does not
@@ -16,13 +16,13 @@ export const about: Localized<readonly string[]> = {
   fr: [
     'J’ai commencé avec Scratch, en CM2. J’avais une dizaine d’années et je voulais comprendre pourquoi les choses bougeaient à l’écran.',
     'En cinquième, c’est devenu sérieux, et je n’ai pas arrêté depuis. TypeScript est resté ma langue principale depuis sept ans, de Next.js et NestJS à Elysia et Effect. Quand le problème le demande, j’écris aussi du Rust, du C, et un peu de PHP, de Python et de Dart.',
-    'Aujourd’hui je prépare un BTS SIO, option SLAM. À côté, je suis auto-entrepreneur et je construis WYCK, un terminal de trading natif. Ensuite, je vise l’ingénierie logicielle, avec la cybersécurité au cœur du travail.',
+    'Aujourd’hui je prépare un BTS SIO, option SLAM. À côté, je suis auto-entrepreneur et je construis Wyck, un terminal de trading natif. Ensuite, je vise l’ingénierie logicielle, avec la cybersécurité au cœur du travail.',
     'Je suis quelqu’un de calme et je préfère faire peu de choses, mais bien. J’écoute énormément de musique japonaise, de la city pop des années 80 à ce qui sort cette semaine. Ça se voit un peu ici.',
   ],
   en: [
     'I started with Scratch, in my last year of primary school. I was about ten and I wanted to understand why things moved on the screen.',
     'Two years later it became serious, and I have not stopped since. TypeScript has stayed my main language for seven years, from Next.js and NestJS to Elysia and Effect. When the problem asks for it, I also write Rust, C, and some PHP, Python and Dart.',
-    'Today I am studying for a BTS SIO, a French two-year software diploma, on the SLAM track. On the side, I am self-employed and I am building WYCK, a native trading terminal. Next, I am aiming for software engineering, with security at the centre of the work.',
+    'Today I am studying for a BTS SIO, a French two-year software diploma, on the SLAM track. On the side, I am self-employed and I am building Wyck, a native trading terminal. Next, I am aiming for software engineering, with security at the centre of the work.',
     'I am a calm person and I would rather make few things, but well. I listen to a lot of Japanese music, from eighties city pop to whatever came out this week. It shows a little here.',
   ],
 }
@@ -33,13 +33,13 @@ export const about: Localized<readonly string[]> = {
  */
 export const now: Localized<readonly string[]> = {
   fr: [
-    'Je construis WYCK.',
+    'Je construis Wyck.',
     'Je prépare mon BTS SIO, option SLAM.',
     'J’apprends le japonais. Je débute.',
     'Je suis ouvert à une alternance, en développement ou en sécurité.',
   ],
   en: [
-    'I am building WYCK.',
+    'I am building Wyck.',
     'I am studying for my BTS SIO, SLAM track.',
     'I am learning Japanese. I am a beginner.',
     'I am open to a work-study position, in software or in security.',

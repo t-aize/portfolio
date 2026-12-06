@@ -69,6 +69,9 @@
   line-height: 1.25;
   text-align: start;
   cursor: pointer;
+  /* Vertical swipes scroll the page; sideways ones turn the record (features/listening/tilt.ts). */
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /*
@@ -84,6 +87,38 @@
 
   [data-shelf='row'] [data-open] .object[data-format='cd'] .object-body {
     translate: calc(var(--s) * 0.34) 0;
+  }
+}
+
+/*
+ * On a phone the record stands alone above its text, in the middle of the column. The box is
+ * wider than the cover (the disc needs room to come out on the right), so a closed record
+ * also steps into the middle of its own box. Opening it moves it back to where it opens from:
+ * the transition on `translate` (`.object-body`) carries it there while the case opens.
+ */
+@media (width < 48rem) {
+  .object {
+    /* Open, a case spans almost twice its width (lid out left, disc out right): it must fit. */
+    --s: clamp(8.5rem, 40vw, 15rem);
+
+    justify-self: center;
+  }
+
+  /*
+   * A compact disc keeps one place, open or closed: centred as a closed case, and the open
+   * one (lid out on the left, disc out on the right) is centred too.
+   */
+  .object[data-format='cd'] .object-body,
+  .release[data-open] .object[data-format='cd'] .object-body {
+    translate: calc(var(--s) * 0.2) 0;
+  }
+
+  .object[data-format='vinyl'] .object-body {
+    translate: calc(var(--s) * 0.33) 0;
+  }
+
+  [data-open] .object[data-format='vinyl'] .object-body {
+    translate: 0 0;
   }
 }
 

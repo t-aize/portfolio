@@ -415,8 +415,18 @@
   transition: font-weight var(--dur-kyu) var(--ease-jo);
 }
 
-.track:hover .track-letter {
-  --w: 0.5;
+/*
+ * Hover only where there is a real hover: a mouse or a trackpad. On a touch screen a tap leaves
+ * `:hover` stuck on the row until the next tap elsewhere, and the catalogue would stay half lit.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .track:hover .track-letter {
+    --w: 0.5;
+  }
+
+  .tracklist:has(.track:hover) .track:not(:hover) {
+    opacity: 0.45;
+  }
 }
 
 .track:focus-within .track-letter {
@@ -428,7 +438,6 @@
   transition: opacity var(--dur-kyu) var(--ease-kyu);
 }
 
-.tracklist:has(.track:hover) .track:not(:hover),
 .tracklist:has(.track:focus-within) .track:not(:focus-within) {
   opacity: 0.45;
 }

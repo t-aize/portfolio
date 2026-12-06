@@ -188,7 +188,7 @@ describe('one site on both sides', () => {
     expect(heading.parentElement).not.toHaveClass('side-b-only')
     expect(rows).toHaveLength(otherProjects.length)
     expect(container.querySelectorAll('[data-other-projects] a')).toHaveLength(0)
-    expect(rows[0]).toHaveTextContent('ODM Monitoring')
+    expect(rows[0]).toHaveTextContent('ODM monitoring')
   })
 
   test('the contact section is a sentence and a list of links, with nothing to operate', async () => {

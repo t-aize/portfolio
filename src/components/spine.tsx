@@ -57,7 +57,7 @@ export function Spine() {
   const parent = parentStop(path)
 
   return (
-    <div className="spine border-rule bg-obi/55 text-ink fixed inset-y-0 left-0 z-40 flex w-(--spine) flex-col items-center justify-between border-r py-4 lg:py-6 print:hidden">
+    <div className="spine border-rule bg-obi/55 text-ink fixed inset-y-0 left-0 z-40 flex w-(--spine) flex-col items-center justify-between border-r print:hidden">
       <SpineLink
         stop={STOPS[0]}
         onHome={onHome}

@@ -10,7 +10,7 @@
  * Title and artist are always visible and in the prerendered HTML. Without JavaScript the
  * hidden block is not hidden at all (see the end of `design/objects.css`).
  */
-import { type KeyboardEvent, useCallback, useEffect, useState } from 'react'
+import { type KeyboardEvent, type MouseEvent, useCallback, useEffect, useState } from 'react'
 
 import { ExternalLink } from '#/components/external-link'
 import covers from '#/content/covers-manifest.json'
@@ -21,7 +21,13 @@ import { useTranslation } from '#/hooks/use-locale'
 import { interpolateText } from '#/lib/interpolate'
 
 import { RecordObject } from './record-object'
-import { onObjectPointerLeave, onObjectPointerMove } from './tilt'
+import {
+  endsDrag,
+  onObjectPointerDown,
+  onObjectPointerEnd,
+  onObjectPointerLeave,
+  onObjectPointerMove,
+} from './tilt'
 
 /** What the cover fetch recorded about each release, by slug. */
 const MANIFEST: Readonly<Record<string, { readonly copyright: string } | undefined>> = covers
@@ -35,7 +41,9 @@ interface ReleaseItemProps {
 export function ReleaseItem({ release, index }: ReleaseItemProps) {
   const { locale, t } = useTranslation()
   const [open, setOpen] = useState(false)
-  const toggle = useCallback(() => {
+  const toggle = useCallback((event: MouseEvent<HTMLElement>) => {
+    // A finger that turned the record and lifted is not a press (see tilt.ts).
+    if (endsDrag(event.currentTarget)) return
     setOpen((value) => !value)
   }, [])
   const closeOnEscape = useCallback((event: KeyboardEvent) => {
@@ -67,7 +75,10 @@ export function ReleaseItem({ release, index }: ReleaseItemProps) {
         })}
         onClick={toggle}
         onKeyDown={closeOnEscape}
+        onPointerDown={onObjectPointerDown}
         onPointerMove={onObjectPointerMove}
+        onPointerUp={onObjectPointerEnd}
+        onPointerCancel={onObjectPointerEnd}
         onPointerLeave={onObjectPointerLeave}
         data-reveal="settle"
         className="object outline-offset-8"

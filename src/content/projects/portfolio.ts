@@ -4,7 +4,7 @@ import { site } from '../site.ts'
 /** This site, listed as a track of its own. Said plainly: the design carries the idea. */
 export const portfolio: Project = {
   slug: 'portfolio',
-  title: 'thisistom.dev',
+  title: 'Portfolio',
   year: 2026,
   status: 'in-progress',
   stack: ['TypeScript', 'TanStack Start', 'React 19', 'Tailwind CSS 4', 'Bun'],

@@ -60,10 +60,31 @@ export const INTRO_STARTED_AT = 'introAt'
 export const CONSOLE_CREDITS =
   'Tom B. The code of this site is public: https://github.com/t-aize/portfolio (credits in /humans.txt)'
 
+/**
+ * The paper colour of each side, mirrored from `--paper` in tokens.css (a test keeps the two
+ * equal). The browser bars take it through `<meta name="theme-color">`: see `paintBars` below.
+ */
+export const SIDE_PAPER = { a: '#f5ecdc', b: '#16121b' } as const satisfies Record<Side, string>
+
+/** Marks the theme-color tag added by the boot script, which follows the side shown. */
+export const BARS_ATTRIBUTE = 'data-side-bars'
+
 export const bootScript = `(function () {
   var root = document.documentElement
   var dark = matchMedia('(prefers-color-scheme: dark)')
   var calm = matchMedia('(prefers-reduced-motion: reduce)')
+  var paper = { a: '${SIDE_PAPER.a}', b: '${SIDE_PAPER.b}' }
+  // The colour of the browser bars. A tag in the prerendered HTML could only follow the system
+  // preference (with a media query); it cannot know a side chosen with the button. This one is
+  // written here, once the side is known, so the bars never show day around a night page.
+  // Without JavaScript there is no tag, and the browser picks its own colour.
+  var bars = document.createElement('meta')
+  bars.name = 'theme-color'
+  bars.setAttribute('${BARS_ATTRIBUTE}', '')
+  document.head.appendChild(bars)
+  function paintBars() {
+    bars.content = paper[root.dataset.side === 'b' ? 'b' : 'a']
+  }
   function stored() {
     try {
       var value = localStorage.getItem('${SIDE_STORAGE_KEY}')
@@ -74,6 +95,7 @@ export const bootScript = `(function () {
   }
   function applySide() {
     root.dataset.side = stored() || (dark.matches ? 'b' : 'a')
+    paintBars()
   }
   function applyMotion() {
     root.dataset.motion = calm.matches ? 'reduced' : 'on'
@@ -107,6 +129,8 @@ export const bootScript = `(function () {
     applySide()
     document.dispatchEvent(new Event('${SIDE_CHANGE_EVENT}'))
   })
+  // The record flipped with the button (features/side-flip): the bars turn with it.
+  document.addEventListener('${SIDE_CHANGE_EVENT}', paintBars)
   calm.addEventListener('change', applyMotion)
   try {
     console.info('${CONSOLE_CREDITS}')

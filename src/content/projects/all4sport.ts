@@ -6,7 +6,7 @@ import type { Project } from '../schema'
  */
 export const all4sport: Project = {
   slug: 'all4sport',
-  title: 'ALL4SPORT',
+  title: 'All4sport',
   year: 2026,
   status: 'archived',
   stack: ['PHP', 'Laravel 13', 'Inertia', 'React', 'TypeScript'],

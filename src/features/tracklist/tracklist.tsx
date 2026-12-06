@@ -67,7 +67,7 @@ export function Tracklist() {
               {trackNumber(index)}
             </span>
 
-            <h3 className="text-5xl lg:text-7xl">
+            <h3 className="text-5xl lg:text-[clamp(3rem,5vw,4.5rem)]">
               <Link
                 data-track
                 to="/{-$locale}/catalogue/$slug"

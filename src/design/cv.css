@@ -592,6 +592,7 @@
 
   :root:has(.cv-screen) body {
     min-block-size: 0;
+    background: none;
   }
 
   :root:has(.cv-screen) :is(.spine, .backdrop, .intro, footer, .cv-chrome) {

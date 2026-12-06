@@ -83,12 +83,22 @@
 /* ── Space ────────────────────────────────────────────────────────────────────────────────
  * The width of the spine, the band fixed to the left edge. The page is offset by the same
  * amount, and the intro lands its own band exactly on it.
+ *
+ * The safe areas are the parts of a phone's screen under the notch, the rounded corners and
+ * the home indicator (the page asks to run under them with `viewport-fit=cover`). On the left,
+ * in landscape, the band grows by that much so its marks stay in view; top and bottom, the
+ * band keeps its controls clear of them (see `.spine` in base.css).
  */
 :root {
-  --spine: 2.5rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --spine: calc(2.5rem + var(--safe-left));
 
   @media (min-width: 64rem) {
-    --spine: 3.25rem;
+    --spine: calc(3.25rem + var(--safe-left));
   }
 }
 

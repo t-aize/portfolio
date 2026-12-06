@@ -17,7 +17,6 @@
 
 @layer base {
   html {
-    background-color: var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -29,10 +28,17 @@
   }
 
   /*
-   * The body has no background of its own: the living background (features/backdrop) sits
-   * between the paper colour of <html> and the content.
+   * The paper colour is set on <body>, not on <html>. With <html> left transparent, the
+   * browser paints the body's background on the whole canvas, under everything, so the living
+   * background (features/backdrop, `z-index: -1`) still sits above it.
+   *
+   * It has to be the body: Safari on iOS 26 no longer reads `<meta name="theme-color">` and
+   * tints its top and bottom bars with the body's background colour instead. A transparent
+   * body there means white bars, which on side B flashed against the dark page each time the
+   * bars slid in or out during a scroll.
    */
   body {
+    background-color: var(--paper);
     min-height: 100dvh;
     font-size: 1.125rem;
     line-height: 1.6;
@@ -120,13 +126,35 @@
 }
 
 /*
+ * The spine on a phone: its signature stays below the notch and its last controls above the
+ * home indicator and the floating bar of the browser. In landscape the band is wider by the
+ * left safe area (`--spine` in tokens.css) and its content keeps to the visible part.
+ */
+.spine {
+  padding-block: max(1rem, var(--safe-top)) max(1rem, var(--safe-bottom));
+  padding-inline-start: var(--safe-left);
+
+  @media (min-width: 64rem) {
+    padding-block: max(1.5rem, var(--safe-top)) max(1.5rem, var(--safe-bottom));
+  }
+}
+
+/*
  * The living background, before (or without) its shader: two soft pools of the wash colours on
  * the paper. This is what reduced-motion visitors, no-JavaScript visitors and browsers without
  * WebGL keep; the canvas fades in above it once the first frame is drawn.
  */
 .backdrop {
   position: fixed;
-  inset: 0;
+  inset-block-start: 0;
+  inset-inline: 0;
+  /*
+   * The largest viewport, not the current one. On a phone the browser's bars slide in and out
+   * while the page scrolls, and the visible height changes with them. Sized on the visible
+   * height, the background would be resized (and its canvas cleared and redrawn) on every one
+   * of those slides, and would leave a strip uncovered under the bars while they move.
+   */
+  block-size: 100lvh;
   z-index: -1;
   background:
     radial-gradient(120% 80% at 85% 0%, var(--wash-a), transparent 62%),
