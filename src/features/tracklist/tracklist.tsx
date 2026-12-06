@@ -104,10 +104,13 @@ export function Tracklist() {
             <li
               key={track.id}
               data-reveal="row"
-              className="border-rule grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b py-4 last:border-b-0 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)_13rem] lg:items-start lg:gap-x-6"
+              className="border-rule grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b py-5 last:border-b-0 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)_13rem] lg:items-start lg:gap-x-6 lg:py-6"
             >
-              <p className="text-ink-soft col-start-2 text-3xl lg:text-4xl">{track.title}</p>
-              <p className="col-start-2 max-w-[46ch] text-lg leading-snug lg:col-start-3">
+              {/* A step below the tracks above, not a footnote: no number and no page tell them apart. */}
+              <p className="col-start-2 text-4xl lg:text-[clamp(2.5rem,4vw,3.5rem)]">
+                {track.title}
+              </p>
+              <p className="col-start-2 max-w-[46ch] text-xl leading-snug lg:col-start-3">
                 {track.summary[locale]}
               </p>
               <p className="small-print text-ink-soft col-start-2 lg:col-start-4 lg:text-right lg:leading-relaxed">
