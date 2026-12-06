@@ -8,7 +8,7 @@
  *     `[data-motion='on']` or `[data-intro]`, attributes set by design/boot-script.ts. Without
  *     JavaScript, or with "reduce motion" asked from the system, the selectors do not match and
  *     the element is simply there. Reduced motion reduces; it never breaks.
- *  2. One tempo. Durations are note values of --bpm and curves are jo, ha or kyū (see
+ *  2. One timing. Durations are multiples of --beat and curves are jo, ha or kyū (see
  *     design/tempo.ts and design/easings.ts). No number is picked by eye.
  *  3. Compositor only. Animations touch opacity, translate, scale and clip-path, nothing that
  *     forces layout, which is what keeps them at sixty frames a second.

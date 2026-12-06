@@ -24,11 +24,17 @@ const withPhoto: Cv = {
 }
 
 describe('<CvSheet>', () => {
-  test('is headed by the full name, then says what Tom is looking for', () => {
+  test('is headed by the full name, then says how to reach Tom', () => {
     const { container } = render(<CvSheet locale="fr" />)
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Tom Bialecki')
-    expect(container.textContent).toContain('Je cherche une alternance')
+    expect(screen.getByRole('link', { name: '06 71 62 31 03' })).toHaveAttribute(
+      'href',
+      'tel:+33671623103',
+    )
+    // A city opens nothing: it is printed as text, not as a link.
+    expect(container.textContent).toContain('Quarouble')
+    expect(screen.queryByRole('link', { name: /Quarouble/u })).toBeNull()
     // A file is also read by machines, in the order of the markup: the name comes first.
     expect(container.textContent?.startsWith(cv.name)).toBe(true)
   })
@@ -70,7 +76,6 @@ describe('<CvSheet>', () => {
       'href',
       site.links.github,
     )
-    expect(screen.getByRole('link', { name: 'thisistom.dev' })).toHaveAttribute('href', site.url)
   })
 
   test('takes its dates from the background and its projects from the catalogue', () => {
@@ -146,7 +151,7 @@ describe('<CvPage>', () => {
       'href',
       cvPdfPath('en'),
     )
-    expect(screen.getByText(/Looking for a work-study contract/u)).toBeInTheDocument()
+    expect(screen.getByText(/English B2/u)).toBeInTheDocument()
   })
 })
 

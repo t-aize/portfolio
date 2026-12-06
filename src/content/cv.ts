@@ -16,14 +16,7 @@
  * The photo: there is none, and the sheet then draws no frame at all. To add one, put the file
  * in `public/cv/` and fill `photo` below (see {@link CvPhoto}). Nothing else has to change.
  *
- * TODO(tom): what a recruiter will look for and that I could not know. Add each one where it
- * is marked below, then run `bun run cv:pdf`:
- * - the city you live in, and how far you can travel;
- * - when the work-study contract should start, its rhythm and its length;
- * - the school and the two years of the BTS, and the diploma you had before it;
- * - the year the freelance activity started;
- * - your level in English (a certificate or a CEFR level), and confirm the list of languages;
- * - a phone number, if you want one on paper.
+ * The personal details (city, phone, school, levels) are Tom's own answers, December 2026.
  */
 import { path as background } from '#/content/profile'
 import { projects } from '#/content/projects'
@@ -50,12 +43,21 @@ export interface CvLink {
   readonly href: string
 }
 
+/** A line of the contact block: a link, or plain text when there is nothing to open. */
+export interface CvChannel {
+  readonly id: string
+  readonly label: Localized
+  readonly text: Localized
+  readonly href?: string
+}
+
 /** A dated line: a job, an internship, a diploma. */
 export interface CvEntry {
   readonly id: string
   readonly period: Localized
   readonly title: Localized
-  readonly text: Localized
+  /** A sentence under the title. A diploma whose name says it all has none. */
+  readonly text?: Localized
   /** Printed after the text. One per language: a page of the site has two addresses. */
   readonly link?: Localized<CvLink>
 }
@@ -83,10 +85,10 @@ export interface Cv {
   readonly photo?: CvPhoto
   /** What I am, in a few words. */
   readonly role: Localized
-  /** What I am looking for. The line a recruiter must not miss. */
-  readonly objective: Localized
+  /** What I am looking for, when I am looking: the line a recruiter must not miss. */
+  readonly objective?: Localized
   readonly profile: Localized
-  readonly contact: readonly (CvLink & { readonly id: string; readonly label: Localized })[]
+  readonly contact: readonly CvChannel[]
   /** Most recent first. */
   readonly experience: readonly CvEntry[]
   readonly education: readonly CvEntry[]
@@ -112,6 +114,11 @@ export function printedUrl(url: string): string {
 
 function link(url: string): CvLink {
   return { text: printedUrl(url), href: url }
+}
+
+/** A contact line that opens an address, printed the same in both languages. */
+function channel(id: string, label: Localized, text: string, href: string): CvChannel {
+  return { id, label, text: { fr: text, en: text }, href }
 }
 
 /** The period of a line of the background, so a date is written in one place only. */
@@ -143,42 +150,47 @@ export const cv: Cv = {
     en: 'TypeScript developer and software student (BTS SIO)',
   },
 
-  // TODO(tom): add the start date, the rhythm and the length of the contract you want.
-  objective: {
-    fr: 'Je cherche une alternance en ingénierie logicielle ou en cybersécurité.',
-    en: 'Looking for a work-study contract in software engineering or security.',
-  },
-
   profile: {
-    fr: 'J’écris du TypeScript depuis sept ans, de Next.js et NestJS à Elysia et Effect, et du Rust ou du C quand le problème le demande. Je prépare un BTS SIO. À côté, je travaille comme auto-entrepreneur et je construis Wyck, un terminal de trading natif. Je préfère faire peu de choses, mais bien.',
-    en: 'I have been writing TypeScript for seven years, from Next.js and NestJS to Elysia and Effect, and Rust or C when the problem asks for it. I am studying for a BTS SIO. On the side, I work as a self-employed developer and I am building Wyck, a native trading terminal. I would rather make few things, but well.',
+    fr: 'J’écris du TypeScript depuis sept ans, de Next.js et NestJS à Elysia et Effect, et du Rust ou du C quand le problème le demande. Je suis en dernière année de BTS SIO. À côté, je développe Wyck, un terminal de trading que je commercialiserai à partir de 2027. Je préfère faire peu de choses, mais bien.',
+    en: 'I have written TypeScript for seven years, from Next.js and NestJS to Elysia and Effect, and Rust or C when the problem asks for it. I am in the final year of a BTS SIO. On the side, I am building Wyck, a trading terminal I will sell from 2027. I would rather make few things, but well.',
   },
 
-  // TODO(tom): a city and a phone number belong here if you want them on paper.
   contact: [
+    channel('email', { fr: 'E-mail', en: 'E-mail' }, site.email, `mailto:${site.email}`),
     {
-      id: 'email',
-      label: { fr: 'E-mail', en: 'E-mail' },
-      text: site.email,
-      href: `mailto:${site.email}`,
+      id: 'phone',
+      label: { fr: 'Téléphone', en: 'Phone' },
+      // Written for a reader abroad in English: with the country code.
+      text: { fr: '06 71 62 31 03', en: '+33 6 71 62 31 03' },
+      href: 'tel:+33671623103',
     },
-    { id: 'linkedin', label: { fr: 'LinkedIn', en: 'LinkedIn' }, ...link(site.links.linkedin) },
-    { id: 'github', label: { fr: 'GitHub', en: 'GitHub' }, ...link(site.links.github) },
-    { id: 'site', label: { fr: 'Site', en: 'Website' }, ...link(site.url) },
+    {
+      id: 'city',
+      label: { fr: 'Ville', en: 'City' },
+      text: { fr: 'Quarouble (Nord), permis B', en: 'Quarouble, France, driving licence' },
+    },
+    channel(
+      'linkedin',
+      { fr: 'LinkedIn', en: 'LinkedIn' },
+      printedUrl(site.links.linkedin),
+      site.links.linkedin,
+    ),
+    channel(
+      'github',
+      { fr: 'GitHub', en: 'GitHub' },
+      printedUrl(site.links.github),
+      site.links.github,
+    ),
   ],
 
   experience: [
     {
       id: 'freelance',
-      // TODO(tom): replace "En cours" with "Depuis 20XX" once the starting year is written.
       period: periodOf('freelance'),
-      title: {
-        fr: 'Développeur indépendant, auto-entrepreneur',
-        en: 'Freelance developer, self-employed',
-      },
+      title: { fr: 'Auto-entrepreneur, Wyck', en: 'Self-employed, Wyck' },
       text: {
-        fr: 'Des sites web complets pour des clients. En parallèle, je conçois et je développe Wyck, mon projet principal.',
-        en: 'Full websites for clients. Alongside, I design and build Wyck, my main project.',
+        fr: 'Conception, développement et commercialisation par abonnement de Wyck, un terminal de trading pour les particuliers et les professionnels.',
+        en: 'Design, development and subscription sales of Wyck, a trading terminal for individuals and professionals.',
       },
     },
     {
@@ -216,22 +228,25 @@ export const cv: Cv = {
   education: [
     {
       id: 'bts',
-      // TODO(tom): name the school and the city, and give the two years ("2025 à 2027").
-      period: { fr: 'En cours', en: 'Ongoing' },
+      period: { fr: '2025 à 2027', en: '2025 to 2027' },
       title: { fr: 'BTS SIO, option SLAM', en: 'BTS SIO, SLAM track' },
       text: {
-        fr: 'Services informatiques aux organisations, option solutions logicielles et applications métiers. Veille technologique sur la cryptographie post-quantique :',
-        en: 'A French two-year diploma in IT services, on the software development track. Technology watch on post-quantum cryptography:',
+        fr: 'Institut Dampierre, Valenciennes. Services informatiques aux organisations, option solutions logicielles et applications métiers. Veille technologique sur la cryptographie post-quantique :',
+        en: 'Institut Dampierre, Valenciennes. A French two-year diploma in IT services, on the software development track. Technology watch on post-quantum cryptography:',
       },
       link: { fr: link(`${site.url}/veille`), en: link(`${site.url}/en/veille`) },
     },
-    // TODO(tom): the diploma you had before the BTS (the baccalauréat, its track and its year).
+    {
+      id: 'bac',
+      period: { fr: '2025', en: '2025' },
+      title: { fr: 'Baccalauréat technologique STI2D', en: 'Technological baccalauréat, STI2D' },
+    },
   ],
 
   projects: [
     fromCatalogue('wyck', {
-      fr: 'Terminal de trading natif pour cTrader. L’application est en Rust avec GPUI, le serveur et le site en TypeScript, dans un seul dépôt. Dépôt privé.',
-      en: 'Native trading terminal for cTrader. The app is written in Rust with GPUI, the server and the website in TypeScript, in a single repository. Private repository.',
+      fr: 'Visualisation et analyse des marchés financiers. Application en Rust avec GPUI, serveur et site en TypeScript. Dépôt privé.',
+      en: 'Visualising and analysing financial markets. App in Rust with GPUI, server and website in TypeScript. Private repository.',
     }),
     fromCatalogue('cvault', {
       fr: 'Magasin clé-valeur chiffré, accessible en TCP : authentification Argon2id, journal et instantanés chiffrés, journal d’audit qui révèle toute altération.',
@@ -294,10 +309,9 @@ export const cv: Cv = {
     {
       id: 'spoken',
       label: { fr: 'Langues', en: 'Spoken languages' },
-      // TODO(tom): add a level to each one ("anglais B2"), and correct the list if it is wrong.
       text: {
-        fr: 'Français, anglais, japonais (débutant)',
-        en: 'French, English, Japanese (beginner)',
+        fr: 'Français (langue maternelle), anglais B2 (compréhension C1)',
+        en: 'French (native), English B2 (C1 in comprehension)',
       },
     },
     {

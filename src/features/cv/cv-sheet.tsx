@@ -23,7 +23,6 @@ import {
   type CvEntry,
   type CvFact,
   cvHeadings,
-  type CvLink,
   type CvProject,
   printedUrl,
 } from '#/content/cv'
@@ -52,11 +51,18 @@ export function CvSheet({ locale, content = cv }: CvSheetProps) {
             <div>
               <h1 className="cv-name">{content.name}</h1>
               <p className="cv-role">{content.role[locale]}</p>
-              <p className="cv-objective">{content.objective[locale]}</p>
+              {content.objective === undefined ? null : (
+                <p className="cv-objective">{content.objective[locale]}</p>
+              )}
             </div>
             <dl className="cv-contact">
               {content.contact.map((channel) => (
-                <Channel key={channel.id} label={channel.label[locale]} link={channel} />
+                <Channel
+                  key={channel.id}
+                  label={channel.label[locale]}
+                  text={channel.text[locale]}
+                  href={channel.href}
+                />
               ))}
             </dl>
           </header>
@@ -111,16 +117,16 @@ export function CvSheet({ locale, content = cv }: CvSheetProps) {
 
 interface ChannelProps {
   readonly label: string
-  readonly link: CvLink
+  readonly text: string
+  /** What the line opens. A city opens nothing and is printed as plain text. */
+  readonly href: string | undefined
 }
 
-function Channel({ label, link }: ChannelProps) {
+function Channel({ label, text, href }: ChannelProps) {
   return (
     <>
       <dt className="cv-small">{label}</dt>
-      <dd>
-        <a href={link.href}>{link.text}</a>
-      </dd>
+      <dd>{href === undefined ? text : <a href={href}>{text}</a>}</dd>
     </>
   )
 }
@@ -151,15 +157,17 @@ function Entry({ entry, locale }: EntryProps) {
         <h3 className="cv-entry-title">{entry.title[locale]}</h3>
         <p className="cv-small cv-entry-when">{entry.period[locale]}</p>
       </div>
-      <p className="cv-entry-text">
-        {entry.text[locale]}
-        {entry.link === undefined ? null : (
-          <>
-            {' '}
-            <a href={entry.link[locale].href}>{entry.link[locale].text}</a>
-          </>
-        )}
-      </p>
+      {entry.text === undefined ? null : (
+        <p className="cv-entry-text">
+          {entry.text[locale]}
+          {entry.link === undefined ? null : (
+            <>
+              {' '}
+              <a href={entry.link[locale].href}>{entry.link[locale].text}</a>
+            </>
+          )}
+        </p>
+      )}
     </li>
   )
 }

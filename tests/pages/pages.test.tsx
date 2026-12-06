@@ -87,15 +87,14 @@ describe('<LegalPage>', () => {
     expect(screen.getByText(/Vercel Inc\./u)).toBeInTheDocument()
   })
 
-  test('gives an address to write to, signs with an initial and prints no postal address', async () => {
+  test('gives an address to write to, names the publisher in full and prints no postal address', async () => {
     const { container } = await renderAt('/en/mentions-legales', <LegalPage />)
 
     expect(screen.getByRole('link', { name: site.email })).toHaveAttribute(
       'href',
       `mailto:${site.email}`,
     )
-    expect(container.textContent).toContain('Tom B.')
-    expect(container.textContent).not.toContain('Bialecki,')
+    expect(container.textContent).toContain('the personal site of Tom Bialecki')
     expect(container.textContent).toContain('does not print his home address')
   })
 })

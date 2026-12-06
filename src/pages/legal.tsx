@@ -10,12 +10,9 @@
  * browser) and whose the album covers are, and it gives the address to write to. No postal
  * address is printed, and none may be added by guessing.
  *
- * TODO(tom): two things to decide.
- * - The notice signs "Tom B." while the CV, one click away, prints your full name. That is
- *   allowed, but you may prefer the notice to carry the full name too.
- * - It assumes the site is not part of your business. If you use it to find clients as a
- *   self-employed developer, the law asks for your full name, an address and your registration
- *   number instead. A site that looks for a work-study contract is not that.
+ * TODO(tom): it assumes the site is not part of your business. Once Wyck is sold (from 2027),
+ * a site that promotes it as a self-employed activity must print your address and your SIREN
+ * number as well. A personal site that only mentions it is not that.
  */
 import { PageHeader } from '#/components/headings'
 import { legal, LEGAL_SECTIONS } from '#/content/legal'

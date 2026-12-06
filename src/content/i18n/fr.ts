@@ -44,8 +44,8 @@ export const fr = {
 
   home: {
     title: 'Tom B., développeur',
-    /** The sentence on the sleeve. Two short statements: what I do, and where I am going. */
-    statement: 'Je construis des logiciels calmement. Puis j’apprends à les défendre.',
+    /** The sentence on the sleeve: what I do, plainly. The lead under it says where I am going. */
+    statement: 'Je développe des logiciels, du web au bureau.',
     lead: 'Je m’appelle Tom et je suis né en 2007. Je vise l’ingénierie logicielle et la cybersécurité. Ce site montre ce que je fabrique et ce que j’écoute.',
     /** The credits at the bottom of the cover: three facts, each a label and its value. */
     facts: [

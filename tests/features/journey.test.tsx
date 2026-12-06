@@ -46,9 +46,7 @@ describe('<Cover>', () => {
 
   test('the statement is in the markup as plain text, whatever the motion', async () => {
     await renderAt('/en', <Cover />)
-    expect(
-      screen.getByText('I build software calmly. Then I learn how to defend it.'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('I build software, from the web to the desktop.')).toBeInTheDocument()
   })
 })
 

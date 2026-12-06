@@ -3,7 +3,7 @@
  *
  * Two layers:
  *  1. Raw custom properties on :root. They change with the side of the record (A面 / B面) and
- *     carry the tempo. Tests read this file: contrast ratios, easing curves and the BPM are
+ *     carry the timing. Tests read this file: contrast ratios, easing curves and durations are
  *     checked against their TypeScript mirrors (design/tempo.ts, design/easings.ts).
  *  2. A Tailwind theme that maps those properties to utilities (bg-paper, text-ink, ease-jo and so on).
  *     Tailwind's default palette is removed on purpose: the site has a dozen colours, and a
@@ -65,12 +65,11 @@
 }
 
 /* ── Time ─────────────────────────────────────────────────────────────────────────────────
- * One tempo, and note values derived from it. See design/tempo.ts for the reasoning and the
- * jo-ha-kyū (序破急) mapping. Changing --bpm retimes the whole site.
+ * One base length, the beat, and every duration a multiple of it. See design/tempo.ts for the
+ * reasoning and the jo-ha-kyū (序破急) mapping. Changing --beat retimes the whole site.
  */
 :root {
-  --bpm: 112;
-  --beat: calc(60s / var(--bpm));
+  --beat: 536ms;
 
   --dur-ma: calc(var(--beat) * 2);
   --dur-jo: calc(var(--beat) * 1.5);

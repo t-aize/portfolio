@@ -35,7 +35,7 @@ export const en: Dictionary = {
 
   home: {
     title: 'Tom B., developer',
-    statement: 'I build software calmly. Then I learn how to defend it.',
+    statement: 'I build software, from the web to the desktop.',
     lead: 'My name is Tom and I was born in 2007. I am aiming for software engineering and security. This site shows what I make and what I listen to.',
     facts: [
       { label: 'Studies', value: 'BTS SIO in France, software track' },
