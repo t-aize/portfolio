@@ -21,7 +21,7 @@
     "dev": "vite dev",
     "build": "vite build && bun scripts/csp.ts",
     "preview": "vite preview",
-    "lint": "bun x bun@1.4.5-canary.20261205.1 lint --no-script --max-warnings 0",
+    "lint": "bun x bun@1.4.5-canary.20261213.1 lint --no-script --max-warnings 0",
     "lint:fix": "bun run lint --fix",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
@@ -31,8 +31,8 @@
     "test:coverage": "bun test --coverage",
     "check": "bun run format:check && bun run lint && bun run typecheck && bun test",
     "audit": "bun audit",
-    "deps:check": "bun x taze major --force",
-    "deps:update": "bun x taze major --force -w && bun install",
+    "deps:check": "bun x taze major --force --include-locked",
+    "deps:update": "bun x taze major --force --include-locked -w && bun install",
     "prepare": "husky",
     "analyze": "vite build --mode analyze",
     "fonts:subset": "bun scripts/subset-fonts.ts",
@@ -49,7 +49,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@babel/core": "8.1.5",
+    "@babel/core": "8.1.7",
     "@fontsource/shippori-mincho": "5.3.1",
     "@happy-dom/global-registrator": "21.0.4",
     "@resvg/resvg-js": "2.6.2",
