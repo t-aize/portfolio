@@ -2,7 +2,7 @@
  * Draws the icons of the site and its social images, and writes them to `public/`.
  *
  * Run with `bun run icons`. Everything it writes is committed, so a build does not depend on
- * it; run it again after changing the mark, a colour token, or the sentence of the cover.
+ * it; run it again after changing the mark, a colour token, or the name of the site.
  *
  * Why a script and not files made by hand: the mark exists in nine sizes and shapes, and the
  * social image in two languages. Drawn once here, as SVG text, they cannot drift apart, and
@@ -14,7 +14,8 @@
  * - `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, and
  *   `icon-maskable-512.png`, whose drawing stays inside the safe zone launchers may crop to;
  * - `site.webmanifest`;
- * - `og/fr.png` and `og/en.png`: the 1200 by 630 image shown when a page is shared.
+ * - `og/fr.png` and `og/en.png`: the 1200 by 630 image shown when a page is shared. After
+ *   changing it, raise `SOCIAL_IMAGE.version` in `src/lib/seo.ts`.
  *
  * The mark: the site seen as a record. A sleeve the colour of the paper, the vermilion spine
  * that runs down the left edge of every page, and the disc. Three flat shapes, so that it
@@ -32,7 +33,6 @@ import path from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import subsetFont from 'subset-font'
 
-import { en } from '../src/content/i18n/en.ts'
 import { fr } from '../src/content/i18n/fr.ts'
 import { japanese } from '../src/content/japanese.ts'
 import { site } from '../src/content/site.ts'
@@ -48,6 +48,9 @@ interface Palette {
   readonly surface: string
   readonly ink: string
   readonly inkSoft: string
+  readonly rule: string
+  readonly washA: string
+  readonly washB: string
 }
 
 /**
@@ -66,6 +69,9 @@ function paletteFrom(tokens: string, occurrence: 0 | 1): Palette {
     surface: read('surface'),
     ink: read('ink'),
     inkSoft: read('ink-soft'),
+    rule: read('rule'),
+    washA: read('wash-a'),
+    washB: read('wash-b'),
   }
 }
 
@@ -227,43 +233,42 @@ interface OgFonts {
   readonly japanese: string
 }
 
+/** One tint of the living background, fading out from a corner of the social image. */
+function wash(id: string, x: number, y: number, colour: string): string {
+  return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="820"><stop offset="0" stop-color="${colour}"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`
+}
+
 /**
- * The image of a shared link: the cover of the site, reduced to what it is made of. The spine
- * on the left with the signature, the sentence of the cover, and the edge of a disc.
+ * The image of a shared link: a name, the signature, and the small print of the footer under
+ * its rule. Nothing else, because an app shows it a few hundred pixels wide, next to the title
+ * and the description of the page: a sentence here would be small and said twice.
+ *
+ * It is set on side B, whose two washes light the corners as the living background does.
  */
-function ogSvg(statement: string, role: string, fonts: OgFonts): string {
-  // The sentence of the cover is two short statements: one per line.
-  const lines = statement.split(/(?<=\.)\s+/u)
+function ogSvg(role: string, fonts: OgFonts): string {
   const host = new URL(site.url).host
-  const grooves = [232, 214, 196, 178, 160, 142]
-    .map(
-      (r) =>
-        `<circle cx="1050" cy="640" r="${r}" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>`,
-    )
-    .join('')
+  const left = 80
+  const right = OG_WIDTH - left
+  const canvas = `width="${OG_WIDTH}" height="${OG_HEIGHT}"`
+  const smallPrint = `y="562" font-family="${fonts.mono}" font-size="30" letter-spacing="3.6" fill="${dark.inkSoft}"`
 
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">`,
-    `<rect width="${OG_WIDTH}" height="${OG_HEIGHT}" fill="${light.paper}"/>`,
-    // The spine, as on every page of the site.
-    `<rect width="96" height="${OG_HEIGHT}" fill="${light.surface}"/>`,
-    `<rect x="94" width="2" height="${OG_HEIGHT}" fill="${VERMILION}"/>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" ${canvas} viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">`,
+    `<defs>${wash('wash-a', OG_WIDTH, 0, dark.washA)}${wash('wash-b', 0, OG_HEIGHT, dark.washB)}</defs>`,
+    `<rect ${canvas} fill="${dark.paper}"/>`,
+    `<rect ${canvas} fill="url(#wash-a)"/>`,
+    `<rect ${canvas} fill="url(#wash-b)"/>`,
+    // The signature, vertical and large as on the cover. The thin stroke stands for the
+    // semi-bold the browser makes out of the only weight of the font.
     ...Array.from(
       japanese.signature.text,
       (character, index) =>
-        `<text x="48" y="${96 + index * 46}" text-anchor="middle" font-family="${fonts.japanese}" font-size="40" fill="${VERMILION}">${character}</text>`,
+        `<text x="1040" y="${236 + index * 200}" text-anchor="middle" font-family="${fonts.japanese}" font-size="216" fill="${AMBER}" stroke="${AMBER}" stroke-width="5">${character}</text>`,
     ),
-    // The disc, leaving by the lower right corner.
-    `<circle cx="1050" cy="640" r="250" fill="${light.ink}"/>`,
-    grooves,
-    `<circle cx="1050" cy="640" r="92" fill="${VERMILION}"/>`,
-    `<circle cx="1050" cy="640" r="9" fill="${light.paper}"/>`,
-    `<text x="176" y="150" font-family="${fonts.mono}" font-size="24" letter-spacing="3" fill="${VERMILION}">${escapeXml(site.name.toUpperCase())}</text>`,
-    ...lines.map(
-      (line, index) =>
-        `<text x="176" y="${262 + index * 78}" font-family="${fonts.text}" font-size="58" fill="${light.ink}">${escapeXml(line)}</text>`,
-    ),
-    `<text x="176" y="548" font-family="${fonts.mono}" font-size="22" letter-spacing="2.6" fill="${light.inkSoft}">${escapeXml(`${role}, ${host}`.toUpperCase())}</text>`,
+    `<text x="${left - 6}" y="436" font-family="${fonts.text}" font-size="200" letter-spacing="-6" fill="${dark.ink}">${escapeXml(site.name)}</text>`,
+    `<rect x="${left}" y="498" width="${right - left}" height="2" fill="${dark.rule}"/>`,
+    `<text x="${left}" ${smallPrint}>${escapeXml(host.toUpperCase())}</text>`,
+    `<text x="${right}" text-anchor="end" ${smallPrint}>${escapeXml(role.toUpperCase())}</text>`,
     `</svg>`,
   ].join('')
 }
@@ -320,22 +325,18 @@ await write(
 )
 
 const ROLES = { fr: 'Développeur', en: 'Developer' } as const
-const dictionaries = { fr, en } as const
-const ogText = Object.values(dictionaries)
-  .map((dictionary) => dictionary.home.statement)
-  .join('')
-const monoText = `${site.name}${Object.values(ROLES).join('')}, ${new URL(site.url).host}`
+const monoText = `${Object.values(ROLES).join('')}${new URL(site.url).host}`.toUpperCase()
 
 const fontDirectory = await mkdtemp(path.join(tmpdir(), 'portfolio-icons-'))
 try {
   const text = await loadFont(
     'node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
-    ogText,
+    site.name,
     fontDirectory,
   )
   const mono = await loadFont(
     'node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2',
-    `${monoText}${monoText.toUpperCase()}`,
+    monoText,
     fontDirectory,
   )
   const signature = await loadFont(
@@ -348,10 +349,7 @@ try {
 
   await Promise.all(
     (['fr', 'en'] as const).map((locale) =>
-      write(
-        `og/${locale}.png`,
-        png(ogSvg(dictionaries[locale].home.statement, ROLES[locale], fonts), files),
-      ),
+      write(`og/${locale}.png`, png(ogSvg(ROLES[locale], fonts), files)),
     ),
   )
 } finally {

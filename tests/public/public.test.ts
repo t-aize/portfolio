@@ -7,7 +7,7 @@ import path from 'node:path'
 
 import { releases } from '#/content/listening'
 import { site } from '#/content/site'
-import { SOCIAL_IMAGE, socialImagePath } from '#/lib/seo'
+import { seo, SOCIAL_IMAGE, socialImagePath } from '#/lib/seo'
 
 const publicDirectory = path.resolve(import.meta.dir, '../../public')
 
@@ -61,6 +61,14 @@ describe('social images', () => {
 
     expect(await pngSize(socialImagePath('fr'))).toEqual(size)
     expect(await pngSize(socialImagePath('en'))).toEqual(size)
+  })
+
+  test('its address carries the number of the drawing, so that a new one is fetched', () => {
+    const { meta } = seo({ locale: 'fr', path: '/', title: 'Tom B.', description: '' })
+    const content = `${site.url}/og/fr.png?v=${SOCIAL_IMAGE.version}`
+
+    expect(meta).toContainEqual({ property: 'og:image', content })
+    expect(meta).toContainEqual({ name: 'twitter:image', content })
   })
 })
 
