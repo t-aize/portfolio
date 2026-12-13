@@ -6,15 +6,19 @@
  * translation (hreflang, both directions, plus `x-default`), and social tags that match.
  *
  * The social image is one static picture per language, drawn by `scripts/icons.ts`: the
- * sentence of the cover on the paper of the site. Every page of a language shares it.
+ * name, the signature and the small print of the footer. Every page of a language shares it.
  */
 import { absoluteUrl, alternatesFor } from '#/content/pages'
 import { site } from '#/content/site'
 
 import { type Locale, localizePath, otherLocale } from './locale'
 
-/** Size of the social images written by `scripts/icons.ts`. */
-export const SOCIAL_IMAGE = { width: 1200, height: 630 } as const
+/**
+ * The social images written by `scripts/icons.ts`: their size, and the number of the drawing.
+ * Discord and the others keep an image for as long as its address stays the same, so the
+ * number is part of the address: raise it whenever the drawing changes.
+ */
+export const SOCIAL_IMAGE = { width: 1200, height: 630, version: 2 } as const
 
 /** Public path of the social image of a language. */
 export function socialImagePath(locale: Locale): string {
@@ -44,7 +48,7 @@ export function pageTitle(title: string): string {
 export function seo({ locale, path, title, description, noIndex = false }: SeoInput) {
   const fullTitle = pageTitle(title)
   const canonical = absoluteUrl(localizePath(locale, path))
-  const image = absoluteUrl(socialImagePath(locale))
+  const image = `${absoluteUrl(socialImagePath(locale))}?v=${SOCIAL_IMAGE.version}`
 
   return {
     meta: [
