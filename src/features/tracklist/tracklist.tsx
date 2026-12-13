@@ -58,7 +58,7 @@ export function Tracklist() {
             data-track-row
             data-reveal="row"
             data-tag={tagText(project)}
-            className="track group border-rule relative grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b py-5 last:border-b-0 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)_13rem] lg:items-start lg:gap-x-6 lg:py-6"
+            className="track group border-rule relative grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b py-5 last:border-b-0 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)_13rem] lg:items-center lg:gap-x-6 lg:py-6"
           >
             <span
               aria-hidden="true"
@@ -104,7 +104,7 @@ export function Tracklist() {
             <li
               key={track.id}
               data-reveal="row"
-              className="border-rule grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b py-5 last:border-b-0 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)_13rem] lg:items-start lg:gap-x-6 lg:py-6"
+              className="border-rule grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b py-5 last:border-b-0 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)_13rem] lg:items-center lg:gap-x-6 lg:py-6"
             >
               {/* A step below the tracks above, not a footnote: no number and no page tell them apart. */}
               <p className="col-start-2 text-4xl lg:text-[clamp(2.5rem,4vw,3.5rem)]">
