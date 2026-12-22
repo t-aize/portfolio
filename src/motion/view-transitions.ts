@@ -1,5 +1,6 @@
 /**
- * Page transitions: which kind of transition a navigation is, and a guard for a router bug.
+ * Page transitions: which kind of transition a navigation is, which titles travel with it, and a
+ * guard for a router bug.
  *
  * The router runs every navigation inside `document.startViewTransition()`. This module decides
  * the *type* of each transition from where the visitor comes from and where they go; the CSS in
@@ -54,6 +55,31 @@ export function resolveTransitionTypes({
   return ['lateral']
 }
 
+/** A title that may travel from one page to the other (`features/tracklist/track.ts`). */
+const TRAVELLING = '.track-title'
+
+/**
+ * Leaves in place the titles that are off screen, and returns what puts their name back.
+ *
+ * A shared title flies from where it was to where it is on the next page. That reads as one
+ * object moving only when both places can be seen: from the bottom of the catalogue to the top
+ * of a page, it would cross the whole screen towards something nobody is looking at. So a title
+ * out of sight gives up its `view-transition-name` for the length of the transition, and is
+ * carried by the page like any other text.
+ */
+export function holdTitlesOutOfSight(root: ParentNode, screenHeight: number): () => void {
+  const held = [...root.querySelectorAll<HTMLElement>(TRAVELLING)]
+    .filter((title) => {
+      const { top, bottom } = title.getBoundingClientRect()
+      return bottom <= 0 || top >= screenHeight
+    })
+    .map((title) => ({ title, name: title.style.viewTransitionName }))
+  for (const { title } of held) title.style.viewTransitionName = 'none'
+  return () => {
+    for (const { title, name } of held) title.style.viewTransitionName = name
+  }
+}
+
 /** The slice of `Document` the guard touches, so tests can pass a plain object. */
 interface ViewTransitionHost {
   startViewTransition?: Document['startViewTransition']
@@ -76,17 +102,34 @@ function ignore(): void {}
  * TanStack/router#7906.
  *
  * The guard wraps `startViewTransition` once and attaches a no-op handler to `ready` and
- * `finished`. It changes nothing else: same arguments, same return value. Remove it when the
- * router handles those promises itself.
+ * `finished`. It also holds the titles that nobody can see (`holdTitlesOutOfSight`), before the
+ * browser looks at each of the two pages. Once the router handles those promises itself, only
+ * that second part has to stay.
  */
 export function installViewTransitionGuard(host: ViewTransitionHost = document): void {
   const original = host.startViewTransition
   if (typeof original !== 'function' || GUARDED in original) return
 
-  const guarded: Document['startViewTransition'] = (...parameters) => {
-    const transition = original.apply(host, parameters)
+  const guarded: Document['startViewTransition'] = (request) => {
+    const releases = [holdTitlesOutOfSight(document, innerHeight)]
+    const update = typeof request === 'function' ? request : request?.update
+    // The page has changed and scrolled, and the browser has not looked at it yet.
+    const updateThenHold = async () => {
+      await update?.()
+      releases.push(holdTitlesOutOfSight(document, innerHeight))
+    }
+    const release = () => {
+      for (const give of releases) give()
+    }
+
+    const transition = original.call(
+      host,
+      typeof request === 'object' && request !== null
+        ? { ...request, update: updateThenHold }
+        : updateThenHold,
+    )
     void transition.ready.catch(ignore)
-    void transition.finished.catch(ignore)
+    void transition.finished.catch(ignore).then(release)
     return transition
   }
 

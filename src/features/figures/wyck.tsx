@@ -1,7 +1,7 @@
 /**
  * Wyck: a chart that is alive, and a stop to move.
  *
- * It shows where the project began: a tool that works out the size of a position by itself. The
+ * It shows where the project began: the sum its author did by hand before every position. The
  * stop is a native slider stood up along the prices, so it works with a mouse, a finger and the
  * arrow keys. The last candle keeps trading while the chart is on screen.
  */
@@ -11,7 +11,6 @@ import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import { figures } from '#/content/figures'
 import { boxPath, hatchPath, linePath, scribblePath } from '#/features/annotations/rough'
 import { useLocale } from '#/hooks/use-locale'
-import { interpolate } from '#/lib/interpolate'
 
 import { FigureFrame } from './figure'
 import { type Candle, market, positionFor, trade } from './market'
@@ -168,7 +167,17 @@ export function WyckFigure() {
         </svg>
 
         <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[10%] font-mono text-xs">
-          {LEVELS.filter((level) => Math.abs(level - stop) > 0.6).map((level) => (
+          {Math.abs(ENTRY - stop) > 0.6 ? (
+            <span
+              className="text-ink absolute right-3 hidden -translate-y-1/2 font-serif text-base italic sm:block"
+              style={{ top: share(ENTRY) }}
+            >
+              {copy.entry}
+            </span>
+          ) : null}
+          {LEVELS.filter(
+            (level) => Math.abs(level - stop) > 0.6 && Math.abs(level - ENTRY) > 0.6,
+          ).map((level) => (
             <span
               key={level}
               className="text-ink-soft absolute right-3 -translate-y-1/2 tabular-nums"
@@ -210,12 +219,16 @@ export function WyckFigure() {
         </span>
       </motion.div>
 
-      <p className="mt-5 max-w-[34ch] text-2xl leading-snug lg:text-3xl lg:leading-snug">
-        {interpolate(position.side === 'long' ? copy.buy : copy.sell, {
-          size: <Amount strong>{price.format(position.size)}</Amount>,
-          risk: <Amount>{String(RISK)}</Amount>,
-          stop: <Amount>{price.format(stop)}</Amount>,
-        })}
+      <p className="mt-6 grid w-fit grid-cols-[auto_auto_auto_auto_auto] gap-x-3 sm:gap-x-6">
+        <Term value={String(RISK)} label={copy.risk} />
+        <Sign>÷</Sign>
+        <Term value={price.format(position.distance)} label={copy.distance} />
+        <Sign>=</Sign>
+        <Term
+          value={price.format(position.size)}
+          label={position.side === 'long' ? copy.buy : copy.sell}
+          strong
+        />
       </p>
     </FigureFrame>
   )
@@ -267,15 +280,33 @@ function Grip() {
   )
 }
 
-interface AmountProps {
+interface TermProps {
+  readonly value: string
+  readonly label: string
   readonly strong?: boolean
-  readonly children: string
 }
 
-/** A number in the sentence. It does not shake the words around it when it changes. */
-function Amount({ strong = false, children }: AmountProps) {
+/** A number of the sum, with what it is written under it. */
+function Term({ value, label, strong = false }: TermProps) {
   return (
-    <span className={`whitespace-nowrap tabular-nums ${strong ? 'text-accent' : ''}`}>
+    <span className="flex flex-col">
+      <span
+        className={`text-[clamp(1.75rem,1.1rem+2.9vw,4.25rem)] leading-none tabular-nums ${
+          strong ? 'text-accent' : ''
+        }`}
+      >
+        {value}
+      </span>{' '}
+      <span className="text-ink-soft mt-2 max-w-[14ch] leading-tight italic sm:text-lg sm:leading-tight">
+        {label}
+      </span>
+    </span>
+  )
+}
+
+function Sign({ children }: { readonly children: string }) {
+  return (
+    <span className="text-ink-soft text-[clamp(1.75rem,1.1rem+2.9vw,4.25rem)] leading-none">
       {children}
     </span>
   )

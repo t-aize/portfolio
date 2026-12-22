@@ -8,7 +8,15 @@ import { describe, expect, test } from 'bun:test'
 import { annotate, wordsOf } from '#/features/annotations/annotated-text'
 import { placeFor, shiftFor } from '#/features/annotations/popup'
 import { markPath, seedOf } from '#/features/annotations/rough'
-import { bufferSize, MAX_PIXEL_RATIO, parseHex, scrollProgress } from '#/features/backdrop/math'
+import {
+  bufferSize,
+  fieldSize,
+  MAX_PIXEL_RATIO,
+  parseHex,
+  scrollProgress,
+  wander,
+} from '#/features/backdrop/math'
+import { FIELD_SHADER, PAPER_SHADER } from '#/features/backdrop/shader'
 import {
   ARM_LENGTH,
   armAngle,
@@ -39,10 +47,27 @@ describe('backdrop', () => {
     expect(parseHex('')).toBeUndefined()
   })
 
-  test('the buffer is half the CSS size, and stops growing on dense screens', () => {
-    expect(bufferSize(1000, 1)).toBe(500)
+  test('the buffer follows the screen, and stops growing on dense ones', () => {
+    expect(bufferSize(1000, 1)).toBe(1000)
     expect(bufferSize(1000, 3)).toBe(bufferSize(1000, MAX_PIXEL_RATIO))
     expect(bufferSize(0, 2)).toBe(1)
+    expect(fieldSize(1440)).toBe(480)
+  })
+
+  test('without a mouse, the light walks on the page and never leaves it', () => {
+    for (let seconds = 0; seconds < 120; seconds += 1) {
+      const { x, y } = wander(seconds)
+      expect(Math.min(x, y)).toBeGreaterThan(0)
+      expect(Math.max(x, y)).toBeLessThan(1)
+    }
+  })
+
+  test('the shaders draw their random numbers from integers', () => {
+    // A hash of floats gives another picture on another graphics chip, broken into tiles.
+    for (const shader of [FIELD_SHADER, PAPER_SHADER]) {
+      expect(shader).toContain('float random(ivec2 point)')
+      expect(shader).not.toMatch(/fract\(|sin\(/)
+    }
   })
 
   test('scroll progress runs from 0 to 1 and survives a page that does not scroll', () => {

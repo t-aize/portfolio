@@ -260,8 +260,8 @@ export const cv: Cv = {
 
   projects: [
     fromCatalogue('wyck', {
-      fr: 'Visualisation et analyse des marchés financiers. Application et serveur en Rust, sites en TypeScript. Dépôt privé.',
-      en: 'Visualising and analysing financial markets. App and server in Rust, sites in TypeScript. Private repository.',
+      fr: 'Un terminal qui calcule lui-même la taille des positions. Application et serveur en Rust, sites en TypeScript. Dépôt privé.',
+      en: 'A terminal that sizes positions by itself. App and server in Rust, sites in TypeScript. Private repository.',
     }),
     fromCatalogue('cvault', {
       fr: 'Magasin clé-valeur chiffré, accessible en TCP : authentification Argon2id, journal et instantanés chiffrés, journal d’audit qui révèle toute altération.',

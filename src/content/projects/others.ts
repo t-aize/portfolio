@@ -23,8 +23,8 @@ export const otherProjects: readonly OtherProject[] = [
     title: 'Aurum',
     stack: ['Bun', 'TypeScript', 'OpenTUI', 'Effect'],
     summary: {
-      fr: 'Le premier pas vers Wyck : un petit terminal en ligne de commande, branché sur cTrader, pour suivre mes positions et calculer leur taille.',
-      en: 'The first step towards Wyck: a small command-line terminal, connected to cTrader, to follow my positions and size them.',
+      fr: 'Le premier pas vers Wyck, « or » en latin : un petit terminal en ligne de commande, relié à cTrader par MCP, qui calcule la taille d’une position et la prend.',
+      en: 'The first step towards Wyck, Latin for "gold": a small command-line terminal, connected to cTrader through MCP, that sizes a position and takes it.',
     },
   },
   {

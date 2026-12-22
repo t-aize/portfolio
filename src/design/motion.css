@@ -307,6 +307,11 @@ html:active-view-transition-type(lateral) {
   animation-timing-function: var(--ease-ha);
 }
 
+/* The other end is off screen: the title does not travel, and leaves with the page it was on. */
+::view-transition-old(.track-title):only-child {
+  animation-duration: var(--dur-kyu);
+}
+
 /* ── 5. Flipping the record (A面 to B面 and back) ────────────────────────────────────────────────
  * features/side-flip sets `data-flip` on <html> for the length of the transition, and the point
  * that was pressed as `--flip-x` and `--flip-y`. The new side opens from there, as a disc that

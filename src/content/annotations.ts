@@ -89,7 +89,7 @@ export const aboutNotes: Localized<readonly Note[]> = {
     {
       term: 'Wyck',
       title: 'Avant Wyck',
-      text: 'Il y a eu Aurum, un petit terminal en ligne de commande, puis un essai sur le web, qui ramait.',
+      text: 'Il y a eu Aurum, un petit terminal qui calculait la taille de mes positions, puis un essai sur le web, qui ramait.',
       mark: 'circle',
     },
     {
@@ -135,7 +135,7 @@ export const aboutNotes: Localized<readonly Note[]> = {
     {
       term: 'Wyck',
       title: 'Before Wyck',
-      text: 'There was Aurum, a small command-line terminal, then an attempt on the web, which lagged.',
+      text: 'There was Aurum, a small terminal that worked out the size of my positions, then an attempt on the web, which lagged.',
       mark: 'circle',
     },
     {

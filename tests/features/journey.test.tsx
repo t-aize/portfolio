@@ -127,22 +127,27 @@ describe('demonstrations', () => {
 
   test('Wyck: moving the stop changes the size', async () => {
     const { container } = await renderAt('/en', <ProjectFigure slug="wyck" />)
-    const size = () => container.querySelector('figure > p')?.textContent
+    const size = () => container.querySelector('figure > p > span:last-child')?.textContent
     const before = size()
     const stop = screen.getByRole('slider', { name: 'Stop' })
     fireEvent.change(stop, { target: { value: String(Number(stop.getAttribute('min')) + 1) } })
-    expect(before).toStartWith('Buy ')
+    expect(before).toEndWith('the size to buy')
     expect(size()).not.toBe(before)
   })
 
-  test('ODM: a switch is a toggle button', async () => {
-    await renderAt('/en', <ProjectFigure slug="odm" />)
-    fireEvent.click(screen.getByRole('button', { name: 'Cut switch B' }))
-    expect(screen.getByRole('button', { name: 'Restore switch B' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
-    expect(screen.getByRole('status')).toHaveTextContent('0 ping lost out of 3')
+  test('ODM: it opens on a failure told once, and a switch can be plugged and unplugged', async () => {
+    const { container } = await renderAt('/en', <ProjectFigure slug="odm" />)
+    const alerts = () => [...container.querySelectorAll('dd')].map((entry) => entry.textContent)
+    expect(screen.getByRole('status')).toHaveTextContent('Switch B is down')
+    expect(alerts()).toEqual(['5 alerts', '1 alert'])
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch B plug back in' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Everything answers')
+
+    // Nothing is announced before the failure is confirmed.
+    fireEvent.click(screen.getByRole('button', { name: 'Switch A unplug' }))
+    expect(screen.getByRole('status')).toHaveTextContent('0 out of 3')
+    expect(alerts()).toEqual(['nothing to report', 'nothing to report'])
   })
 })
 

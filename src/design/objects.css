@@ -98,7 +98,9 @@
 
 .gloss {
   flex: none;
-  padding-block-end: 0.35em;
+  /* Under the word. The word is vertical: its block axis is horizontal, and padding there would
+     push it off the middle of its own box, where the bubble points. */
+  padding-inline-end: 0.23em;
   color: var(--accent);
   font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.6rem);
   line-height: 1;
@@ -186,29 +188,31 @@
 
 /* ── Demonstrations ───────────────────────────────────────────────────────────────────────
  * They are drawn on the page itself, in its ink and with the same pencil as the annotations:
- * no frame, no panel. Only the switches of the network need a ground, to cover the lines.
+ * no frame, no panel.
  */
-.switch {
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  background-color: var(--paper);
+.unplug {
+  border-radius: 12px;
   color: var(--ink);
   cursor: pointer;
-  transition:
-    border-color var(--dur-tick) var(--ease-kyu),
-    color var(--dur-tick) var(--ease-kyu),
-    scale var(--dur-kyu) var(--ease-jo);
+  transition: color var(--dur-tick) var(--ease-kyu);
 
   &:hover {
-    border-color: var(--accent);
     color: var(--accent);
-    scale: 1.08;
   }
 
-  &[aria-pressed='true'] {
-    border-color: var(--signal);
-    border-style: dashed;
+  &[data-cut] {
     color: var(--signal);
+  }
+}
+
+.unplug-word {
+  color: var(--ink-soft);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+
+  .unplug:hover &,
+  .unplug[data-cut] & {
+    color: inherit;
   }
 }
 

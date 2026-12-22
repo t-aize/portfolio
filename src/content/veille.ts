@@ -70,7 +70,7 @@ export interface VeilleFigure {
 }
 
 /** Date of the last revision of the whole page. */
-export const updated = '2026-12-06'
+export const updated = '2026-12-22'
 
 /** The question the watch answers ("problématique"). */
 export const question: Localized = {
@@ -158,7 +158,7 @@ export const standards: readonly VeilleStandard[] = [
       en: 'Replaces the Diffie-Hellman exchange. It is built on lattices. This is the one browsers already use, combined with X25519.',
     },
     status: { fr: 'Norme finale, 13 août 2024', en: 'Final standard, 13 August 2024' },
-    sources: ['nist-fips'],
+    sources: ['nist-fips', 'rfc-10024', 'cloudflare-visibility'],
   },
   {
     name: 'ML-DSA',
@@ -190,10 +190,10 @@ export const standards: readonly VeilleStandard[] = [
       en: 'The backup for ML-KEM, built on error-correcting codes. It is heavier than ML-KEM.',
     },
     status: {
-      fr: 'Choisi le 11 mars 2025, norme finale attendue en 2027',
-      en: 'Selected on 11 March 2025, final standard expected in 2027',
+      fr: 'Choisi le 11 mars 2025, norme en préparation, annoncée pour 2027',
+      en: 'Selected on 11 March 2025, standard in preparation, announced for 2027',
     },
-    sources: ['nist-hqc'],
+    sources: ['nist-hqc', 'nist-ir8547'],
   },
   {
     name: 'FN-DSA',
@@ -207,7 +207,7 @@ export const standards: readonly VeilleStandard[] = [
       fr: 'Toujours en cours de normalisation fin 2026',
       en: 'Still being standardised at the end of 2026',
     },
-    sources: ['nist-fips', 'nist-pqc'],
+    sources: ['nist-2022', 'nist-fips', 'nist-pqc'],
   },
 ]
 
@@ -224,10 +224,10 @@ export const timeline: readonly VeilleEvent[] = [
   {
     date: '2022',
     text: {
-      fr: 'Les premiers algorithmes sont retenus, dont Kyber, Dilithium et Falcon. La NSA publie CNSA 2.0, son calendrier pour les systèmes de sécurité nationale américains, avec 2035 pour horizon.',
-      en: 'The first algorithms are selected, among them Kyber, Dilithium and Falcon. The NSA publishes CNSA 2.0, its calendar for US national security systems, with 2035 as the horizon.',
+      fr: 'Les premiers algorithmes sont retenus, dont Kyber, Dilithium et Falcon. La NSA publie CNSA 2.0, ses exigences post-quantiques pour les systèmes de sécurité nationale américains.',
+      en: 'The first algorithms are selected, among them Kyber, Dilithium and Falcon. The NSA publishes CNSA 2.0, its post-quantum requirements for US national security systems.',
     },
-    sources: ['nist-pqc', 'nsa-cnsa'],
+    sources: ['nist-2022', 'nsa-cnsa'],
   },
   {
     date: '2024-08-13',
@@ -262,28 +262,44 @@ export const timeline: readonly VeilleEvent[] = [
     sources: ['eu'],
   },
   {
-    date: '2026-03',
+    date: '2025-11',
+    text: {
+      fr: 'Microsoft rend ML-KEM et ML-DSA disponibles pour les développeurs dans Windows 11, Windows Server 2025 et .NET 10.',
+      en: 'Microsoft makes ML-KEM and ML-DSA available to developers in Windows 11, Windows Server 2025 and .NET 10.',
+    },
+    sources: ['microsoft'],
+  },
+  {
+    date: '2026-03-30',
     text: {
       fr: 'Google et la start-up Oratomic publient le même jour deux estimations très à la baisse de la machine nécessaire pour casser les courbes elliptiques.',
       en: 'Google and the start-up Oratomic publish, on the same day, two much lower estimates of the machine needed to break elliptic curves.',
     },
-    sources: ['physicsworld', 'helpnet'],
+    sources: ['google-ecc', 'oratomic', 'physicsworld'],
   },
   {
     date: '2026-06-22',
     text: {
-      fr: 'Un décret présidentiel américain (Executive Order 14412) demande aux agences fédérales et à leurs fournisseurs de migrer leurs systèmes les plus importants d’ici 2030 ou 2031.',
-      en: 'A US executive order (EO 14412) directs federal agencies and their contractors to migrate their high-value systems by 2030 or 2031.',
+      fr: 'Un décret présidentiel américain (Executive Order 14412) demande aux agences fédérales de migrer leurs systèmes les plus importants : l’échange de clé avant fin 2030, les signatures avant fin 2031. Une règle est prévue pour leurs fournisseurs.',
+      en: 'A US executive order (EO 14412) directs federal agencies to migrate their most important systems: key exchange by the end of 2030, signatures by the end of 2031. A rule is planned for their contractors.',
     },
-    sources: ['foley'],
+    sources: ['eo-14412'],
   },
   {
     date: '2026-07-28',
     text: {
-      fr: 'Des chercheurs d’Anthropic, aidés d’un modèle d’IA, publient une attaque contre HAWK, une signature post-quantique alors candidate au NIST.',
-      en: 'Researchers at Anthropic, helped by an AI model, publish an attack on HAWK, a post-quantum signature that was then a candidate at NIST.',
+      fr: 'Des chercheurs d’Anthropic, aidés d’un modèle d’IA, publient une attaque contre HAWK, une signature post-quantique alors candidate au NIST. Ses auteurs la retirent le lendemain.',
+      en: 'Researchers at Anthropic, helped by an AI model, publish an attack on HAWK, a post-quantum signature that was then a candidate at NIST. Its authors withdraw it the next day.',
     },
-    sources: ['anthropic-hawk'],
+    sources: ['anthropic-hawk', 'hawk-withdrawal'],
+  },
+  {
+    date: '2026-08',
+    text: {
+      fr: 'L’IETF publie la RFC 10024, qui normalise l’échange hybride dans TLS 1.3, dont X25519MLKEM768.',
+      en: 'The IETF publishes RFC 10024, which standardises the hybrid exchange in TLS 1.3, including X25519MLKEM768.',
+    },
+    sources: ['rfc-10024'],
   },
   {
     date: '2026-09-29',
@@ -294,20 +310,44 @@ export const timeline: readonly VeilleEvent[] = [
     sources: ['cloudflare-visibility'],
   },
   {
+    date: '2026-10-27',
+    text: {
+      fr: 'Le NIST publie la version finale de son rapport IR 8547 : RSA et les courbes elliptiques seront dépréciés après 2030, puis interdits dans ses normes après 2035.',
+      en: 'NIST publishes the final version of its report IR 8547: RSA and elliptic curves will be deprecated after 2030, then disallowed in its standards after 2035.',
+    },
+    sources: ['nist-ir8547'],
+  },
+  {
+    date: '2026-11-25',
+    text: {
+      fr: 'La Commission européenne propose le Quantum Act, un règlement qui doit aussi préparer la transition post-quantique. Ce n’est encore qu’une proposition.',
+      en: 'The European Commission proposes the Quantum Act, a regulation that should also prepare the post-quantum transition. It is only a proposal so far.',
+    },
+    sources: ['quantum-act'],
+  },
+  {
     date: '2026-11-30',
     text: {
-      fr: 'Anthropic publie quatre articles théoriques sur les réseaux euclidiens, dont un algorithme quantique. Un groupe de cryptographes, le CIRG, conclut le jour même que les normes du NIST ne sont pas compromises.',
-      en: 'Anthropic publishes four theoretical papers on lattices, one of them a quantum algorithm. A group of cryptographers, CIRG, concludes the same day that the NIST standards are not compromised.',
+      fr: 'Anthropic publie quatre articles théoriques sur les réseaux euclidiens, dont un algorithme quantique. Un groupe de cryptographes, le CIRG, conclut le jour même que l’attaque est très loin de compromettre les normes du NIST.',
+      en: 'Anthropic publishes four theoretical papers on lattices, one of them a quantum algorithm. A group of cryptographers, CIRG, concludes the same day that the attack falls far short of compromising the NIST standards.',
     },
-    sources: ['datacamp'],
+    sources: ['anthropic-lattices', 'cirg'],
   },
   {
     date: '2026-12-02',
     text: {
-      fr: 'La Maison-Blanche (ONCD), la NSA et la CISA déclarent que ces avancées ne sont pas une menace immédiate et généralisée, et demandent d’accélérer la migration.',
-      en: 'The White House (ONCD), the NSA and CISA state that these advances are not an immediate and widespread threat, and ask for the migration to be accelerated.',
+      fr: 'La Maison-Blanche (ONCD), la NSA et la CISA annoncent que des entreprises d’IA ont fait des découvertes qui touchent la sécurité d’une partie de la cryptographie utilisée aujourd’hui. Elles n’y voient pas de menace immédiate et généralisée, mais demandent de moderniser vite.',
+      en: 'The White House (ONCD), the NSA and CISA announce that AI companies have made discoveries that affect the security of some of the cryptography used today. They do not see an immediate and widespread threat, but ask for a fast upgrade.',
     },
-    sources: ['foley'],
+    sources: ['cisa'],
+  },
+  {
+    date: '2026-12-03',
+    text: {
+      fr: 'Le NIST dit garder confiance dans ses normes post-quantiques, et annonce un calendrier plus serré pour abandonner les anciens algorithmes.',
+      en: 'NIST says it remains confident in its post-quantum standards, and announces a tighter calendar for dropping the old algorithms.',
+    },
+    sources: ['nist-statement'],
   },
   {
     date: '2026-12-03',
@@ -320,10 +360,18 @@ export const timeline: readonly VeilleEvent[] = [
   {
     date: '2026-12-04',
     text: {
-      fr: 'L’ANSSI publie son avis : pas de menace opérationnelle immédiate, et un calendrier maintenu.',
-      en: 'ANSSI, the French cybersecurity agency, publishes its opinion: no immediate operational threat, and an unchanged calendar.',
+      fr: 'L’ANSSI publie son avis sur les articles de novembre : pas d’implication pratique immédiate, et un calendrier maintenu.',
+      en: 'ANSSI, the French cybersecurity agency, publishes its opinion on the November papers: no immediate practical implication, and an unchanged calendar.',
     },
-    sources: ['anssi-avis', 'lmi'],
+    sources: ['anssi-avis'],
+  },
+  {
+    date: '2026-12-05',
+    text: {
+      fr: 'Anthropic et OpenAI confirment avoir trouvé, chacun de leur côté, des faiblesses dans une partie de la cryptographie qui protège Internet. Les normes post-quantiques du NIST ne sont pas touchées, et les détails restent secrets.',
+      en: 'Anthropic and OpenAI confirm that they separately found weaknesses in some of the cryptography that protects the Internet. The NIST post-quantum standards are not affected, and the details stay secret.',
+    },
+    sources: ['ai-joint'],
   },
 ]
 
@@ -332,26 +380,42 @@ export const deadlines: readonly VeilleEvent[] = [
   {
     date: '2026',
     text: {
-      fr: 'Union européenne : chaque État membre doit avoir commencé sa transition avant la fin de l’année.',
-      en: 'European Union: every member state should have started its transition by the end of the year.',
+      fr: 'Union européenne : chaque État membre est appelé à avoir commencé sa transition avant la fin de l’année, avec une première feuille de route nationale.',
+      en: 'European Union: every member state is asked to have started its transition by the end of the year, with a first national roadmap.',
     },
     sources: ['eu'],
   },
   {
     date: '2027',
     text: {
-      fr: 'ANSSI : la menace quantique entre dans les exigences de qualification des produits les plus critiques. Cloudflare : tous les produits post-quantiques avant la fin de l’année. NIST : norme finale de HQC attendue.',
-      en: 'ANSSI: the quantum threat enters the qualification requirements of the most critical products. Cloudflare: every product post-quantum by the end of the year. NIST: final HQC standard expected.',
+      fr: 'ANSSI : la menace quantique entre dans les exigences de qualification des produits les plus critiques. Cloudflare : tous les produits post-quantiques avant la fin de l’année. NIST : norme finale de HQC annoncée.',
+      en: 'ANSSI: the quantum threat enters the qualification requirements of the most critical products. Cloudflare: every product post-quantum by the end of the year. NIST: final HQC standard announced.',
     },
-    sources: ['lmi', 'cloudflare-2027', 'nist-hqc'],
+    sources: ['anssi-avis', 'cloudflare-2027', 'nist-hqc'],
+  },
+  {
+    date: '2027-01-01',
+    text: {
+      fr: 'NSA : tout nouvel achat pour les systèmes de sécurité nationale américains doit respecter CNSA 2.0, sauf exception.',
+      en: 'NSA: every new purchase for US national security systems must comply with CNSA 2.0, barring exceptions.',
+    },
+    sources: ['cnsa-faq'],
+  },
+  {
+    date: '2027-03-15',
+    text: {
+      fr: 'Chrome et Edge prévoient de ne plus faire confiance aux autorités de certification publiques dont la clé utilise la courbe elliptique P-256. Windows retire les racines en P-256 dès le 23 février.',
+      en: 'Chrome and Edge plan to stop trusting public certification authorities whose key uses the P-256 elliptic curve. Windows removes P-256 roots from 23 February.',
+    },
+    sources: ['chrome-p256', 'microsoft-p256'],
   },
   {
     date: '2028',
     text: {
-      fr: 'ANSSI : la même exigence s’étend aux autres produits concernés.',
-      en: 'ANSSI: the same requirement extends to the other products concerned.',
+      fr: 'ANSSI : la même exigence de qualification s’étend aux autres produits.',
+      en: 'ANSSI: the same qualification requirement extends to the other products.',
     },
-    sources: ['lmi'],
+    sources: ['anssi-avis'],
   },
   {
     date: '2029',
@@ -359,15 +423,23 @@ export const deadlines: readonly VeilleEvent[] = [
       fr: 'Google : échéance interne pour sa propre migration.',
       en: 'Google: internal deadline for its own migration.',
     },
-    sources: ['physicsworld'],
+    sources: ['google-2029', 'physicsworld'],
   },
   {
     date: '2030',
     text: {
-      fr: 'ANSSI : les systèmes sensibles doivent avoir migré, et il ne sera plus raisonnable d’acheter un produit sans cryptographie post-quantique. Union européenne : infrastructures critiques protégées avant la fin de l’année.',
-      en: 'ANSSI: sensitive systems should have migrated, and buying a product without post-quantum cryptography will no longer be reasonable. European Union: critical infrastructures protected by the end of the year.',
+      fr: 'ANSSI : les systèmes sensibles devraient avoir migré avant la fin de l’année, et il ne sera ensuite plus raisonnable d’acheter un produit sans cryptographie post-quantique. Union européenne : usages à haut risque migrés avant la fin de l’année.',
+      en: 'ANSSI: sensitive systems should have migrated by the end of the year, and buying a product without post-quantum cryptography will no longer be reasonable after that. European Union: high-risk uses migrated by the end of the year.',
     },
-    sources: ['lmi', 'anssi-faq', 'eu'],
+    sources: ['anssi-avis', 'anssi-faq', 'eu'],
+  },
+  {
+    date: '2035',
+    text: {
+      fr: 'NIST : RSA et les courbes elliptiques sortent de ses normes après cette date. Un calendrier plus serré est annoncé, pas encore publié. Union européenne : usages à risque moyen migrés.',
+      en: 'NIST: RSA and elliptic curves leave its standards after this date. A tighter calendar is announced, not published yet. European Union: medium-risk uses migrated.',
+    },
+    sources: ['nist-ir8547', 'nist-statement', 'eu'],
   },
 ]
 
@@ -391,10 +463,10 @@ export const figures: readonly VeilleFigure[] = [
   {
     value: { fr: '500 000', en: '500,000' },
     label: {
-      fr: 'qubits pour casser une courbe elliptique de 256 bits en 18 minutes environ, estimation de Google, mars 2026. Sa puce actuelle en compte 105.',
-      en: 'qubits to break a 256-bit elliptic curve in about 18 minutes, Google estimate, March 2026. Its current chip has 105.',
+      fr: 'qubits au plus pour casser une courbe elliptique de 256 bits en 18 minutes environ, estimation de Google, mars 2026. Sa puce Willow en compte 105.',
+      en: 'qubits at most to break a 256-bit elliptic curve in about 18 minutes, Google estimate, March 2026. Its Willow chip has 105.',
     },
-    sources: ['physicsworld'],
+    sources: ['google-ecc', 'physicsworld'],
   },
 ]
 
@@ -408,15 +480,15 @@ export const findings: readonly VeilleFinding[] = [
     },
     paragraphs: {
       fr: [
-        'En décembre 2026, 73 % des connexions humaines vers Cloudflare utilisent un échange de clé post-quantique. Il est toujours hybride : X25519 et ML-KEM ensemble. Le navigateur le fait seul, sans réglage.',
-        'Le reste du trajet suit mal. En septembre, seuls 15 % environ des serveurs d’origine acceptaient cet échange. L’authentification commence à peine : Cloudflare prévoit ses premiers certificats post-quantiques pour début 2027.',
+        'En décembre 2026, 73 % des connexions humaines vers Cloudflare utilisent un échange de clé post-quantique. C’est un échange hybride : X25519 et ML-KEM ensemble. Le navigateur le fait seul, sans réglage. Depuis août, cet échange a sa norme pour TLS, la RFC 10024.',
+        'Le reste du trajet suit mal. En septembre, seuls 15 % environ des serveurs d’origine utilisaient cet échange. L’authentification commence à peine : Cloudflare prévoit ses premiers certificats post-quantiques pour début 2027.',
       ],
       en: [
-        'In December 2026, 73% of human connections to Cloudflare use a post-quantum key exchange. It is always hybrid: X25519 and ML-KEM together. The browser does it alone, with nothing to configure.',
-        'The rest of the path lags behind. In September, only about 15% of origin servers accepted this exchange. Authentication has barely started: Cloudflare plans its first post-quantum certificates for early 2027.',
+        'In December 2026, 73% of human connections to Cloudflare use a post-quantum key exchange. It is a hybrid exchange: X25519 and ML-KEM together. The browser does it alone, with nothing to configure. Since August, this exchange has its standard for TLS, RFC 10024.',
+        'The rest of the path lags behind. In September, only about 15% of origin servers used this exchange. Authentication has barely started: Cloudflare plans its first post-quantum certificates for early 2027.',
       ],
     },
-    sources: ['cloudflare-2027', 'cloudflare-visibility'],
+    sources: ['cloudflare-2027', 'cloudflare-visibility', 'rfc-10024'],
   },
   {
     id: 'hardware',
@@ -426,15 +498,15 @@ export const findings: readonly VeilleFinding[] = [
     },
     paragraphs: {
       fr: [
-        'Les estimations baissent vite. En mars 2026, Google a estimé qu’une machine de 500 000 qubits supraconducteurs casserait une courbe elliptique de 256 bits en 18 minutes environ. Le même jour, Oratomic a publié une estimation à 26 000 qubits et dix jours de calcul, avec une autre technologie.',
-        'Il faut garder les proportions. La puce actuelle de Google compte 105 qubits, et l’estimation d’Oratomic n’a pas été relue par des pairs. Google s’est tout de même fixé 2029 pour finir sa propre migration.',
+        'Les estimations baissent vite. En mars 2026, Google a estimé qu’une machine de moins de 500 000 qubits supraconducteurs casserait une courbe elliptique de 256 bits en 18 minutes environ. Le même jour, Oratomic a publié une estimation à 26 000 qubits et une dizaine de jours de calcul, avec une autre technologie.',
+        'Il faut garder les proportions. La puce Willow de Google compte 105 qubits, et l’estimation d’Oratomic n’avait pas été relue par des pairs en mai. Google s’est tout de même fixé 2029 pour finir sa propre migration.',
       ],
       en: [
-        'The estimates are falling fast. In March 2026, Google estimated that a machine of 500,000 superconducting qubits would break a 256-bit elliptic curve in about 18 minutes. On the same day, Oratomic published an estimate of 26,000 qubits and ten days of computation, with another technology.',
-        'This needs perspective. The current Google chip has 105 qubits, and the Oratomic estimate has not been peer-reviewed. Google has still set itself 2029 to finish its own migration.',
+        'The estimates are falling fast. In March 2026, Google estimated that a machine of fewer than 500,000 superconducting qubits would break a 256-bit elliptic curve in about 18 minutes. On the same day, Oratomic published an estimate of 26,000 qubits and about ten days of computation, with another technology.',
+        'This needs perspective. The Google Willow chip has 105 qubits, and the Oratomic estimate had not been peer-reviewed in May. Google has still set itself 2029 to finish its own migration.',
       ],
     },
-    sources: ['physicsworld', 'helpnet'],
+    sources: ['google-ecc', 'oratomic', 'physicsworld', 'google-2029'],
   },
   {
     id: 'ai',
@@ -444,15 +516,25 @@ export const findings: readonly VeilleFinding[] = [
     },
     paragraphs: {
       fr: [
-        'C’est la nouveauté de 2026. En juillet, des chercheurs d’Anthropic ont trouvé avec un modèle d’IA une attaque contre HAWK, une signature candidate : il faut à peu près doubler la taille de ses clés pour retrouver le même niveau de sécurité. Fin novembre, la même entreprise a publié quatre articles sur les réseaux euclidiens, la famille mathématique de ML-KEM et de ML-DSA.',
-        'Aucune norme publiée n’est cassée. Le CIRG, un groupe de 21 cryptographes, a conclu que l’attaque restait très loin de menacer les normes du NIST. Les agences américaines et l’ANSSI disent la même chose : pas de menace immédiate, et une raison de plus de ne pas dépendre d’une seule famille d’algorithmes.',
+        'C’est la nouveauté de 2026. En juillet, des chercheurs d’Anthropic ont trouvé avec un modèle d’IA une attaque contre HAWK, une signature candidate : il aurait fallu doubler la taille de ses clés pour retrouver le même niveau de sécurité, et ses auteurs l’ont retirée. Fin novembre, la même entreprise a publié quatre articles sur les réseaux euclidiens, la famille mathématique de ML-KEM et de ML-DSA.',
+        'Aucune norme post-quantique publiée n’est cassée. Le CIRG, un groupe de cryptographes, a conclu que l’attaque de novembre était très loin de compromettre les normes du NIST, tout en s’attendant à ce qu’elle soit améliorée. Le NIST garde confiance dans ses normes, et l’ANSSI y voit une raison de plus de ne pas dépendre d’une seule famille d’algorithmes.',
+        'L’annonce de décembre est différente : elle concerne la cryptographie classique, celle d’aujourd’hui. Selon Cloudflare, ces faiblesses s’exploitent sans ordinateur quantique. Anthropic et OpenAI ne disent pas quels algorithmes sont touchés. C’est une deuxième raison de migrer, qui s’ajoute à la machine quantique.',
       ],
       en: [
-        'This is what is new in 2026. In July, researchers at Anthropic used an AI model to find an attack on HAWK, a candidate signature: its keys must roughly double in size to reach the same security level. At the end of November, the same company published four papers on lattices, the mathematical family of ML-KEM and ML-DSA.',
-        'No published standard is broken. CIRG, a group of 21 cryptographers, concluded that the attack falls far short of threatening the NIST standards. The US agencies and ANSSI say the same thing: no immediate threat, and one more reason not to depend on a single family of algorithms.',
+        'This is what is new in 2026. In July, researchers at Anthropic used an AI model to find an attack on HAWK, a candidate signature: its keys would have had to double in size to reach the same security level, and its authors withdrew it. At the end of November, the same company published four papers on lattices, the mathematical family of ML-KEM and ML-DSA.',
+        'No published post-quantum standard is broken. CIRG, a group of cryptographers, concluded that the November attack falls far short of compromising the NIST standards, while expecting it to be improved. NIST remains confident in its standards, and ANSSI sees one more reason not to depend on a single family of algorithms.',
+        'The December announcement is different: it concerns classical cryptography, the one in use today. According to Cloudflare, these weaknesses can be exploited without a quantum computer. Anthropic and OpenAI do not say which algorithms are affected. It is a second reason to migrate, on top of the quantum machine.',
       ],
     },
-    sources: ['anthropic-hawk', 'datacamp', 'foley', 'lmi'],
+    sources: [
+      'anthropic-hawk',
+      'hawk-withdrawal',
+      'cirg',
+      'nist-statement',
+      'anssi-avis',
+      'ai-joint',
+      'cloudflare-domain',
+    ],
   },
   {
     id: 'calendars',
@@ -463,21 +545,21 @@ export const findings: readonly VeilleFinding[] = [
     paragraphs: {
       fr: [
         'En France, l’ANSSI maintient son cap : qualification des produits les plus critiques dès 2027, des autres en 2028, et migration des systèmes sensibles avant fin 2030. Elle insiste sur l’hybridation : on ajoute l’algorithme post-quantique à l’algorithme classique, on ne remplace pas l’un par l’autre.',
-        'L’Union européenne demande à chaque État membre d’avoir commencé avant fin 2026, donc maintenant. Cloudflare a avancé son objectif de deux ans.',
+        'L’Union européenne demande à chaque État membre d’avoir commencé avant fin 2026, donc maintenant. Aux États-Unis, le NIST avait fixé 2035 en octobre, et annonce déjà un calendrier plus serré. Cloudflare a avancé son objectif de deux ans.',
       ],
       en: [
         'In France, ANSSI holds its course: qualification of the most critical products from 2027, of the others in 2028, and migration of sensitive systems by the end of 2030. It insists on hybridisation: the post-quantum algorithm is added to the classical one, it does not replace it.',
-        'The European Union asks every member state to have started by the end of 2026, which means now. Cloudflare has brought its target forward by two years.',
+        'The European Union asks every member state to have started by the end of 2026, which means now. In the United States, NIST had set 2035 in October, and already announces a tighter calendar. Cloudflare has brought its target forward by two years.',
       ],
     },
-    sources: ['lmi', 'anssi-avis', 'anssi-faq', 'eu', 'cloudflare-2027'],
+    sources: ['anssi-avis', 'anssi-faq', 'eu', 'nist-ir8547', 'nist-statement', 'cloudflare-2027'],
   },
 ]
 
 /** The answer to the question, in a few lines. */
 export const conclusion: Localized = {
-  fr: 'Fin 2026, le chiffrement des échanges est en bonne voie, surtout grâce aux navigateurs. Il reste les serveurs, l’authentification et l’inventaire, et les premières échéances tombent en 2027.',
-  en: 'At the end of 2026, the encryption of exchanges is well under way, mostly thanks to browsers. Servers, authentication and inventories remain, and the first deadlines fall in 2027.',
+  fr: 'Fin 2026, le chiffrement des échanges est en bonne voie, surtout grâce aux navigateurs. Il reste les serveurs, l’authentification et l’inventaire. Les premières échéances tombent en 2027, et l’IA donne une deuxième raison de ne pas attendre la machine quantique.',
+  en: 'At the end of 2026, the encryption of exchanges is well under way, mostly thanks to browsers. Servers, authentication and inventories remain. The first deadlines fall in 2027, and AI gives a second reason not to wait for the quantum machine.',
 }
 
 /** What a developer can do with all this. */
@@ -500,38 +582,49 @@ export const takeaways: readonly {
       fr: 'Si le choix de l’algorithme est un paramètre, on peut le changer le jour où il le faut. L’ANSSI appelle cela la crypto-agilité.',
       en: 'If the choice of algorithm is a setting, it can be changed the day it has to be. ANSSI calls this crypto-agility.',
     },
-    sources: ['lmi'],
+    sources: ['anssi-avis'],
   },
   {
     heading: { fr: 'Savoir où est la cryptographie', en: 'Know where the cryptography is' },
     text: {
-      fr: 'Avant de migrer, il faut un inventaire : certificats, VPN, signatures, authentification. C’est une des recommandations de l’ANSSI.',
-      en: 'Before migrating, an inventory is needed: certificates, VPNs, signatures, authentication. It is one of the ANSSI recommendations.',
+      fr: 'Avant de migrer, il faut un inventaire : les produits qui en contiennent, les algorithmes utilisés, les données à protéger longtemps. L’ANSSI le demande à chaque organisation. Les certificats en font partie : Chrome changera ses règles dès mars 2027.',
+      en: 'Before migrating, an inventory is needed: the products that contain it, the algorithms used, the data to protect for a long time. ANSSI asks every organisation for one. Certificates are part of it: Chrome will change its rules as early as March 2027.',
     },
-    sources: ['lmi'],
+    sources: ['anssi-faq', 'chrome-p256'],
   },
   {
     heading: { fr: 'Garder l’hybride', en: 'Keep it hybrid' },
     text: {
-      fr: 'Les algorithmes post-quantiques sont récents, et 2026 a montré qu’on leur cherche encore des faiblesses. Les associer à un algorithme classique protège dans les deux cas.',
-      en: 'Post-quantum algorithms are recent, and 2026 showed that people are still looking for their weaknesses. Combining them with a classical algorithm protects in both cases.',
+      fr: 'En 2026, on a trouvé des faiblesses dans une signature post-quantique candidate et dans la cryptographie classique. Associer un algorithme de chaque sorte protège tant que l’un des deux tient.',
+      en: 'In 2026, weaknesses were found in a candidate post-quantum signature and in classical cryptography. Combining one algorithm of each kind protects as long as one of the two holds.',
     },
-    sources: ['anssi-faq', 'anthropic-hawk'],
+    sources: ['anssi-faq', 'anthropic-hawk', 'ai-joint'],
   },
 ]
 
 /** The publications behind the page, by date. Their order gives them their number. */
 export const sources: readonly VeilleSource[] = [
   {
+    id: 'nist-2022',
+    title: 'NIST Announces First Four Quantum-Resistant Cryptographic Algorithms',
+    publisher: 'NIST',
+    date: '2022-07-05',
+    url: 'https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms',
+    note: {
+      fr: 'Le premier choix d’algorithmes, six ans après l’appel de 2016.',
+      en: 'The first selection of algorithms, six years after the 2016 call.',
+    },
+  },
+  {
     id: 'nsa-cnsa',
     title:
       'NSA Releases Future Quantum-Resistant (QR) Algorithm Requirements for National Security Systems',
     publisher: 'NSA',
-    date: '2022-09',
+    date: '2022-09-07',
     url: 'https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/',
     note: {
-      fr: 'Le calendrier CNSA 2.0 des systèmes de sécurité nationale américains.',
-      en: 'The CNSA 2.0 calendar for US national security systems.',
+      fr: 'L’annonce de CNSA 2.0 pour les systèmes de sécurité nationale américains.',
+      en: 'The announcement of CNSA 2.0 for US national security systems.',
     },
   },
   {
@@ -558,35 +651,69 @@ export const sources: readonly VeilleSource[] = [
   },
   {
     id: 'openssl',
-    title: 'OpenSSL 3.5 Final Release - Live',
+    title: 'Major changes between OpenSSL 3.4 and OpenSSL 3.5.0',
     publisher: 'OpenSSL',
     date: '2025-04-08',
-    url: 'https://openssl-library.org/post/2025-04-08-openssl-35-final-release',
+    url: 'https://github.com/openssl/openssl/blob/openssl-3.5/NEWS.md',
     note: {
-      fr: 'La première version d’OpenSSL avec les trois normes.',
-      en: 'The first OpenSSL release with the three standards.',
+      fr: 'Les notes de la première version d’OpenSSL avec les trois normes, réglages par défaut compris.',
+      en: 'The notes of the first OpenSSL release with the three standards, default settings included.',
     },
   },
   {
     id: 'eu',
-    title: 'EU reinforces its cybersecurity with post-quantum cryptography',
+    title: 'A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography',
     publisher: 'Commission européenne',
     date: '2025-06-23',
-    url: 'https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography',
+    url: 'https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography',
     note: {
-      fr: 'Les échéances européennes de 2026 et 2030.',
-      en: 'The European deadlines of 2026 and 2030.',
+      fr: 'La feuille de route des États membres : 2026, 2030 et 2035.',
+      en: 'The roadmap of the member states: 2026, 2030 and 2035.',
     },
   },
   {
-    id: 'helpnet',
-    title: 'Cloudflare moves up its post-quantum deadline as researchers narrow the path to Q-Day',
-    publisher: 'Help Net Security',
-    date: '2026-04-07',
-    url: 'https://www.helpnetsecurity.com/2026/04/07/cloudflare-post-quantum-authentication/',
+    id: 'microsoft',
+    title: 'Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms',
+    publisher: 'Microsoft',
+    date: '2025-11',
+    url: 'https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093',
     note: {
-      fr: 'Le contexte des estimations de mars 2026.',
-      en: 'The context of the March 2026 estimates.',
+      fr: 'L’arrivée de ML-KEM et de ML-DSA dans Windows et .NET.',
+      en: 'The arrival of ML-KEM and ML-DSA in Windows and .NET.',
+    },
+  },
+  {
+    id: 'google-2029',
+    title: "Google's timeline for PQC migration",
+    publisher: 'Google',
+    date: '2026-03-25',
+    url: 'https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/',
+    note: {
+      fr: 'L’échéance de 2029, par Google.',
+      en: 'The 2029 deadline, from Google itself.',
+    },
+  },
+  {
+    id: 'google-ecc',
+    title:
+      'Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations',
+    publisher: 'Google Quantum AI, arXiv',
+    date: '2026-03-30',
+    url: 'https://arxiv.org/abs/2603.28846',
+    note: {
+      fr: 'L’estimation de Google : moins de 500 000 qubits.',
+      en: 'The Google estimate: fewer than 500,000 qubits.',
+    },
+  },
+  {
+    id: 'oratomic',
+    title: "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
+    publisher: 'Oratomic, arXiv',
+    date: '2026-03-30',
+    url: 'https://arxiv.org/abs/2603.28627',
+    note: {
+      fr: 'L’estimation d’Oratomic, avec des atomes neutres.',
+      en: 'The Oratomic estimate, with neutral atoms.',
     },
   },
   {
@@ -596,8 +723,19 @@ export const sources: readonly VeilleSource[] = [
     date: '2026-05-26',
     url: 'https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/',
     note: {
-      fr: 'Les estimations de Google et d’Oratomic, avec les réserves des chercheurs.',
-      en: 'The Google and Oratomic estimates, with the reservations of researchers.',
+      fr: 'Les deux estimations comparées, avec les réserves des chercheurs.',
+      en: 'The two estimates compared, with the reservations of researchers.',
+    },
+  },
+  {
+    id: 'eo-14412',
+    title: 'Securing the Nation Against Advanced Cryptographic Attacks',
+    publisher: 'The White House',
+    date: '2026-06-22',
+    url: 'https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/',
+    note: {
+      fr: 'Le texte du décret 14412.',
+      en: 'The text of Executive Order 14412.',
     },
   },
   {
@@ -605,10 +743,32 @@ export const sources: readonly VeilleSource[] = [
     title: 'Discovering cryptographic weaknesses with Claude',
     publisher: 'Anthropic',
     date: '2026-07-28',
-    url: 'https://www.anthropic.com/news/discovering-cryptographic-weaknesses',
+    url: 'https://www.anthropic.com/research/discovering-cryptographic-weaknesses',
     note: {
       fr: 'L’attaque contre HAWK, par ceux qui l’ont trouvée.',
       en: 'The attack on HAWK, by the people who found it.',
+    },
+  },
+  {
+    id: 'hawk-withdrawal',
+    title: 'HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1',
+    publisher: 'NIST pqc-forum',
+    date: '2026-07-29',
+    url: 'https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2r2u6SbHun4',
+    note: {
+      fr: 'La liste de discussion du NIST, où les auteurs de HAWK retirent leur candidat.',
+      en: 'The NIST mailing list, where the authors of HAWK withdraw their candidate.',
+    },
+  },
+  {
+    id: 'rfc-10024',
+    title: 'RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',
+    publisher: 'IETF',
+    date: '2026-08',
+    url: 'https://www.rfc-editor.org/info/rfc10024/',
+    note: {
+      fr: 'La norme de l’échange hybride dans TLS.',
+      en: 'The standard for the hybrid exchange in TLS.',
     },
   },
   {
@@ -623,26 +783,81 @@ export const sources: readonly VeilleSource[] = [
     },
   },
   {
-    id: 'datacamp',
-    title: 'Did Anthropic Crack Post-Quantum Encryption? What We Know',
-    publisher: 'DataCamp',
-    date: '2026-12-02',
-    url: 'https://www.datacamp.com/blog/anthropic-post-quantum-cryptography-breakthrough',
+    id: 'cnsa-faq',
+    title:
+      'Commercial National Security Algorithm Suite 2.0 and Quantum Computing Frequently Asked Questions',
+    publisher: 'NSA',
+    date: '2026-10',
+    url: 'https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF',
     note: {
-      fr: 'Un résumé des quatre articles de novembre et de l’avis du CIRG. Source secondaire.',
-      en: 'A summary of the four November papers and of the CIRG assessment. Secondary source.',
+      fr: 'Les dates de CNSA 2.0, version 2.2 du document.',
+      en: 'The dates of CNSA 2.0, version 2.2 of the document.',
     },
   },
   {
-    id: 'foley',
-    title:
-      'What the New Federal Joint Statement on AI-Driven Cryptographic Advances Means for Your Business',
-    publisher: 'Foley & Lardner',
-    date: '2026-12-03',
-    url: 'https://www.foley.com/?p=131691',
+    id: 'nist-ir8547',
+    title: 'IR 8547, Transition to Post-Quantum Cryptography Standards',
+    publisher: 'NIST',
+    date: '2026-10-27',
+    url: 'https://csrc.nist.gov/pubs/ir/8547/final',
     note: {
-      fr: 'La déclaration des agences américaines et le décret de juin, lus par un cabinet d’avocats. Source secondaire.',
-      en: 'The statement of the US agencies and the June executive order, read by a law firm. Secondary source.',
+      fr: 'Le calendrier du NIST pour abandonner RSA et les courbes elliptiques.',
+      en: 'The NIST calendar for dropping RSA and elliptic curves.',
+    },
+  },
+  {
+    id: 'quantum-act',
+    title: 'Proposal for a Quantum Act',
+    publisher: 'Commission européenne',
+    date: '2026-11-25',
+    url: 'https://digital-strategy.ec.europa.eu/en/library/proposal-quantum-act',
+    note: {
+      fr: 'La proposition de règlement, COM(2026) 965.',
+      en: 'The proposed regulation, COM(2026) 965.',
+    },
+  },
+  {
+    id: 'anthropic-lattices',
+    title: 'Four papers on lattices: a Lean 4 formalization',
+    publisher: 'Anthropic',
+    date: '2026-11-30',
+    url: 'https://github.com/anthropics/formal-math/tree/main/lattices',
+    note: {
+      fr: 'Les quatre articles de novembre, par leurs auteurs.',
+      en: 'The four November papers, from their authors.',
+    },
+  },
+  {
+    id: 'cirg',
+    title: "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+    publisher: 'Cryptography Incident Review Group (CIRG)',
+    date: '2026-11-30',
+    url: 'https://cirg.org/statements/1/',
+    note: {
+      fr: 'L’évaluation des quatre articles par un groupe de cryptographes.',
+      en: 'The assessment of the four papers by a group of cryptographers.',
+    },
+  },
+  {
+    id: 'cisa',
+    title: 'Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities',
+    publisher: 'CISA',
+    date: '2026-12-02',
+    url: 'https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities',
+    note: {
+      fr: 'La déclaration commune de l’ONCD, de la NSA et de la CISA.',
+      en: 'The joint statement of ONCD, the NSA and CISA.',
+    },
+  },
+  {
+    id: 'nist-statement',
+    title: 'NIST Statement on Implications of Recent Research on Cryptographic Security',
+    publisher: 'NIST',
+    date: '2026-12-03',
+    url: 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security',
+    note: {
+      fr: 'La réaction du NIST aux annonces de fin novembre et de début décembre.',
+      en: 'The NIST reaction to the announcements of late November and early December.',
     },
   },
   {
@@ -657,25 +872,58 @@ export const sources: readonly VeilleSource[] = [
     },
   },
   {
+    id: 'chrome-p256',
+    title: 'Keeping HTTPS Connections Safe in Chrome',
+    publisher: 'Google',
+    date: '2026-12-03',
+    url: 'https://blog.google/security/keeping-https-connections-safe-in-chrome/',
+    note: {
+      fr: 'La fin de la confiance de Chrome dans les autorités en P-256. Page mise à jour le 11 décembre.',
+      en: 'The end of trust in P-256 authorities in Chrome. Page updated on 11 December.',
+    },
+  },
+  {
     id: 'anssi-avis',
     title: 'Avis de l’ANSSI sur les avancées permises par l’IA et leur impact sur la cryptographie',
     publisher: 'ANSSI',
     date: '2026-12-04',
     url: 'https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/',
     note: {
-      fr: 'La position officielle française après les annonces de fin novembre.',
-      en: 'The official French position after the announcements of late November.',
+      fr: 'La position officielle française et ses échéances de 2027, 2028 et 2030.',
+      en: 'The official French position and its deadlines of 2027, 2028 and 2030.',
     },
   },
   {
-    id: 'lmi',
-    title: 'IA et cryptographie : l’ANSII appelle à accélérer la transition post-quantique',
-    publisher: 'Le Monde Informatique',
+    id: 'microsoft-p256',
+    title: 'Microsoft to Remove Trust in ECDSA P-256 Root Certificates',
+    publisher: 'Microsoft',
     date: '2026-12-04',
-    url: 'https://www.lemondeinformatique.fr/cybersecurite-conformite/ia-et-cryptographie-l-anssi-maintient-le-cap-sur-2030',
+    url: 'https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md',
     note: {
-      fr: 'Le détail de l’avis de l’ANSSI : échéances de 2027, 2028 et 2030, recommandations.',
-      en: 'The details of the ANSSI opinion: the 2027, 2028 and 2030 deadlines, the recommendations.',
+      fr: 'Les dates de Windows et de Edge.',
+      en: 'The dates for Windows and Edge.',
+    },
+  },
+  {
+    id: 'ai-joint',
+    title: 'Joint statement from Anthropic and OpenAI on recent advances in cryptography',
+    publisher: 'Anthropic, OpenAI',
+    date: '2026-12-05',
+    url: 'https://www.anthropic.com/news/joint-statement-cryptography',
+    note: {
+      fr: 'Ce que les deux entreprises disent de leurs découvertes, et ce qu’elles gardent secret.',
+      en: 'What the two companies say about their findings, and what they keep secret.',
+    },
+  },
+  {
+    id: 'cloudflare-domain',
+    title: "Ahead of the deadline: how Cloudflare is upgrading your domain's cryptography",
+    publisher: 'Cloudflare',
+    date: '2026-12-11',
+    url: 'https://blog.cloudflare.com/pq-your-domain/',
+    note: {
+      fr: 'La lecture des annonces de décembre par Cloudflare.',
+      en: 'How Cloudflare reads the December announcements.',
     },
   },
   {
@@ -685,19 +933,19 @@ export const sources: readonly VeilleSource[] = [
     date: '2026',
     url: 'https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/faq-pqc/',
     note: {
-      fr: 'La doctrine de l’ANSSI sur l’hybridation et sur les achats après 2030. Page consultée en décembre 2026.',
-      en: 'The ANSSI doctrine on hybridisation and on purchases after 2030. Page read in December 2026.',
+      fr: 'La doctrine de l’ANSSI sur l’hybridation, l’inventaire et les achats après 2030. Page consultée en décembre 2026.',
+      en: 'The ANSSI doctrine on hybridisation, inventories and purchases after 2030. Page read in December 2026.',
     },
   },
   {
     id: 'nist-pqc',
     title: 'Post-Quantum Cryptography',
     publisher: 'NIST CSRC',
-    date: '2026-12-04',
+    date: '2026-12-14',
     url: 'https://csrc.nist.gov/projects/post-quantum-cryptography',
     note: {
-      fr: 'La page du projet de normalisation, dans son état du 4 décembre 2026.',
-      en: 'The page of the standardisation project, as of 4 December 2026.',
+      fr: 'La page du projet de normalisation, dans son état du 14 décembre 2026.',
+      en: 'The page of the standardisation project, as of 14 December 2026.',
     },
   },
 ]

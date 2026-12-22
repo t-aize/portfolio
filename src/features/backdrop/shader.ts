@@ -1,10 +1,15 @@
 /**
- * The two GLSL programs of the living background.
+ * The GLSL programs of the living background.
  *
  * The picture is a wash: paper tinted by two colours that drift like ink in water, or like the
  * bands of a sky reflected on a bay. It is built from value noise layered four times (fbm) and
- * bent by itself (domain warping), which gives slow, soft, never-repeating shapes for a few
- * dozen instructions per pixel.
+ * bent by itself (domain warping), which gives slow, soft, never-repeating shapes.
+ *
+ * It is drawn in two passes:
+ * - the field: how much of each tint there is. It is the expensive part and it is soft, so it
+ *   goes into a small texture;
+ * - the paper: the colours, the glow and the grain, at the full resolution of the screen. It
+ *   costs almost nothing, and the grain stays as fine as paper on a phone.
  *
  * What moves it:
  * - time, very slowly: one drift takes about a minute;
@@ -23,33 +28,52 @@ void main() {
   gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
 }`
 
-export const FRAGMENT_SHADER = `#version 300 es
-precision highp float;
+/**
+ * A random number for a point of an integer grid.
+ *
+ * It works on integers on purpose. The usual one-liner (`fract(p * 123.34)` and so on) blows up
+ * the last bits of a float, and those bits depend on the graphics chip and on how its compiler
+ * groups the operations. Two neighbouring cells then disagree about the corner they share, and
+ * the wash breaks into flat tiles: that is what phones and laptops showed. Integer operations
+ * are exact, so every chip draws the same picture. (The mixing is the PCG2D hash.)
+ */
+const RANDOM = `
+float random(ivec2 point) {
+  uvec2 v = uvec2(point) * 1664525u + 1013904223u;
+  v.x += v.y * 1664525u;
+  v.y += v.x * 1664525u;
+  v ^= v >> 16u;
+  v.x += v.y * 1664525u;
+  v.y += v.x * 1664525u;
+  v ^= v >> 16u;
+  return float(v.x >> 8u) / 16777215.0;
+}`
 
+const HEADER = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+`
+
+/** First pass: the share of each tint, in red and green. */
+export const FIELD_SHADER = `${HEADER}
 uniform vec2 u_resolution;
 uniform float u_time;
 uniform vec2 u_pointer;
 uniform float u_scroll;
-uniform vec3 u_paper;
-uniform vec3 u_wash_a;
-uniform vec3 u_wash_b;
-uniform vec3 u_glow;
 
 out vec4 color;
-
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
-}
+${RANDOM}
 
 float noise(vec2 p) {
-  vec2 cell = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
+  vec2 corner = floor(p);
+  ivec2 cell = ivec2(corner);
+  vec2 f = p - corner;
+  // Its slope and its curve are both zero on the edges, so the grid does not show through.
+  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
   return mix(
-    mix(hash(cell), hash(cell + vec2(1.0, 0.0)), u.x),
-    mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), u.x),
+    mix(random(cell), random(cell + ivec2(1, 0)), u.x),
+    mix(random(cell + ivec2(0, 1)), random(cell + ivec2(1, 1)), u.x),
     u.y
   );
 }
@@ -59,7 +83,8 @@ float fbm(vec2 p) {
   float amplitude = 0.5;
   for (int octave = 0; octave < 4; octave++) {
     value += amplitude * noise(p);
-    p = p * 2.03 + vec2(17.0, 9.0);
+    // Each layer is turned as well as scaled: their grids never line up.
+    p = mat2(1.62, 1.22, -1.22, 1.62) * p + vec2(17.0, 9.0);
     amplitude *= 0.5;
   }
   return value;
@@ -72,9 +97,8 @@ void main() {
   vec2 pointer = vec2(u_pointer.x * aspect, u_pointer.y);
 
   // The lens: space is pulled towards the pointer, more strongly the closer it is.
-  float distanceToPointer = distance(p, pointer);
-  float near = exp(-distanceToPointer * distanceToPointer * 5.0);
-  p -= (p - pointer) * near * 0.22;
+  float reach = distance(p, pointer);
+  p -= (p - pointer) * exp(-reach * reach * 5.0) * 0.22;
 
   // Wider than tall, like layers of sky. Scrolling slides the field.
   float t = u_time * 0.03;
@@ -84,12 +108,43 @@ void main() {
   float first = smoothstep(0.3, 0.78, fbm(q * 1.2 + warp * 1.6 + vec2(0.0, t * 0.5)));
   float second = smoothstep(0.48, 0.9, fbm(q * 0.8 - warp * 1.2 + 3.1));
 
-  vec3 wash = mix(u_paper, u_wash_a, first);
-  wash = mix(wash, u_wash_b, second * (0.4 + 0.6 * u_scroll));
+  // The texture has 256 levels: a grain of half a level hides the steps between them.
+  float dither = (random(ivec2(gl_FragCoord.xy)) - 0.5) / 255.0;
+  color = vec4(first + dither, second + dither, 0.0, 1.0);
+}`
+
+/** Second pass: the colours, the glow and the grain, over the whole screen. */
+export const PAPER_SHADER = `${HEADER}
+uniform sampler2D u_field;
+uniform vec2 u_resolution;
+uniform vec2 u_pointer;
+uniform float u_scroll;
+/** Pixels of the buffer in one CSS pixel. */
+uniform float u_scale;
+uniform vec3 u_paper;
+uniform vec3 u_wash_a;
+uniform vec3 u_wash_b;
+uniform vec3 u_glow;
+
+out vec4 color;
+${RANDOM}
+
+void main() {
+  float aspect = u_resolution.x / u_resolution.y;
+  vec2 uv = gl_FragCoord.xy / u_resolution;
+  vec2 field = texture(u_field, uv).rg;
+  float reach = distance(vec2(uv.x * aspect, uv.y), vec2(u_pointer.x * aspect, u_pointer.y));
+  float near = exp(-reach * reach * 5.0);
+
+  vec3 wash = mix(u_paper, u_wash_a, field.r);
+  wash = mix(wash, u_wash_b, field.g * (0.4 + 0.6 * u_scroll));
   wash = mix(wash, u_glow, near * 0.45);
 
-  // Paper grain: fixed to the screen, so it reads as texture and not as noise.
-  wash += (hash(gl_FragCoord.xy) - 0.5) * 0.022;
+  // Paper grain: fixed to the screen, so it reads as texture and not as noise. A coarse one of
+  // the size of a fibre, whatever the density of the screen, and a fine one that hides banding.
+  float fibre = random(ivec2(gl_FragCoord.xy / (u_scale * 1.5)));
+  float dust = random(ivec2(gl_FragCoord.xy) + 4096);
+  wash += (fibre - 0.5) * 0.013 + (dust - 0.5) * 0.009;
 
   color = vec4(wash, 1.0);
 }`

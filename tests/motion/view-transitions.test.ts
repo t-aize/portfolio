@@ -1,6 +1,10 @@
 import { describe, expect, mock, test } from 'bun:test'
 
-import { installViewTransitionGuard, resolveTransitionTypes } from '#/motion/view-transitions'
+import {
+  holdTitlesOutOfSight,
+  installViewTransitionGuard,
+  resolveTransitionTypes,
+} from '#/motion/view-transitions'
 
 function change(from: string | undefined, to: string, pathChanged = true) {
   return {
@@ -63,5 +67,28 @@ describe('installViewTransitionGuard', () => {
     const bare = {}
     Reflect.apply(installViewTransitionGuard, undefined, [bare])
     expect(bare).toEqual({})
+  })
+})
+
+/** A title of the page, at a height of the screen. */
+function title(name: string, top: number): HTMLElement {
+  const element = document.createElement('span')
+  element.className = 'track-title'
+  element.style.viewTransitionName = name
+  element.getBoundingClientRect = () => new DOMRect(0, top, 200, 80)
+  return element
+}
+
+describe('holdTitlesOutOfSight', () => {
+  test('only the titles on screen travel, and every name comes back', () => {
+    const root = document.createElement('div')
+    root.append(title('above', -80), title('seen', 400), title('below', 900))
+    const names = () =>
+      [...root.querySelectorAll('span')].map((element) => element.style.viewTransitionName)
+
+    const release = holdTitlesOutOfSight(root, 900)
+    expect(names()).toEqual(['none', 'seen', 'none'])
+    release()
+    expect(names()).toEqual(['above', 'seen', 'below'])
   })
 })

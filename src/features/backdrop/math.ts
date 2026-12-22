@@ -25,15 +25,36 @@ export function parseHex(value: string): Rgb | undefined {
   ]
 }
 
-/** The background is a soft wash: half the CSS resolution is indistinguishable and four times cheaper. */
-export const RESOLUTION = 0.5
+/** Above this pixel density the grain is already finer than the eye, and pixels cost frames. */
+export const MAX_PIXEL_RATIO = 2
 
-/** Above this pixel density the extra pixels cost a mid-range phone frames and show nothing. */
-export const MAX_PIXEL_RATIO = 1.5
+/** The field of tints is soft: one point of it for this many CSS pixels is enough. */
+export const FIELD_STEP = 3
 
-/** Size of the drawing buffer along one axis, for a CSS length and a device pixel ratio. */
+/** Pixels of the canvas in one CSS pixel. */
+export function bufferScale(pixelRatio: number): number {
+  return Math.min(Math.max(pixelRatio, 1), MAX_PIXEL_RATIO)
+}
+
+/** Size of the canvas along one axis, for a CSS length and a device pixel ratio. */
 export function bufferSize(cssPixels: number, pixelRatio: number): number {
-  return Math.max(1, Math.round(cssPixels * Math.min(pixelRatio, MAX_PIXEL_RATIO) * RESOLUTION))
+  return Math.max(1, Math.round(cssPixels * bufferScale(pixelRatio)))
+}
+
+/** Size of the field along one axis. It does not depend on the density of the screen. */
+export function fieldSize(cssPixels: number): number {
+  return Math.max(2, Math.ceil(cssPixels / FIELD_STEP))
+}
+
+/**
+ * Where the light goes when no mouse leads it: a slow walk around the upper right of the page.
+ * A phone has no pointer, and without this it would miss the glow and the lens altogether.
+ */
+export function wander(seconds: number): { readonly x: number; readonly y: number } {
+  return {
+    x: 0.6 + Math.sin(seconds * 0.21) * 0.3,
+    y: 0.64 + Math.sin(seconds * 0.13 + 1.1) * 0.24,
+  }
 }
 
 /** How far down the page the visitor is, from 0 (top) to 1 (bottom). 0 when nothing scrolls. */

@@ -41,7 +41,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     motion: {
       heading: 'Les animations',
       paragraphs: [
-        'Ce qui arrive et ce qui défile est écrit en CSS, sur un même tempo. Ce qui se prend en main (le disque de l’accueil, les pochettes, les petites notes) utilise Motion. Le fond est un seul shader WebGL, écrit à la main, qui s’arrête quand l’onglet est caché.',
+        'Ce qui arrive et ce qui défile est écrit en CSS, sur un même tempo. Ce qui se prend en main (le disque de l’accueil, les pochettes, les petites notes) utilise Motion. Le fond est dessiné par la carte graphique, avec deux petits shaders WebGL écrits à la main. Il s’arrête quand l’onglet est caché.',
         'Les démos des projets sont dessinées pour ce site, avec des données inventées.',
         'Si votre système demande moins de mouvement, le site ne bouge plus.',
       ],
@@ -100,7 +100,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     motion: {
       heading: 'The animations',
       paragraphs: [
-        'What arrives and what scrolls is written in CSS, on one tempo. What you can take in hand (the record of the home page, the covers, the small notes) uses Motion. The background is a single WebGL shader, written by hand, that stops when the tab is hidden.',
+        'What arrives and what scrolls is written in CSS, on one tempo. What you can take in hand (the record of the home page, the covers, the small notes) uses Motion. The background is drawn by the graphics card, with two small WebGL shaders written by hand. It stops when the tab is hidden.',
         'The demos of the projects are drawn for this site, with made-up data.',
         'If your system asks for less motion, the site stops moving.',
       ],

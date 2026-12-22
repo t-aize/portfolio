@@ -17,20 +17,32 @@ export interface FigureCopy {
   readonly disclaimer: string
   readonly wyck: FigureText & {
     readonly stop: string
-    /** With the stop under the price paid. `{size}`, `{risk}`, `{stop}` */
+    /** Written on the dotted line. */
+    readonly entry: string
+    /** The three numbers of the sum: what may be lost, divided by the distance, is the size. */
+    readonly risk: string
+    readonly distance: string
     readonly buy: string
-    /** With the stop over it. Same values. */
     readonly sell: string
   }
   readonly odm: FigureText & {
-    readonly server: string
-    readonly cut: string
-    readonly restore: string
+    /** What the tool does all day, beside its name. */
+    readonly asks: string
+    /** `{name}` */
+    readonly switch: string
+    readonly unplug: string
+    readonly plug: string
+    readonly devices: Readonly<Record<'computer' | 'printer' | 'phone' | 'camera' | 'wifi', string>>
     readonly calm: string
     /** `{name}`, `{lost}` */
     readonly losing: string
     /** `{name}`, `{count}` */
     readonly down: string
+    readonly without: string
+    readonly with: string
+    /** `{count}` */
+    readonly alerts: Readonly<{ one: string; many: string }>
+    readonly none: string
   }
   readonly cvault: FigureText & {
     readonly entries: readonly { readonly before: string; readonly after: string }[]
@@ -58,20 +70,35 @@ export const figures: Localized<FigureCopy> = {
     disclaimer: 'Dessin interactif, données inventées',
     wyck: {
       title: 'Taille de position',
-      hint: 'Déplacez le stop : la taille suit le risque.',
+      hint: 'Déplacez le stop : la taille se recalcule. Avant, je refaisais ce calcul à chaque position.',
       stop: 'Stop',
-      buy: 'Acheter {size}, pour ne pas perdre plus de {risk} si le prix touche {stop}.',
-      sell: 'Vendre {size}, pour ne pas perdre plus de {risk} si le prix touche {stop}.',
+      entry: 'entrée',
+      risk: 'ce que j’accepte de perdre',
+      distance: 'l’écart jusqu’au stop',
+      buy: 'la taille à acheter',
+      sell: 'la taille à vendre',
     },
     odm: {
       title: 'Une panne, une alerte',
-      hint: 'Coupez un switch et comptez les alertes.',
-      server: 'ODM',
-      cut: 'Couper le switch {name}',
-      restore: 'Rétablir le switch {name}',
-      calm: 'Tout répond.',
-      losing: 'Switch {name} : {lost} ping perdu sur 3. On attend avant d’alerter.',
-      down: 'Switch {name} en panne. Une seule alerte part : les {count} équipements derrière lui se taisent.',
+      hint: 'Un switch est la multiprise d’un réseau : les appareils sont branchés dessus. Débranchez-en un.',
+      asks: 'demande sans arrêt : « tu réponds ? »',
+      switch: 'Switch {name}',
+      unplug: 'débrancher',
+      plug: 'rebrancher',
+      devices: {
+        computer: 'ordinateur',
+        printer: 'imprimante',
+        phone: 'téléphone',
+        camera: 'caméra',
+        wifi: 'Wi-Fi',
+      },
+      calm: 'Tout répond. Personne n’est dérangé.',
+      losing: 'Le switch {name} ne répond plus : {lost} sur 3. ODM attend d’être sûr.',
+      down: 'Le switch {name} est en panne. Les {count} appareils branchés dessus vont bien, on ne peut juste plus les joindre.',
+      without: 'Sans ODM',
+      with: 'Avec ODM',
+      alerts: { one: '{count} alerte', many: '{count} alertes' },
+      none: 'rien à signaler',
     },
     cvault: {
       title: 'Un journal qui se défend',
@@ -118,20 +145,35 @@ export const figures: Localized<FigureCopy> = {
     disclaimer: 'Interactive drawing, made-up data',
     wyck: {
       title: 'Position size',
-      hint: 'Move the stop: the size follows the risk.',
+      hint: 'Move the stop: the size is worked out again. I used to do this sum by hand for every position.',
       stop: 'Stop',
-      buy: 'Buy {size}, so as to lose no more than {risk} if the price touches {stop}.',
-      sell: 'Sell {size}, so as to lose no more than {risk} if the price touches {stop}.',
+      entry: 'entry',
+      risk: 'what I accept to lose',
+      distance: 'the distance to the stop',
+      buy: 'the size to buy',
+      sell: 'the size to sell',
     },
     odm: {
       title: 'One failure, one alert',
-      hint: 'Cut a switch and count the alerts.',
-      server: 'ODM',
-      cut: 'Cut switch {name}',
-      restore: 'Restore switch {name}',
-      calm: 'Everything answers.',
-      losing: 'Switch {name}: {lost} ping lost out of 3. Waiting before any alert.',
-      down: 'Switch {name} is down. A single alert goes out: the {count} devices behind it stay quiet.',
+      hint: 'A switch is the power strip of a network: devices are plugged into it. Unplug one.',
+      asks: 'keeps asking: "do you answer?"',
+      switch: 'Switch {name}',
+      unplug: 'unplug',
+      plug: 'plug back in',
+      devices: {
+        computer: 'computer',
+        printer: 'printer',
+        phone: 'phone',
+        camera: 'camera',
+        wifi: 'Wi-Fi',
+      },
+      calm: 'Everything answers. Nobody is disturbed.',
+      losing: 'Switch {name} stopped answering: {lost} out of 3. ODM waits to be sure.',
+      down: 'Switch {name} is down. The {count} devices plugged into it are fine, they just cannot be reached.',
+      without: 'Without ODM',
+      with: 'With ODM',
+      alerts: { one: '{count} alert', many: '{count} alerts' },
+      none: 'nothing to report',
     },
     cvault: {
       title: 'A log that defends itself',
