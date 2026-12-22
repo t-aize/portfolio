@@ -12,7 +12,7 @@
  * Outputs:
  * - `public/covers/<slug>.webp`, one per release of `src/content/listening.ts`;
  * - `src/content/covers-manifest.json`: what the API said about each release (title, artist,
- *   release date, copyright line). A test compares it with the hand-written data, so a wrong year or a release
+ *   release date, copyright line, tracks and their lengths). A test compares it with the hand-written data, so a wrong year or a release
  *   without a cover fails the build instead of shipping.
  *
  * Usage: `bun run covers:fetch` (after any change to the shelf).
@@ -34,6 +34,17 @@ interface LookupResult {
   readonly copyright: string
 }
 
+interface TrackResult {
+  readonly trackName: string
+  readonly trackNumber: number
+  readonly trackTimeMillis: number
+}
+
+function isTrackResult(value: unknown): value is TrackResult {
+  if (typeof value !== 'object' || value === null) return false
+  return ['trackName', 'trackNumber', 'trackTimeMillis'].every((field) => field in value)
+}
+
 /** The API answers with untyped JSON: check the few fields this script relies on. */
 function isLookupResult(value: unknown): value is LookupResult {
   if (typeof value !== 'object' || value === null) return false
@@ -49,13 +60,22 @@ await mkdir(coverDirectory, { recursive: true })
 /** Downloads one cover and returns what the API said about its release. */
 async function fetchCover(release: Release) {
   const lookup = await fetch(
-    `https://itunes.apple.com/lookup?id=${release.appleId}&country=${STOREFRONT}`,
+    `https://itunes.apple.com/lookup?id=${release.appleId}&country=${STOREFRONT}&entity=song`,
   )
   const body: unknown = await lookup.json()
   const results: unknown =
     typeof body === 'object' && body !== null && 'results' in body ? body.results : undefined
-  const result: unknown = Array.isArray(results) ? results[0] : undefined
+  // The release comes first, then its tracks.
+  const found: readonly unknown[] = Array.isArray(results) ? results : []
+  const [result, ...songs] = found
   if (!isLookupResult(result)) throw new Error(`No release found for ${release.slug}`)
+  const tracks = songs
+    .filter(isTrackResult)
+    .toSorted((a, b) => a.trackNumber - b.trackNumber)
+    .map((track) => ({
+      name: track.trackName,
+      seconds: Math.round(track.trackTimeMillis / 1000),
+    }))
 
   // ".../100x100bb.jpg" is a size and format request: ask for the size the site displays.
   const artwork = result.artworkUrl100.replace(
@@ -78,6 +98,7 @@ async function fetchCover(release: Release) {
       copyright: result.copyright,
       source: result.collectionViewUrl.replace(/\?.*$/, ''),
       bytes: bytes.byteLength,
+      tracks,
     },
   ] as const
 }

@@ -1,7 +1,7 @@
 /**
  * Listening: what is on the turntable.
  *
- * On one side a pile of sleeves to go through by hand (`stack.tsx`), on the other the same
+ * On one side a pile of records to handle (`stack.tsx`), on the other the same
  * releases as a list. The two are one state: the release on top of the pile is the one that is
  * open in the list, and its colour lights the section.
  *
@@ -13,16 +13,13 @@ import { useState } from 'react'
 import { ExternalLink } from '#/components/external-link'
 import { SECTION_CLASS, SECTION_HEAD_CLASS, SectionHeading } from '#/components/headings'
 import { stopId, stopNumber } from '#/components/navigation'
-import covers from '#/content/covers-manifest.json'
 import { type Release, RELEASE_GROUPS, releases, releaseUrl } from '#/content/listening'
 import { useTranslation } from '#/hooks/use-locale'
 import { cssVars } from '#/lib/css-vars'
 import { interpolateText } from '#/lib/interpolate'
 
+import { pressingOf } from './shelf'
 import { SleeveStack } from './stack'
-
-/** The copyright line published with each release. */
-const CREDITS = new Map(Object.entries(covers).map(([slug, cover]) => [slug, cover.copyright]))
 
 export function Listening() {
   const { t } = useTranslation()
@@ -50,12 +47,7 @@ export function Listening() {
       <div className="mt-12 grid items-start gap-x-16 gap-y-14 lg:mt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div data-reveal="settle" className="px-3 lg:sticky lg:top-16 lg:pr-0 lg:pl-6">
           <div className="mx-auto max-w-[44rem]">
-            <SleeveStack
-              front={front}
-              onNext={() => {
-                setFront((front + 1) % releases.length)
-              }}
-            />
+            <SleeveStack front={front} onPick={setFront} />
           </div>
         </div>
 
@@ -100,7 +92,7 @@ interface ReleaseItemProps {
 
 function ReleaseItem({ release, open, onOpen }: ReleaseItemProps) {
   const { locale, t } = useTranslation()
-  const credit = CREDITS.get(release.slug)
+  const { copyright } = pressingOf(release)
 
   return (
     <details
@@ -140,11 +132,9 @@ function ReleaseItem({ release, open, onOpen }: ReleaseItemProps) {
             {t.listening.view}
             <span className="sr-only">: {release.title}</span>
           </ExternalLink>
-          {credit === undefined ? null : (
-            <span className="text-ink-soft font-mono text-xs">
-              {interpolateText(t.listening.credit, { line: credit })}
-            </span>
-          )}
+          <span className="text-ink-soft font-mono text-xs">
+            {interpolateText(t.listening.credit, { line: copyright })}
+          </span>
         </p>
       </div>
     </details>

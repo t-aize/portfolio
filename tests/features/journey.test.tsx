@@ -197,6 +197,8 @@ describe('<Timeline>', () => {
   })
 })
 
+const button = (name: string) => screen.getByRole('button', { name })
+
 describe('<Listening>', () => {
   test('every release is in the page, one is open, and the pile is decoration', async () => {
     const { container } = await renderAt('/en', <Listening />)
@@ -221,6 +223,41 @@ describe('<Listening>', () => {
         expect.stringContaining('music.apple.com'),
       )
     }
+  })
+
+  test('the pile is handled from the keyboard too', async () => {
+    const { container } = await renderAt('/en', <Listening />)
+    const backs = () => container.querySelectorAll('.sleeve-back:not([inert])')
+
+    expect(backs()).toHaveLength(0)
+    fireEvent.click(button('Turn over'))
+    expect(button('Turn over')).toHaveAttribute('aria-pressed', 'true')
+    expect(backs()).toHaveLength(1)
+    expect(backs()[0]).toHaveTextContent('4:39')
+
+    // One thing at a time: the disc comes out of a sleeve that is seen from the front.
+    fireEvent.click(button('Take the disc out'))
+    expect(backs()).toHaveLength(0)
+    expect(await screen.findByText(/not a picture/u)).toBeInTheDocument()
+
+    fireEvent.click(button('Take the band off'))
+    expect(button('Take the band off')).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(button('Next'))
+    expect(container.querySelector('details[open]')).toHaveTextContent('The Bay')
+    expect(button('Take the band off')).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('the back of GENE leads to the single that is on it', async () => {
+    const { container } = await renderAt('/en', <Listening />)
+    for (let turn = 1; turn < releases.length; turn += 1) {
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Turn over' }))
+    const back = container.querySelector<HTMLElement>('.sleeve-back:not([inert])')
+    if (back === null) throw new Error('No back')
+    expect(back.querySelectorAll('li')).toHaveLength(13)
+    fireEvent.click(within(back).getByRole('button'))
+    expect(container.querySelector('details[open]')).toHaveTextContent('Love Is Always')
   })
 
   test('GENE is the album Tom always comes back to', async () => {

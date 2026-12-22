@@ -8,13 +8,15 @@
  *
  * Imported by `scripts/subset-fonts.ts`, hence the relative paths with an extension.
  */
+import { isJapanese } from '../lib/japanese-text.ts'
+import covers from './covers-manifest.json' with { type: 'json' }
 import { japanese } from './japanese.ts'
 import { listeningCharacters } from './listening.ts'
 
 /**
  * Every distinct character the Japanese font must contain, sorted: the vocabulary above (Latin
  * letters of "A面" included, so the whole word is set in one typeface) and the official
- * Japanese titles and names of the records of the Listening section. Those are proper nouns
+ * Japanese titles, names and tracks of the records of the Listening section. Those are proper nouns
  * copied from the releases, not words written for this site.
  */
 export function japaneseCharacters(): string[] {
@@ -23,5 +25,10 @@ export function japaneseCharacters(): string[] {
     for (const character of term.text) characters.add(character)
   }
   for (const character of listeningCharacters()) characters.add(character)
+  for (const { tracks } of Object.values(covers)) {
+    for (const { name } of tracks) {
+      for (const character of name) if (isJapanese(character)) characters.add(character)
+    }
+  }
   return [...characters].toSorted()
 }

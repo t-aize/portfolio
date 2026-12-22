@@ -16,6 +16,8 @@ import { contentPaths, sitePages } from '#/content/pages'
 import { about } from '#/content/profile'
 import { findTrack, projects } from '#/content/projects'
 import subset from '#/design/fonts/subset-manifest.json'
+import { code39 } from '#/features/listening/code39'
+import { pressingOf } from '#/features/listening/shelf'
 
 const root = path.resolve(import.meta.dir, '../..')
 
@@ -99,6 +101,18 @@ describe('japanese', () => {
 })
 
 describe('listening shelf', () => {
+  test('every record has its tracks, and a word that a barcode can write', () => {
+    for (const release of releases) {
+      const { tracks } = pressingOf(release)
+      expect(tracks.length).toBeGreaterThan(0)
+      for (const track of tracks) expect(track.seconds).toBeGreaterThan(0)
+    }
+    for (const { listening } of [fr, en]) {
+      expect(listening.codes).toHaveLength(releases.length)
+      for (const code of listening.codes) expect(() => code39(code)).not.toThrow()
+    }
+  })
+
   test('one favourite at most, and every release has a colour', () => {
     expect(releases.filter((release) => release.favourite)).toHaveLength(1)
     for (const release of releases) expect(release.tint).toMatch(/^#[0-9a-f]{6}$/u)

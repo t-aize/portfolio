@@ -78,7 +78,7 @@ export const en: Dictionary = {
   listening: {
     heading: 'Listening',
     intro:
-      'I listen to a lot of Japanese music, from every era. These are the tracks of the moment. Grab the cover on top and throw it to the back.',
+      'I listen to a lot of Japanese music, from every era. These are the tracks of the moment.',
     groups: {
       'on-repeat': 'On repeat',
       returning: 'Always coming back to',
@@ -87,6 +87,24 @@ export const en: Dictionary = {
       single: 'Single',
       album: 'Album',
     },
+    handles: {
+      flip: 'Turn over',
+      band: 'Take the band off',
+      disc: 'Take the disc out',
+      next: 'Next',
+    },
+    about: {
+      pile: 'Everything can be handled: pull the disc out, take the paper band off, turn the sleeve over, or throw it behind the others.',
+      band: 'This band of paper is called an obi, like the sash of a kimono. In Japan it goes around nearly every record, and gives the title, the date, the price. Many people throw it away, and collectors look for it.',
+      disc: 'This gleam is not a picture: it is worked out. The turns of the track of a CD are 1.6 thousandths of a millimetre apart, and each colour bounces off them at its own angle. Move to shift the light, and spin the disc.',
+      back: 'I drew this back, but the titles and lengths are the real ones. The barcode is a real one too: go over it, and it reads letter by letter.',
+      reading:
+        '{word}. A letter is nine lines, black and white, and three of them are wide. Go on.',
+      decoded: '{word}. There is one word per sleeve. The four of them, in order, make a sentence.',
+    },
+    codes: ['THANKS', 'FOR', 'LOOKING', 'EVERYWHERE'],
+    alsoHere: 'Also in the pile',
+    total: 'Length',
     view: 'View on Apple Music',
     /** Printed beside the kind and the year of Tom's favourite record. */
     favourite: 'Favourite',

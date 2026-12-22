@@ -39,7 +39,7 @@ export interface Release {
   readonly appleId: number
   /** A sentence of Tom's about the music. It talks about listening, never about owning. */
   readonly note: Localized
-  /** Tom's favourite. One release at most: it wears a sticker on its sleeve. */
+  /** Tom's favourite. One release at most: the list says so. */
   readonly favourite?: true
   /** The label that released it, as it is written on the release. */
   readonly label: string

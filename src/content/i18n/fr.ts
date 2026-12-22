@@ -93,7 +93,7 @@ export const fr = {
   listening: {
     heading: 'Écoute',
     intro:
-      'J’écoute beaucoup de musique japonaise, de toutes les époques. Voici les morceaux du moment. Attrapez la pochette du dessus et lancez-la derrière.',
+      'J’écoute beaucoup de musique japonaise, de toutes les époques. Voici les morceaux du moment.',
     groups: {
       'on-repeat': 'En boucle',
       returning: 'J’y reviens toujours',
@@ -103,6 +103,29 @@ export const fr = {
       single: 'Single',
       album: 'Album',
     },
+    /** What can be done with the record on top. Each one works by hand too. */
+    handles: {
+      flip: 'Retourner',
+      band: 'Enlever la bande',
+      disc: 'Sortir le disque',
+      next: 'Suivant',
+    },
+    /** The line under the pile: what the thing that was just touched is. */
+    about: {
+      pile: 'Tout se prend en main : tirez le disque, enlevez la bande de papier, retournez la pochette, ou lancez-la derrière les autres.',
+      band: 'Cette bande de papier s’appelle un obi, comme la ceinture du kimono. Au Japon, elle entoure presque tous les disques et donne le titre, la date, le prix. Beaucoup la jettent, et les collectionneurs la cherchent.',
+      disc: 'Ce reflet n’est pas une image : il est calculé. Les tours de la piste d’un CD sont espacés de 1,6 millième de millimètre, et chaque couleur y rebondit à son propre angle. Bougez pour déplacer la lumière, et faites tourner le disque.',
+      back: 'J’ai dessiné ce dos, mais les titres et les durées sont les vrais. Le code-barres aussi en est un vrai : passez dessus, il se lit lettre par lettre.',
+      /** `{word}`: the letters read so far. */
+      reading:
+        '{word}. Une lettre, c’est neuf traits, noirs et blancs, dont trois larges. Continuez.',
+      decoded: '{word}. Il y a un mot par pochette. Les quatre, dans l’ordre, font une phrase.',
+    },
+    /** What the barcodes say, one word per record: capitals without accents. */
+    codes: ['MERCI', 'D AVOIR', 'FOUILLE', 'PARTOUT'],
+    /** On a track that is also the record of the list above. */
+    alsoHere: 'Aussi dans la pile',
+    total: 'Durée',
     view: 'Voir sur Apple Music',
     /** Printed beside the kind and the year of Tom's favourite record. */
     favourite: 'Coup de cœur',

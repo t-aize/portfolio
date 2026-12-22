@@ -37,7 +37,7 @@ export function profileHandle(url: string): string {
 const LINK = 'text-link pencil-link [overflow-wrap:anywhere]'
 
 /** The marks are sized with the small print they sit next to, not with the large link. */
-const ICON = 'size-5 shrink-0'
+const ICON = 'size-6 shrink-0 lg:size-7'
 
 export function ContactChannels() {
   const { t } = useTranslation()

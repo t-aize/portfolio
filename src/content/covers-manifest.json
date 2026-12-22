@@ -6,7 +6,13 @@
     "released": "2022-10-26",
     "copyright": "℗ 2022 londog",
     "source": "https://music.apple.com/jp/album/love-is-always-single/1649266890",
-    "bytes": 43632
+    "bytes": 43632,
+    "tracks": [
+      {
+        "name": "愛はいつも",
+        "seconds": 279
+      }
+    ]
   },
   "the-bay-edit": {
     "appleId": 1877617252,
@@ -15,7 +21,13 @@
     "released": "2026-03-04",
     "copyright": "℗ 2026 Inaka Disco",
     "source": "https://music.apple.com/jp/album/the-bay-edit-single/1877617252",
-    "bytes": 24866
+    "bytes": 24866,
+    "tracks": [
+      {
+        "name": "The Bay (Edit)",
+        "seconds": 246
+      }
+    ]
   },
   "labyrinth": {
     "appleId": 1226343415,
@@ -24,7 +36,25 @@
     "released": "2017-04-28",
     "copyright": "℗ 2017 AVEX MUSIC CREATIVE INC.",
     "source": "https://music.apple.com/jp/album/%E3%83%A9%E3%83%93%E3%83%AA%E3%83%B3%E3%82%B9-ep/1226343415",
-    "bytes": 18686
+    "bytes": 18686,
+    "tracks": [
+      {
+        "name": "ラビリンス",
+        "seconds": 294
+      },
+      {
+        "name": "ラビリンス(DUBFORCE Mix)",
+        "seconds": 297
+      },
+      {
+        "name": "ラビリンス(Acoustic Mix)",
+        "seconds": 265
+      },
+      {
+        "name": "ラビリンス(Instrumental)",
+        "seconds": 294
+      }
+    ]
   },
   "gene": {
     "appleId": 1752992571,
@@ -33,6 +63,60 @@
     "released": "2024-07-10",
     "copyright": "℗ 2024 PONY CANYON / IRORI Records",
     "source": "https://music.apple.com/jp/album/gene/1752992571",
-    "bytes": 40628
+    "bytes": 40628,
+    "tracks": [
+      {
+        "name": "good morning",
+        "seconds": 245
+      },
+      {
+        "name": "惑星",
+        "seconds": 216
+      },
+      {
+        "name": "あたしの全部を愛せない",
+        "seconds": 198
+      },
+      {
+        "name": "miss u",
+        "seconds": 180
+      },
+      {
+        "name": "ベージュと桃色",
+        "seconds": 223
+      },
+      {
+        "name": "天使",
+        "seconds": 247
+      },
+      {
+        "name": "samurai",
+        "seconds": 205
+      },
+      {
+        "name": "情緒",
+        "seconds": 212
+      },
+      {
+        "name": "racy",
+        "seconds": 269
+      },
+      {
+        "name": "つまらん",
+        "seconds": 212
+      },
+      {
+        "name": "LAZY",
+        "seconds": 221
+      },
+      {
+        "name": "愛はいつも",
+        "seconds": 276
+      },
+      {
+        "name": "ボーダーライン",
+        "seconds": 241
+      }
+    ]
   }
 }

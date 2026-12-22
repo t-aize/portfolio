@@ -5,6 +5,7 @@
  */
 import { describe, expect, test } from 'bun:test'
 
+import { releases } from '#/content/listening'
 import { annotate, wordsOf } from '#/features/annotations/annotated-text'
 import { placeFor, shiftFor } from '#/features/annotations/popup'
 import { markPath, seedOf } from '#/features/annotations/rough'
@@ -35,6 +36,8 @@ import {
 import { fingerprints, firstBreak } from '#/features/figures/fingerprint'
 import { market, positionFor, trade } from '#/features/figures/market'
 import { stepUnder } from '#/features/figures/order'
+import { code39, widthsOf } from '#/features/listening/code39'
+import { alsoOn, lengthOf, pressingOf } from '#/features/listening/shelf'
 import { isThrown } from '#/features/listening/stack'
 import { crashInto, loop, speedOf, throwDirection } from '#/features/paper-plane/flight'
 import { swell } from '#/features/tracklist/pointer'
@@ -301,6 +304,46 @@ describe('sleeves and previews', () => {
     expect(isThrown({ x: 20, y: 10 }, still)).toBe(false)
     expect(isThrown({ x: -200, y: 0 }, still)).toBe(true)
     expect(isThrown({ x: 20, y: 0 }, { x: 900, y: 0 })).toBe(true)
+  })
+
+  test.each([
+    ['*', 'NWNNWNWNN'],
+    ['1', 'WNNWNNNNW'],
+    ['A', 'WNNNNWNNW'],
+    ['K', 'WNNNNNNWW'],
+    ['U', 'WWNNNNNNW'],
+  ])('the barcode writes %s as the Code 39 standard does', (character, pattern) => {
+    const widths = widthsOf(character).map((width) => (width > 1 ? 'W' : 'N'))
+    expect(widths.join('')).toBe(pattern)
+  })
+
+  test('a barcode starts and ends with a star, and never overlaps itself', () => {
+    const { letters, width } = code39('MERCI')
+    expect(letters.map((letter) => letter.character).join('')).toBe('*MERCI*')
+    let end = 0
+    for (const bar of letters.flatMap((letter) => letter.bars)) {
+      expect(bar.x).toBeGreaterThanOrEqual(end)
+      end = bar.x + bar.width
+    }
+    expect(end).toBeLessThanOrEqual(width)
+    expect(() => widthsOf('é')).toThrow()
+  })
+
+  test('lengths are printed as on a record', () => {
+    expect(lengthOf(279)).toBe('4:39')
+    expect(lengthOf(180)).toBe('3:00')
+  })
+
+  test('Love Is Always is found again on GENE, and a record never points to itself', () => {
+    const links = releases.map((release) =>
+      pressingOf(release)
+        .tracks.map((track) => alsoOn(track, release))
+        .filter((place) => place !== undefined),
+    )
+    const single = releases.findIndex((release) => release.title === 'Love Is Always')
+    const album = releases.findIndex((release) => release.title === 'GENE')
+    expect(links[album]).toEqual([single])
+    expect(links[single]).toEqual([])
   })
 
   test('the picture of a project changes side before it leaves the screen', () => {
