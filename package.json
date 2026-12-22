@@ -21,7 +21,7 @@
     "dev": "vite dev",
     "build": "vite build && bun scripts/csp.ts",
     "preview": "vite preview",
-    "lint": "bun x bun@1.4.5-canary.20261213.1 lint --no-script --max-warnings 0",
+    "lint": "bun lint --no-script --max-warnings 0",
     "lint:fix": "bun run lint --fix",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
@@ -49,33 +49,33 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@babel/core": "8.1.7",
+    "@babel/core": "8.1.9",
     "@fontsource/shippori-mincho": "5.3.1",
     "@happy-dom/global-registrator": "21.0.4",
     "@resvg/resvg-js": "2.6.2",
     "@rolldown/plugin-babel": "0.3.2",
     "@tailwindcss/vite": "4.3.5",
-    "@tanstack/devtools-vite": "0.8.7",
-    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/devtools-vite": "0.8.8",
+    "@tanstack/react-devtools": "0.10.17",
     "@tanstack/react-router-devtools": "1.167.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
-    "@types/bun": "1.4.5",
-    "@types/react": "19.3.3",
+    "@types/bun": "1.5.0",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-react": "6.4.0",
     "babel-plugin-react-compiler": "1.0.0",
     "husky": "9.1.7",
     "rollup-plugin-visualizer": "7.3.0",
     "subset-font": "2.10.0",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
-    "vite": "8.4.2"
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
   },
   "engines": {
-    "bun": ">=1.4.5"
+    "bun": ">=1.5.0"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "trustedDependencies": []
 }

@@ -20,7 +20,7 @@ No animation library and no 3D library: motion is CSS (View Transitions, scroll-
 
 ## Getting started
 
-Prerequisite: [Bun](https://bun.sh) >= 1.4.5.
+Prerequisite: [Bun](https://bun.sh) >= 1.5.0.
 
 ```sh
 bun install
@@ -51,9 +51,6 @@ bun run dev
 | `bun run audit`         | Check the dependencies against known vulnerabilities          |
 | `bun run deps:check`    | List dependency updates (taze, majors too)                    |
 | `bun run deps:update`   | Apply every dependency update                                 |
-
-> [!NOTE]
-> `bun lint` only ships in Bun canary for now, so the `lint` script runs a pinned canary build through `bunx`. Once it lands in a stable release, the script can become plain `bun lint`.
 
 Git hooks are managed by [Husky](https://typicode.github.io/husky): on commit, staged files are formatted (`bun fmt --staged`) and linted (`bun lint --staged`). No lint-staged needed.
 

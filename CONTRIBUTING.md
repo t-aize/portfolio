@@ -4,7 +4,7 @@ This is a personal portfolio, so it is not open to feature contributions. Issues
 
 ## Setup
 
-Prerequisite: [Bun](https://bun.sh) >= 1.4.5.
+Prerequisite: [Bun](https://bun.sh) >= 1.5.0.
 
 ```sh
 git clone https://github.com/t-aize/portfolio.git
