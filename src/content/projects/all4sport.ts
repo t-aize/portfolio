@@ -3,6 +3,8 @@ import type { Project } from '../schema'
 /**
  * ALL4SPORT, a school project. The README states that the company, the call for tenders and
  * all data are fictional, and that the work was done by two students: the copy says both.
+ * The passage on the two logins says "I" because Tom wrote that part (config/auth.php and the
+ * back-office login, September 2026).
  */
 export const all4sport: Project = {
   slug: 'all4sport',
@@ -25,6 +27,10 @@ export const all4sport: Project = {
         text: 'Côté client : un catalogue, un panier fusionné à la connexion, le stock affiché par magasin. Côté équipe : un parcours de commande où chaque étape est saisie par le rôle qui en est responsable, et une API REST pour le lot logistique.',
       },
       {
+        heading: 'Deux connexions',
+        text: 'Le même site sert aux clients et à l’équipe, et un client connecté ne doit jamais être pris pour un employé. J’ai donc séparé les deux connexions, chacune avec sa table de comptes et sa clé de session. Le prix : deux connexions à écrire et à tester, chacune avec sa propre limite de tentatives.',
+      },
+      {
         heading: 'Le résultat',
         text: 'Réalisé à deux, avec Laravel, Inertia et React. Le projet est terminé et archivé en lecture seule.',
       },
@@ -37,6 +43,10 @@ export const all4sport: Project = {
       {
         heading: 'What it does',
         text: 'For customers: a catalogue, a basket merged at login, stock shown per shop. For staff: an order workflow where each step is entered by the role that owns it, and a REST API for the logistics team.',
+      },
+      {
+        heading: 'Two logins',
+        text: 'The same site serves customers and staff, and a logged-in customer must never be taken for an employee. So I separated the two logins, each with its own table of accounts and its own session key. The price: two logins to write and to test, each with its own limit on attempts.',
       },
       {
         heading: 'The result',

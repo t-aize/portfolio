@@ -3,7 +3,8 @@ import type { Project } from '../schema'
 /**
  * Borning Challenge. The figures (thirteen weeks, teams of six, around 350 expected
  * participants) and the framing ("technical proposal developed as part of an internship
- * application") are quoted from the repository's README.
+ * application") are quoted from the repository's README. The two sources of data are described
+ * in the same README and visible in `backend/src/services`.
  *
  * Confirmed by Tom: it was an application for a developer internship. It was accepted, and he
  * chose another internship, closer to home.
@@ -30,11 +31,11 @@ export const borningChallenge: Project = {
       },
       {
         heading: 'La suite',
-        text: 'La candidature a été retenue. J’ai finalement choisi un autre stage : Charleroi était trop loin de chez moi.',
+        text: 'La candidature a été retenue. J’ai finalement choisi un autre stage : Charleroi était trop loin de chez moi.',
       },
       {
         heading: 'Le code',
-        text: 'L’interface est en Flutter. Le serveur est une API FastAPI, avec MongoDB pour les données.',
+        text: 'L’interface est en Flutter, le serveur est une API FastAPI. MongoDB ne sert qu’en production : en développement, l’API répond avec des données d’exemple écrites dans le code, et on peut l’essayer sans installer de base. En contrepartie, chaque lecture est écrite deux fois, une par source. Le calcul des statistiques, lui, est commun aux deux.',
       },
     ],
     en: [
@@ -52,7 +53,7 @@ export const borningChallenge: Project = {
       },
       {
         heading: 'The code',
-        text: 'The interface is written in Flutter. The server is a FastAPI service, with MongoDB for the data.',
+        text: 'The interface is written in Flutter, the server is a FastAPI service. MongoDB is only used in production: in development, the API answers with sample data written in the code, so it can be tried without installing a database. In return, every read is written twice, once per source. The statistics are worked out in one place for both.',
       },
     ],
   },

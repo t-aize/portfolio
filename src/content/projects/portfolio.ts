@@ -1,7 +1,11 @@
 import type { Project } from '../schema'
 import { site } from '../site.ts'
 
-/** This site, listed as a track of its own. Said plainly: the design carries the idea. */
+/**
+ * This site, listed as a track of its own. Said plainly: the design carries the idea.
+ *
+ * The passage on the background tells what the comment of `features/backdrop/shader.ts` explains.
+ */
 export const portfolio: Project = {
   slug: 'portfolio',
   title: 'Portfolio',
@@ -24,7 +28,11 @@ export const portfolio: Project = {
       },
       {
         heading: 'Le mouvement',
-        text: 'Ce qui se manipule (le disque de l’accueil, les démos, la pile de pochettes) utilise Motion. Le reste des animations est en CSS, avec un seul shader pour le fond.',
+        text: 'Ce qui se manipule (le disque de l’accueil, les démos, la pile de pochettes) utilise Motion. Le reste des animations est en CSS.',
+      },
+      {
+        heading: 'Le fond',
+        text: 'Le fond est dessiné par la carte graphique, et sur les téléphones et les ordinateurs portables il se cassait en carreaux. Il part de nombres tirés au hasard, que je calculais avec des nombres à virgule : chaque carte graphique les arrondit à sa façon, et deux cases voisines ne s’accordaient plus sur leur coin commun. J’ai refait ce calcul avec des nombres entiers, qui sont exacts. Toutes les cartes graphiques dessinent maintenant la même image.',
       },
       {
         heading: 'Le code',
@@ -42,7 +50,11 @@ export const portfolio: Project = {
       },
       {
         heading: 'The motion',
-        text: 'What you can handle (the record of the home page, the demos, the stack of covers) uses Motion. The other animations are in CSS, with a single shader for the background.',
+        text: 'What you can handle (the record of the home page, the demos, the stack of covers) uses Motion. The other animations are in CSS.',
+      },
+      {
+        heading: 'The background',
+        text: 'The background is drawn by the graphics card, and on phones and laptops it broke into tiles. It starts from random numbers, which I computed with decimal numbers: each graphics card rounds them in its own way, and two neighbouring cells no longer agreed on the corner they share. I rewrote that sum with whole numbers, which are exact. Every graphics card now draws the same picture.',
       },
       {
         heading: 'The code',
