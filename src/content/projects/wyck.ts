@@ -35,6 +35,10 @@ export const wyck: Project = {
         text: 'Il fallait tout au même endroit. Un essai sur le web ramait, alors j’ai écrit une application native en Rust, avec GPUI, qui dessine toute l’interface avec la carte graphique. Au début, il n’y avait qu’elle, sans serveur. Le projet était open source : j’ai vu que ça marchait et que des gens s’y intéressaient. Je l’ai ensuite fermé pour en faire Wyck.',
       },
       {
+        heading: 'La difficulté',
+        text: 'Montrer que le produit pouvait marcher a été rapide : une alpha en neuf jours, application et site compris. Les deux fonctionnaient bien et restaient synchronisés. La rendre solide est un autre travail : elle était très instable, et la sécurité restait à faire. Je refais donc tout proprement, en Rust.',
+      },
+      {
         heading: 'Le journal',
         text: 'Je tenais mon journal de trading dans Notion, à la main, ou en demandant à Claude de le remplir. Là aussi, je perdais du temps, et je cherchais un outil pour ça. Autant que le terminal s’en charge : c’est lui qui sait ce que j’ai fait.',
       },
@@ -59,6 +63,10 @@ export const wyck: Project = {
       {
         heading: 'Wyck',
         text: 'Everything had to be in one place. An attempt on the web lagged, so I wrote a native app in Rust, with GPUI, which draws the whole interface on the graphics card. At first there was only the app, with no server. The project was open source: I saw that it worked and that people were interested. I then closed it to turn it into Wyck.',
+      },
+      {
+        heading: 'The hard part',
+        text: 'Showing that the product could work was quick: an alpha in nine days, app and website included. Both ran well and stayed in sync. Making it solid is another job: it was very unstable, and its security was still to be done. So I am rebuilding everything properly, in Rust.',
       },
       {
         heading: 'The journal',

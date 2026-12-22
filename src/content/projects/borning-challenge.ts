@@ -4,7 +4,8 @@ import type { Project } from '../schema'
  * Borning Challenge. The figures (thirteen weeks, teams of six, around 350 expected
  * participants) and the framing ("technical proposal developed as part of an internship
  * application") are quoted from the repository's README. The two sources of data are described
- * in the same README and visible in `backend/src/services`.
+ * in the same README and visible in `backend/src/services`. The hard part is told by Tom
+ * (December 2026); how the two languages talk is in `frontend/lib/services` and `lib/models`.
  *
  * Confirmed by Tom: it was an application for a developer internship. It was accepted, and he
  * chose another internship, closer to home.
@@ -35,7 +36,11 @@ export const borningChallenge: Project = {
       },
       {
         heading: 'Le code',
-        text: 'L’interface est en Flutter, le serveur est une API FastAPI. MongoDB ne sert qu’en production : en développement, l’API répond avec des données d’exemple écrites dans le code, et on peut l’essayer sans installer de base. En contrepartie, chaque lecture est écrite deux fois, une par source. Le calcul des statistiques, lui, est commun aux deux.',
+        text: 'L’interface est en Flutter, le serveur est une API FastAPI. MongoDB ne sert qu’en production : en développement, l’API répond avec des données d’exemple écrites dans le code, et on peut l’essayer sans installer de base.',
+      },
+      {
+        heading: 'La difficulté',
+        text: 'Je n’avais jamais écrit de Dart, et le plus dur a été de le faire communiquer avec Python. Les deux passent par l’API : Python envoie du JSON, Dart le relit et reconstruit ses propres objets. Chaque donnée est donc décrite deux fois, une par langage. Et Dart est strict : une distance ronde, comme 35, n’est pas pour lui un nombre à virgule, il faut la convertir. Je ne referais pas ce mélange.',
       },
     ],
     en: [
@@ -53,7 +58,11 @@ export const borningChallenge: Project = {
       },
       {
         heading: 'The code',
-        text: 'The interface is written in Flutter, the server is a FastAPI service. MongoDB is only used in production: in development, the API answers with sample data written in the code, so it can be tried without installing a database. In return, every read is written twice, once per source. The statistics are worked out in one place for both.',
+        text: 'The interface is written in Flutter, the server is a FastAPI service. MongoDB is only used in production: in development, the API answers with sample data written in the code, so it can be tried without installing a database.',
+      },
+      {
+        heading: 'The hard part',
+        text: 'I had never written any Dart, and the hardest part was making it talk to Python. The two go through the API: Python sends JSON, Dart reads it and rebuilds its own objects. So every piece of data is described twice, once per language. And Dart is strict: to it, a round distance such as 35 is not a decimal number, and has to be converted. I would not mix the two again.',
       },
     ],
   },
