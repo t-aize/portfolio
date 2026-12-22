@@ -16,23 +16,22 @@
  *
  * Three rules keep it honest:
  * - Nothing is hidden unless a script is running. The hiding styles are keyed on
- *   `data-reveals="on"`, set here, or on `data-intro`, set by the boot script, so the
+ *   `data-reveals="on"`, set here, or on `data-arrival`, set by the boot script, so the
  *   prerendered HTML, crawlers and no-JavaScript visitors get the whole page as it is.
- * - What is already on screen when there is no intro never animates. Before anything is
+ * - What is already on screen when there is no arrival never animates. Before anything is
  *   hidden, every part at or above the fold is marked as revealed, in the same task, so a page
  *   restored in the middle of its scroll shows its text at once and nothing flashes.
  * - Reduced motion: the module does nothing at all, and the page is simply there. A browser
  *   without IntersectionObserver gets every part at once.
  *
- * The first screen is a special case. When the intro plays, the parts that are on screen under
- * the sheet (on the home page: the top of the catalogue, which shows under the cover) are not
- * skipped. They join the arrival of the cover as its last beats: each one gets an entry
- * (`--at`, in beats, see section 2 of the stylesheet) after the last part of the cover. While
- * the intro is on, the stylesheet keeps unrevealed parts hidden from the first paint, so this
+ * The first screen is a special case. During the arrival, the parts that are on screen (on a
+ * tall one: the top of the catalogue, under the cover) join it as its last beats: each one gets
+ * an entry (`--at`, in beats, see section 1 of the stylesheet) after the last part of the
+ * cover. Until then the stylesheet keeps unrevealed parts hidden from the first paint, so this
  * works however late the script arrives; `--late` tells the stylesheet how late that was, and
  * the entries stay on the beat.
  */
-import { INTRO_STARTED_AT } from '../design/boot-script.ts'
+import { ARRIVAL_STARTED_AT } from '../design/boot-script.ts'
 
 /** How a part comes in. The stylesheet has one animation per kind. */
 export type RevealKind = 'rise' | 'wipe' | 'row' | 'settle'
@@ -43,11 +42,11 @@ const PENDING = '[data-reveal]:not([data-revealed])'
 const ROOT_MARGIN = '0px 0px -10% 0px'
 
 /**
- * Entry of the first part that joins the arrival, in beats: a quarter of a beat after the
- * last fact of the cover (3 beats, see features/cover). The next ones follow a quarter apart.
+ * Entry of the first part that joins the arrival, in beats: just after the last fact of the
+ * cover (see features/cover). The next ones follow an eighth of a beat apart.
  */
-export const ARRIVAL_ENTRY = 3.25
-export const ARRIVAL_STEP = 0.25
+export const ARRIVAL_ENTRY = 1.5
+export const ARRIVAL_STEP = 0.125
 
 function nothing(): void {
   // Returned when there is nothing to stop.
@@ -58,15 +57,14 @@ export function canReveal(): boolean {
   return document.documentElement.dataset['motion'] === 'on'
 }
 
-/** Whether the arrival of the first screen is still playing (or about to). */
+/** Whether the arrival of the first screen is still playing. */
 function arriving(): boolean {
-  const { intro, introSheet } = document.documentElement.dataset
-  return intro !== undefined && introSheet !== 'gone'
+  return document.documentElement.dataset['arrival'] !== undefined
 }
 
-/** Milliseconds since the boot script started the intro: how late this script is. */
+/** Milliseconds since the boot script started the arrival: how late this script is. */
 function lateness(): number {
-  const startedAt = Number(document.documentElement.dataset[INTRO_STARTED_AT])
+  const startedAt = Number(document.documentElement.dataset[ARRIVAL_STARTED_AT])
   return Number.isFinite(startedAt) ? Math.max(0, Math.round(performance.now() - startedAt)) : 0
 }
 

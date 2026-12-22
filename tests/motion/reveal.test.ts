@@ -71,7 +71,7 @@ beforeEach(() => {
 afterEach(() => {
   globalThis.IntersectionObserver = RealObserver
   delete root.dataset['motion']
-  for (const key of ['reveals', 'intro', 'introAt', 'introSheet']) delete root.dataset[key]
+  for (const key of ['reveals', 'arrival', 'arrivalAt']) delete root.dataset[key]
   document.body.replaceChildren()
 })
 
@@ -155,10 +155,10 @@ describe('watching', () => {
   })
 })
 
-describe('the first screen, under the intro', () => {
+describe('the first screen, during the arrival', () => {
   test('parts on screen join the arrival, after the cover, a quarter of a beat apart', () => {
-    root.dataset['intro'] = 'full'
-    root.dataset['introAt'] = String(Math.round(performance.now()))
+    root.dataset['arrival'] = ''
+    root.dataset['arrivalAt'] = String(Math.round(performance.now()))
     const above = part(-600)
     const first = part(500)
     const second = part(560)

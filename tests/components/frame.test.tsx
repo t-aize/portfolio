@@ -1,23 +1,17 @@
 /**
  * The frame of the site, as assistive technology meets it: landmarks, names and states.
  */
-import { afterEach, describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'bun:test'
 
-import { fireEvent, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 
 import { ExternalLink } from '#/components/external-link'
 import { NotFound } from '#/components/not-found'
 import { SkipLink } from '#/components/skip-link'
 import { Spine } from '#/components/spine'
-import { endIntro, Intro, skipIntro } from '#/features/intro/intro'
 import { SideFlip } from '#/features/side-flip/side-flip'
 
 import { renderAt } from '../helpers/render'
-
-afterEach(() => {
-  delete document.documentElement.dataset['intro']
-  delete document.documentElement.dataset['introSheet']
-})
 
 describe('<Spine>', () => {
   test('is a navigation landmark listing the five stops of the journey, in order', async () => {
@@ -51,6 +45,15 @@ describe('<Spine>', () => {
     await renderAt('/catalogue/wyck', <Spine />)
     expect(screen.getByRole('link', { name: 'Catalogue' })).toHaveAttribute('aria-current', 'true')
     expect(screen.getByRole('link', { name: 'Notes' })).not.toHaveAttribute('aria-current')
+  })
+
+  test('in English too, where the home page is the start of every address', async () => {
+    await renderAt('/en/catalogue/wyck', <Spine />)
+    const journey = screen.getByRole('navigation', { name: 'Journey' })
+    const current = within(journey)
+      .getAllByRole('link')
+      .filter((stop) => stop.hasAttribute('aria-current'))
+    expect(current).toHaveLength(1)
   })
 
   test('names the technology watch, and marks it when it is the current page', async () => {
@@ -89,64 +92,6 @@ describe('<SideFlip>', () => {
       expect(gloss).toHaveAttribute('aria-hidden', 'true')
     }
     expect(container.querySelectorAll('[lang="ja"]')).toHaveLength(2)
-  })
-})
-
-describe('<Intro>', () => {
-  test('offers a real button to skip the count', async () => {
-    document.documentElement.dataset['intro'] = 'full'
-    await renderAt('/en', <Intro />)
-
-    screen.getByRole('button', { name: 'Skip the introduction' }).click()
-
-    expect(document.documentElement.dataset['intro']).toBe('skip')
-  })
-
-  test('any key skips it, except the ones used to reach the button', async () => {
-    document.documentElement.dataset['intro'] = 'full'
-    await renderAt('/', <Intro />)
-
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }))
-    expect(document.documentElement.dataset['intro']).toBe('full')
-
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
-    expect(document.documentElement.dataset['intro']).toBe('skip')
-  })
-
-  test('once the sheet is leaving there is nothing left to skip', async () => {
-    document.documentElement.dataset['intro'] = 'full'
-    const { container } = await renderAt('/', <Intro />)
-    const sheet = container.querySelector('.intro-sheet') ?? container
-
-    fireEvent.animationStart(sheet, { animationName: 'intro-beat' })
-    expect(document.documentElement.dataset['introSheet']).toBeUndefined()
-
-    fireEvent.animationStart(sheet, { animationName: 'intro-leave' })
-    expect(document.documentElement.dataset['introSheet']).toBe('leaving')
-
-    skipIntro()
-    expect(document.documentElement.dataset['intro']).toBe('full')
-  })
-
-  test('the sheet is marked gone when it has left, and the intro stays on for the arrival', async () => {
-    document.documentElement.dataset['intro'] = 'short'
-    const { container } = await renderAt('/', <Intro />)
-
-    fireEvent.animationEnd(container.querySelector('.intro-sheet') ?? container, {
-      animationName: 'intro-leave',
-    })
-
-    expect(document.documentElement.dataset['introSheet']).toBe('gone')
-    expect(document.documentElement.dataset['intro']).toBe('short')
-
-    endIntro()
-    expect(document.documentElement.dataset['intro']).toBeUndefined()
-    expect(document.documentElement.dataset['introSheet']).toBeUndefined()
-  })
-
-  test('its decoration is hidden from assistive technology', async () => {
-    const { container } = await renderAt('/', <Intro />)
-    expect(container.querySelector('.intro-sheet')).toHaveAttribute('aria-hidden', 'true')
   })
 })
 

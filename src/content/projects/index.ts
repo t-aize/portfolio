@@ -19,8 +19,8 @@ import { wyck } from './wyck.ts'
 export const projects: readonly Project[] = [
   wyck,
   odm,
-  portfolio,
   cvault,
+  portfolio,
   all4sport,
   borningChallenge,
 ]

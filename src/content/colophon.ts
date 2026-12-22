@@ -41,15 +41,15 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     motion: {
       heading: 'Les animations',
       paragraphs: [
-        'Les animations sont écrites en CSS et suivent toutes le même tempo. Le fond est un seul shader WebGL, écrit à la main, qui s’arrête quand l’onglet est caché.',
+        'Ce qui arrive et ce qui défile est écrit en CSS, sur un même tempo. Ce qui se prend en main (le disque de l’accueil, les pochettes, les petites notes) utilise Motion. Le fond est un seul shader WebGL, écrit à la main, qui s’arrête quand l’onglet est caché.',
+        'Les démos des projets sont dessinées pour ce site, avec des données inventées.',
         'Si votre système demande moins de mouvement, le site ne bouge plus.',
       ],
     },
     records: {
       heading: 'Les disques',
       paragraphs: [
-        'Dans la section Écoute, la musique est dessinée sous forme de disques. C’est seulement un habillage : je n’ai pas ces disques, j’écoute ces morceaux.',
-        'Ce sont des éléments HTML mis en volume en CSS, sans bibliothèque 3D. Les bandes de papier, les étiquettes et les feuillets sont dessinés pour ce site.',
+        'La musique et les projets sont dessinés sous forme de disques. C’est seulement un habillage : je n’ai pas ces disques, j’écoute ces morceaux.',
         'Les pochettes sont les visuels officiels, récupérés tels quels via l’API publique iTunes Search. Elles appartiennent à leurs artistes et à leurs labels, sont montrées à titre de commentaire et retirées sur simple demande.',
       ],
     },
@@ -69,7 +69,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     privacy: {
       heading: 'Vie privée',
       paragraphs: [
-        'Le site n’utilise ni traqueur ni cookie. Votre navigateur retient seulement vos réglages et ce que vous avez déjà ouvert ici. Rien n’est envoyé ailleurs.',
+        'Le site n’utilise ni traqueur ni cookie. Votre navigateur retient seulement le thème que vous choisissez et si vous aviez fait défiler la page. Rien n’est envoyé ailleurs.',
       ],
     },
     security: {
@@ -82,7 +82,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     keyboard: {
       heading: 'Au clavier',
       paragraphs: [
-        'Tout se fait au clavier. Dans le catalogue, les flèches haut et bas, ou J et K, passent d’une piste à l’autre. Les disques s’ouvrent avec Entrée ou Espace et se referment avec Échap. N’importe quelle touche passe l’introduction.',
+        'Tout se fait au clavier. Dans le catalogue, les flèches haut et bas, ou J et K, passent d’une piste à l’autre. Les mots annotés s’ouvrent quand on y arrive avec Tab et se referment avec Échap. Dans la démo de Wyck, les flèches déplacent le stop.',
       ],
     },
     source: {
@@ -100,15 +100,15 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     motion: {
       heading: 'The animations',
       paragraphs: [
-        'The animations are written in CSS and all follow the same tempo. The background is a single WebGL shader, written by hand, that stops when the tab is hidden.',
+        'What arrives and what scrolls is written in CSS, on one tempo. What you can take in hand (the record of the home page, the covers, the small notes) uses Motion. The background is a single WebGL shader, written by hand, that stops when the tab is hidden.',
+        'The demos of the projects are drawn for this site, with made-up data.',
         'If your system asks for less motion, the site stops moving.',
       ],
     },
     records: {
       heading: 'The records',
       paragraphs: [
-        'In the Listening section, the music is drawn as records. It is only a look: I do not own these records, I listen to these tracks.',
-        'They are HTML elements given volume with CSS, without a 3D library. The paper bands, the labels and the inserts are drawn for this site.',
+        'The music and the projects are drawn as records. It is only a look: I do not own these records, I listen to these tracks.',
         'The covers are the official artwork, fetched as they are from the public iTunes Search API. They belong to their artists and labels, are shown for commentary and removed on request.',
       ],
     },
@@ -128,7 +128,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     privacy: {
       heading: 'Privacy',
       paragraphs: [
-        'The site uses no tracker and no cookie. Your browser only remembers your settings and what you have already opened here. Nothing is sent anywhere.',
+        'The site uses no tracker and no cookie. Your browser only remembers the theme you choose and whether you had scrolled the page. Nothing is sent anywhere.',
       ],
     },
     security: {
@@ -141,7 +141,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     keyboard: {
       heading: 'With a keyboard',
       paragraphs: [
-        'Everything works with a keyboard. In the catalogue, the up and down arrows, or J and K, move from one track to the next. The records open with Enter or Space and close with Escape. Any key skips the introduction.',
+        'Everything works with a keyboard. In the catalogue, the up and down arrows, or J and K, move from one track to the next. Annotated words open when you reach them with Tab and close with Escape. In the Wyck demo, the arrows move the stop.',
       ],
     },
     source: {

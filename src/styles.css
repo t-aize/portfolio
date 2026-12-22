@@ -5,7 +5,7 @@
  *   tokens  colour, type and time, and their Tailwind theme
  *   base    element defaults and a few named utilities
  *   motion  everything that moves
- *   objects the 3D records of the listening shelf
+ *   objects the things a visitor can handle: the record, the sleeves, the demonstrations
  *   cv      the sheet of the CV, its preview window and its print rules
  *
  * Components are styled with Tailwind utilities in their own files.
@@ -16,5 +16,4 @@
 @import './design/base.css';
 @import './design/motion.css';
 @import './design/objects.css';
-@import './design/discoveries.css';
 @import './design/cv.css';

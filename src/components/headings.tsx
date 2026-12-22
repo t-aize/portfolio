@@ -1,28 +1,18 @@
 /**
- * Headings, and the Japanese word that stands behind each section.
- *
- * The typographic signature of the site is the way a Japanese sleeve mixes two directions on
- * one page: a horizontal Latin heading, and the same word in Japanese set vertically (縦書き,
- * tategaki). Here the Japanese word is large and faint, printed in the margin behind the
- * section like a watermark in the paper: it gives each stop of the journey a body without
- * adding anything to read. It is decoration with a meaning, hidden from assistive technology
- * (see `components/typography/ja.tsx`), and the heading reads normally.
+ * Headings: a large Latin line, and beside it the same word in Japanese, set vertically
+ * (see `gloss.tsx`).
  */
 import type { ReactNode } from 'react'
 
 import type { JapaneseKey } from '#/content/japanese'
 
-import { Ja } from './typography/ja'
+import { Gloss } from './gloss'
 
 /**
- * Frame of a stop of the journey: room around it, and a stacking context of its own so the
- * gloss can sit behind the text of the section without sliding under the background. There
- * is no rule between two stops: the large heading and the word behind it are separation
- * enough, and a page ruled at every turn reads as a form. The paddings are short on purpose:
- * the heading of the next stop is what shows at the bottom of the screen, and that is the
- * only invitation to scroll the site gives.
+ * Frame of a stop of the journey. There is no rule between two stops: the large heading is
+ * separation enough, and a page ruled at every turn reads as a form.
  */
-export const SECTION_CLASS = 'relative isolate pt-10 pb-16 lg:pt-14 lg:pb-24'
+export const SECTION_CLASS = 'relative isolate pt-12 pb-16 lg:pt-20 lg:pb-28'
 
 /**
  * Top of a stop on a wide screen: the heading on the left, a sentence of introduction on the
@@ -35,7 +25,7 @@ interface PageHeaderProps {
   /** Small print above the title: where this page sits in the catalogue. */
   readonly eyebrow: ReactNode
   readonly title: ReactNode
-  /** The word behind the title. A page with nothing to gloss (the legal notice) has none. */
+  /** The word beside the title. A page with nothing to gloss (the legal notice) has none. */
   readonly gloss?: JapaneseKey | undefined
 }
 
@@ -43,28 +33,12 @@ interface PageHeaderProps {
 export function PageHeader({ eyebrow, title, gloss }: PageHeaderProps) {
   return (
     <header className="relative isolate pt-12 pb-8 lg:pt-16 lg:pb-10">
-      {gloss === undefined ? null : <SectionGloss term={gloss} />}
       <p className="small-print text-ink-soft">{eyebrow}</p>
-      <h1 className="mt-6 text-[clamp(3rem,1.6rem+5.2vw,6rem)] leading-none">{title}</h1>
+      <div className="mt-6 flex items-end gap-4 lg:gap-6">
+        <h1 className="text-[clamp(2.75rem,1.4rem+5.2vw,6rem)] leading-none">{title}</h1>
+        {gloss === undefined ? null : <Gloss term={gloss} />}
+      </div>
     </header>
-  )
-}
-
-interface SectionGlossProps {
-  readonly term: JapaneseKey
-}
-
-/**
- * The word behind a section. It must be a direct child of the section's frame, not of a block
- * that animates: a moving ancestor would become its positioning reference and carry it along.
- * Its drift with the scroll is written in section 4 of `design/motion.css`.
- */
-export function SectionGloss({ term }: SectionGlossProps) {
-  return (
-    <Ja
-      term={term}
-      className="gloss tategaki pointer-events-none absolute top-10 right-0 -z-10 text-[clamp(5.5rem,3rem+11vw,12rem)] leading-none font-semibold select-none lg:top-14"
-    />
   )
 }
 
@@ -73,6 +47,8 @@ interface SectionHeadingProps {
   readonly id: string
   /** The stop's number on the spine ("02"), printed here so the two can be matched. */
   readonly number?: string | undefined
+  /** The same word in Japanese, beside the heading. */
+  readonly gloss?: JapaneseKey | undefined
   readonly children: ReactNode
 }
 
@@ -80,7 +56,7 @@ interface SectionHeadingProps {
  * The heading of a stop of the journey: its number, then its name, large.
  * Both are revealed on scroll (`motion/reveal.ts`): the number rises, the name is wiped in.
  */
-export function SectionHeading({ id, number, children }: SectionHeadingProps) {
+export function SectionHeading({ id, number, gloss, children }: SectionHeadingProps) {
   return (
     <div>
       {number === undefined ? null : (
@@ -88,13 +64,16 @@ export function SectionHeading({ id, number, children }: SectionHeadingProps) {
           {number}
         </p>
       )}
-      <h2
-        id={id}
-        data-reveal="wipe"
-        className="mt-3 text-[clamp(3.25rem,1.9rem+5.6vw,7.5rem)] leading-none"
-      >
-        {children}
-      </h2>
+      <div className="mt-6 flex items-end gap-4 lg:gap-6">
+        <h2
+          id={id}
+          data-reveal="wipe"
+          className="text-[clamp(3rem,1.7rem+5.6vw,7.5rem)] leading-none"
+        >
+          {children}
+        </h2>
+        {gloss === undefined ? null : <Gloss term={gloss} />}
+      </div>
     </div>
   )
 }

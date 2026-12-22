@@ -4,7 +4,6 @@ import {
   BARS_ATTRIBUTE,
   bootScript,
   CONSOLE_CREDITS,
-  INTRO_STORAGE_KEY,
   SCROLLED_STORAGE_KEY,
   SIDE_CHANGE_EVENT,
   SIDE_PAPER,
@@ -50,7 +49,7 @@ describe('boot script', () => {
     info.mockClear()
     localStorage.clear()
     sessionStorage.clear()
-    for (const key of ['side', 'motion', 'intro', 'introAt']) delete root.dataset[key]
+    for (const key of ['side', 'motion', 'arrival', 'arrivalAt']) delete root.dataset[key]
   })
 
   afterEach(() => {
@@ -81,36 +80,33 @@ describe('boot script', () => {
     expect(root.dataset['side']).toBe('a')
   })
 
-  test('plays the full intro on the first load, a short one afterwards', () => {
+  test('the page arrives, the same way on every load, and nothing is remembered', () => {
     setSystem({ dark: false, calm: false })
     boot()
     expect(root.dataset['motion']).toBe('on')
-    expect(root.dataset['intro']).toBe('full')
-    expect(Number(root.dataset['introAt'])).toBeGreaterThanOrEqual(0)
-    expect(sessionStorage.getItem(INTRO_STORAGE_KEY)).not.toBeNull()
-
-    boot()
-    expect(root.dataset['intro']).toBe('short')
+    expect(root.dataset['arrival']).toBe('')
+    expect(Number(root.dataset['arrivalAt'])).toBeGreaterThanOrEqual(0)
+    expect(sessionStorage).toHaveLength(0)
   })
 
-  test('a link to a section of the page gets the page, not the intro', () => {
+  test('a link to a section of the page gets the page as it is', () => {
     setSystem({ dark: false, calm: false })
     location.hash = '#listening'
     boot()
     location.hash = ''
-    expect(root.dataset['intro']).toBeUndefined()
+    expect(root.dataset['arrival']).toBeUndefined()
   })
 
-  test('a page left in the middle of its scroll has no intro when it is loaded again', () => {
+  test('a page left in the middle of its scroll does not arrive again when it is reloaded', () => {
     setSystem({ dark: false, calm: false })
     sessionStorage.setItem(SCROLLED_STORAGE_KEY, location.pathname)
     boot()
-    expect(root.dataset['intro']).toBeUndefined()
+    expect(root.dataset['arrival']).toBeUndefined()
 
     // Another page of the site was the one left scrolled: this one starts at its top.
     sessionStorage.setItem(SCROLLED_STORAGE_KEY, '/somewhere-else')
     boot()
-    expect(root.dataset['intro']).toBe('short')
+    expect(root.dataset['arrival']).toBe('')
   })
 
   test('the browser bars take the paper of the side, not of the system', () => {
@@ -139,10 +135,10 @@ describe('boot script', () => {
     expect(tokens['--paper']).toBe(SIDE_PAPER[side])
   })
 
-  test('reduced motion: no intro at all', () => {
+  test('reduced motion: no arrival at all', () => {
     setSystem({ dark: false, calm: true })
     boot()
     expect(root.dataset['motion']).toBe('reduced')
-    expect(root.dataset['intro']).toBeUndefined()
+    expect(root.dataset['arrival']).toBeUndefined()
   })
 })

@@ -222,8 +222,8 @@ export const cv: Cv = {
       period: periodOf('nyxo'),
       title: { fr: 'Nyxo.js, puis Cordbun, open source', en: 'Nyxo.js, then Cordbun, open source' },
       text: {
-        fr: 'Un paquet TypeScript pour écrire des bots Discord, développé pendant plus de deux ans, renommé pour Bun, puis arrêté. C’est là que je me suis formé.',
-        en: 'A TypeScript package for writing Discord bots, developed for more than two years, renamed for Bun, then stopped. This is where I learned.',
+        fr: 'Un paquet TypeScript pour écrire des bots Discord, développé pendant plus de deux ans.',
+        en: 'A TypeScript package for writing Discord bots, developed for more than two years.',
       },
     },
     {
@@ -246,8 +246,8 @@ export const cv: Cv = {
       period: { fr: '2025 à 2027', en: '2025 to 2027' },
       title: { fr: 'BTS SIO, option SLAM', en: 'BTS SIO, SLAM track' },
       text: {
-        fr: 'Institut Dampierre, Valenciennes. Services informatiques aux organisations, option solutions logicielles et applications métiers. Veille technologique sur la cryptographie post-quantique :',
-        en: 'Institut Dampierre, Valenciennes. A French two-year diploma in IT services, on the software development track. Technology watch on post-quantum cryptography:',
+        fr: 'Institut Dampierre, Valenciennes. Développement logiciel. Veille sur la cryptographie post-quantique :',
+        en: 'Institut Dampierre, Valenciennes. Two-year software diploma. Technology watch on post-quantum cryptography:',
       },
       link: { fr: link(`${site.url}/veille`), en: link(`${site.url}/en/veille`) },
     },
@@ -260,8 +260,8 @@ export const cv: Cv = {
 
   projects: [
     fromCatalogue('wyck', {
-      fr: 'Visualisation et analyse des marchés financiers. Application en Rust avec GPUI, serveur et site en TypeScript. Dépôt privé.',
-      en: 'Visualising and analysing financial markets. App in Rust with GPUI, server and website in TypeScript. Private repository.',
+      fr: 'Visualisation et analyse des marchés financiers. Application et serveur en Rust, sites en TypeScript. Dépôt privé.',
+      en: 'Visualising and analysing financial markets. App and server in Rust, sites in TypeScript. Private repository.',
     }),
     fromCatalogue('cvault', {
       fr: 'Magasin clé-valeur chiffré, accessible en TCP : authentification Argon2id, journal et instantanés chiffrés, journal d’audit qui révèle toute altération.',
@@ -272,8 +272,8 @@ export const cv: Cv = {
       en: 'Diploma project built by two people: an online shop, a role-based order workflow and a REST API for logistics.',
     }),
     fromCatalogue('portfolio', {
-      fr: 'Mon site. Statique, bilingue, rendu à la construction, sans traceur, avec une politique de sécurité du contenu stricte.',
-      en: 'My website. Static, bilingual, rendered at build time, with no tracker and a strict Content Security Policy.',
+      fr: 'Mon site. Statique, bilingue, sans traceur, avec une CSP stricte.',
+      en: 'My website. Static, bilingual, no tracker, strict CSP.',
     }),
   ],
 
@@ -290,32 +290,32 @@ export const cv: Cv = {
       id: 'frameworks',
       label: { fr: 'Frameworks', en: 'Frameworks' },
       text: {
-        fr: 'Next.js, NestJS, Elysia, Effect, React, TanStack Start, Laravel, Flutter, FastAPI',
-        en: 'Next.js, NestJS, Elysia, Effect, React, TanStack Start, Laravel, Flutter, FastAPI',
+        fr: 'React, Next.js, TanStack, NestJS, Elysia, Effect, Axum, GPUI, Laravel, Flutter, FastAPI',
+        en: 'React, Next.js, TanStack, NestJS, Elysia, Effect, Axum, GPUI, Laravel, Flutter, FastAPI',
       },
     },
     {
       id: 'data',
       label: { fr: 'Données et API', en: 'Data and APIs' },
       text: {
-        fr: 'SQLite, MongoDB, Drizzle, tRPC, REST',
-        en: 'SQLite, MongoDB, Drizzle, tRPC, REST',
+        fr: 'PostgreSQL, TimescaleDB, Redis, SQLite, Drizzle, REST, tRPC, oRPC',
+        en: 'PostgreSQL, TimescaleDB, Redis, SQLite, Drizzle, REST, tRPC, oRPC',
       },
     },
     {
       id: 'security',
       label: { fr: 'Sécurité', en: 'Security' },
       text: {
-        fr: 'Cryptographie appliquée (libsodium, Argon2id), durcissement web (CSP, en-têtes HTTP), veille sur le post-quantique',
-        en: 'Applied cryptography (libsodium, Argon2id), web hardening (CSP, HTTP headers), post-quantum watch',
+        fr: 'Cryptographie appliquée (libsodium, Argon2id), durcissement web (CSP, en-têtes HTTP)',
+        en: 'Applied cryptography (libsodium, Argon2id), web hardening (CSP, HTTP headers)',
       },
     },
     {
       id: 'tools',
       label: { fr: 'Outils', en: 'Tools' },
       text: {
-        fr: 'Bun, Git, GitHub Actions, CMake, Tailwind CSS',
-        en: 'Bun, Git, GitHub Actions, CMake, Tailwind CSS',
+        fr: 'Docker, Git, GitHub Actions, Bun, Turborepo, Vite, Tailwind CSS, Caddy, Grafana, Prometheus',
+        en: 'Docker, Git, GitHub Actions, Bun, Turborepo, Vite, Tailwind CSS, Caddy, Grafana, Prometheus',
       },
     },
   ],
@@ -334,7 +334,7 @@ export const cv: Cv = {
       label: { fr: 'Centres d’intérêt', en: 'Interests' },
       text: {
         fr: 'La musique japonaise, de la city pop des années 80 aux sorties de la semaine.',
-        en: 'Japanese music, from eighties city pop to the releases of the week.',
+        en: 'Japanese music, from eighties city pop to new releases.',
       },
     },
   ],

@@ -8,16 +8,11 @@
  * Each stop is a `<section>` with its own heading, so the journey is also a plain, navigable
  * document outline for anyone who does not see it.
  */
-import {
-  SECTION_CLASS,
-  SECTION_HEAD_CLASS,
-  SectionGloss,
-  SectionHeading,
-} from '#/components/headings'
+import { SECTION_CLASS, SECTION_HEAD_CLASS, SectionHeading } from '#/components/headings'
 import { stopId, stopNumber } from '#/components/navigation'
 import { Cover } from '#/features/cover/cover'
 import { LinerNotes } from '#/features/liner-notes/liner-notes'
-import { Shelf } from '#/features/listening/shelf'
+import { Listening } from '#/features/listening/listening'
 import { Tracklist } from '#/features/tracklist/tracklist'
 import { useTranslation } from '#/hooks/use-locale'
 
@@ -33,9 +28,8 @@ export function HomePage() {
         aria-labelledby="catalogue-heading"
         className={SECTION_CLASS}
       >
-        <SectionGloss term="works" />
         <div className={SECTION_HEAD_CLASS}>
-          <SectionHeading id="catalogue-heading" number={stopNumber('catalogue')}>
+          <SectionHeading id="catalogue-heading" number={stopNumber('catalogue')} gloss="works">
             {t.home.catalogueHeading}
           </SectionHeading>
           <p
@@ -49,7 +43,7 @@ export function HomePage() {
       </section>
 
       <LinerNotes />
-      <Shelf />
+      <Listening />
     </>
   )
 }

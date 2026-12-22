@@ -2,7 +2,7 @@
  * The characters the Japanese font must contain.
  *
  * Kept apart from `japanese.ts` for one reason: that file is read by the frame of every page
- * (the signature, the glosses), and this list also needs the titles of the listening shelf.
+ * (the signature, the glosses), and this list also needs the titles of the Listening section.
  * In one module, the whole shelf would be downloaded with the first page of every visit. Only
  * the colophon (which prints the count), the subset script and the tests need the list.
  *
@@ -14,7 +14,7 @@ import { listeningCharacters } from './listening.ts'
 /**
  * Every distinct character the Japanese font must contain, sorted: the vocabulary above (Latin
  * letters of "A面" included, so the whole word is set in one typeface) and the official
- * Japanese titles and names of the records on the listening shelf. Those are proper nouns
+ * Japanese titles and names of the records of the Listening section. Those are proper nouns
  * copied from the releases, not words written for this site.
  */
 export function japaneseCharacters(): string[] {

@@ -17,7 +17,6 @@ export const en: Dictionary = {
     externalLink: '(new tab)',
     flipToSideA: 'Flip the record: side A, light theme',
     flipToSideB: 'Flip the record: side B, dark theme',
-    skipIntro: 'Skip the introduction',
   },
 
   nav: {
@@ -45,7 +44,11 @@ export const en: Dictionary = {
     catalogueHeading: 'Catalogue',
     otherProjects: 'Other projects',
     catalogueIntro: 'What I am working on, then what I have put away.',
-    open: 'Open',
+    record: {
+      playing: 'On the record',
+      hint: 'Spin the record. Every groove is a project, the label turns it over.',
+    },
+    readMore: 'Read the project',
   },
 
   project: {
@@ -75,19 +78,14 @@ export const en: Dictionary = {
   listening: {
     heading: 'Listening',
     intro:
-      'I listen to a lot of Japanese music, from every era. These are the tracks of the moment, drawn as records. They open when you touch them.',
+      'I listen to a lot of Japanese music, from every era. These are the tracks of the moment. Grab the cover on top and throw it to the back.',
     groups: {
       'on-repeat': 'On repeat',
       returning: 'Always coming back to',
-      promo: 'Hidden track',
     },
     kinds: {
       single: 'Single',
       album: 'Album',
-    },
-    open: {
-      vinyl: 'Slide the record out of its sleeve: {title}, {artist}',
-      cd: 'Open the case: {title}, {artist}',
     },
     view: 'View on Apple Music',
     /** Printed beside the kind and the year of Tom's favourite record. */
@@ -130,18 +128,12 @@ export const en: Dictionary = {
       'Legal notice of the site of Tom B.: publisher, host, intellectual property and personal data.',
   },
 
-  discoveries: {
-    card: {
-      heading: 'Stamp card',
-      progress: '{count} of {total}.',
-      hint: 'One stamp per record opened.',
-      complete: 'Card complete. A hidden track is on its way.',
-    },
-  },
-
   contact: {
     heading: 'Contact',
     body: 'E-mail is the most direct way to reach me. I am also on LinkedIn and on GitHub.',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyLabel: 'Copy the e-mail address',
     channels: {
       email: 'E-mail',
       linkedin: 'LinkedIn',

@@ -86,8 +86,7 @@ export function useActiveSection(ids: readonly string[], enabled: boolean): stri
     }
 
     update()
-    // The page can still move after the first paint: fonts settle, the intro releases the
-    // layout, the browser restores a scroll position. Each of these ends in one of the events
+    // The page can still move after the first paint: fonts settle, the browser restores a scroll position. Each of these ends in one of the events
     // below, and `load` covers the rest.
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule, { passive: true })

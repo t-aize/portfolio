@@ -4,13 +4,16 @@
 import { describe, expect, test } from 'bun:test'
 import path from 'node:path'
 
+import { aboutNotes, statementNotes } from '#/content/annotations'
 import covers from '#/content/covers-manifest.json'
+import { figures } from '#/content/figures'
 import { en } from '#/content/i18n/en'
 import { fr } from '#/content/i18n/fr'
 import { japanese } from '#/content/japanese'
 import { japaneseCharacters } from '#/content/japanese-characters'
-import { coverPath, formatOf, releases, releaseUrl } from '#/content/listening'
+import { coverPath, releases, releaseUrl } from '#/content/listening'
 import { contentPaths, sitePages } from '#/content/pages'
+import { about } from '#/content/profile'
 import { findTrack, projects } from '#/content/projects'
 import subset from '#/design/fonts/subset-manifest.json'
 
@@ -68,6 +71,18 @@ describe('pages', () => {
   })
 })
 
+describe('notes and demonstrations', () => {
+  test.each(['fr', 'en'] as const)('in %s, every note has its word in the text', (locale) => {
+    const statement = { fr, en }[locale].home.statement
+    for (const { term } of statementNotes[locale]) expect(statement).toContain(term)
+    for (const { term } of aboutNotes[locale]) expect(about[locale].join(' ')).toContain(term)
+  })
+
+  test('both languages have the same demonstrations', () => {
+    expect(keyPaths(figures.en)).toEqual(keyPaths(figures.fr))
+  })
+})
+
 describe('japanese', () => {
   test('the subset font contains every Japanese character of the site', () => {
     // Fails after a change to the vocabulary or to a Japanese title: run `bun run fonts:subset`.
@@ -77,22 +92,16 @@ describe('japanese', () => {
   test('every term comes with what a reviewer needs to check it', () => {
     for (const term of Object.values(japanese)) {
       expect(term.reading).not.toBe('')
-      expect(term.meaning).not.toBe('')
+      expect(term.meaning.fr).not.toBe('')
+      expect(term.meaning.en).not.toBe('')
     }
   })
 })
 
 describe('listening shelf', () => {
-  test('before 1990 a release is a vinyl record, afterwards a compact disc', () => {
-    expect(formatOf(1977)).toBe('vinyl')
-    expect(formatOf(1989)).toBe('vinyl')
-    expect(formatOf(1990)).toBe('cd')
-    expect(formatOf(2026)).toBe('cd')
-  })
-
-  test('the shelf shows both formats', () => {
-    const formats = new Set(releases.map((release) => formatOf(release.year)))
-    expect(formats).toEqual(new Set(['cd', 'vinyl']))
+  test('one favourite at most, and every release has a colour', () => {
+    expect(releases.filter((release) => release.favourite)).toHaveLength(1)
+    for (const release of releases) expect(release.tint).toMatch(/^#[0-9a-f]{6}$/u)
   })
 
   test.each(releases.map((release) => [release.slug, release] as const))(

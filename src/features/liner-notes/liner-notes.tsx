@@ -6,9 +6,9 @@
  * for what is true this season only. That column is a slip of paper laid on the page, a shade
  * deeper than it, so the two kinds of text do not read as one.
  *
- * Under the text, the background: four lines of credits (an internship, a library, another
- * internship, freelance work), set side by side like the credits at the bottom of a sleeve.
- * Next to the "now" slip, a link leads to the technology watch.
+ * Some words carry a note in the margin (`content/annotations.ts`): point at them. Under the
+ * text, the background is a line in time (`timeline.tsx`). Under the "now" slip, a link leads to
+ * the technology watch.
  *
  * The first paragraph is set larger, the way a printed text opens. The rest runs in two
  * columns on a wide screen, each around forty-five characters wide: this is the part of the
@@ -16,25 +16,27 @@
  */
 import { Link } from '@tanstack/react-router'
 
-import { SECTION_CLASS, SectionGloss, SectionHeading } from '#/components/headings'
+import { SECTION_CLASS, SectionHeading } from '#/components/headings'
 import { stopId, stopNumber } from '#/components/navigation'
 import { Ja } from '#/components/typography/ja'
-import { about, now, nowUpdated, path } from '#/content/profile'
+import { aboutNotes } from '#/content/annotations'
+import { about, now, nowUpdated } from '#/content/profile'
+import { AnnotatedText, firstWith } from '#/features/annotations/annotated-text'
 import { useTranslation } from '#/hooks/use-locale'
 import { localeParams } from '#/lib/locale'
 
+import { Timeline } from './timeline'
+
 export function LinerNotes() {
   const { locale, t } = useTranslation()
-  const [opening, ...paragraphs] = about[locale]
+  const [opening = '', ...paragraphs] = about[locale]
+  const notes = aboutNotes[locale]
 
   return (
     <section id={stopId('notes')} aria-labelledby="notes-heading" className={SECTION_CLASS}>
-      <SectionGloss term="about" />
-      <div>
-        <SectionHeading id="notes-heading" number={stopNumber('notes')}>
-          {t.notes.heading}
-        </SectionHeading>
-      </div>
+      <SectionHeading id="notes-heading" number={stopNumber('notes')} gloss="about">
+        {t.notes.heading}
+      </SectionHeading>
 
       <div className="mt-8 grid items-start gap-x-14 gap-y-12 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="text-xl leading-relaxed">
@@ -42,13 +44,18 @@ export function LinerNotes() {
             data-reveal="rise"
             className="max-w-[36ch] text-3xl leading-[1.2] font-[450] tracking-[-0.015em] lg:text-[2.5rem]"
           >
-            {opening}
+            <AnnotatedText notes={notes}>{opening}</AnnotatedText>
           </p>
           {/* Two columns of text, like the inside of a gatefold sleeve. */}
           <div className="mt-8 max-w-[58ch] space-y-5 md:max-w-none md:columns-2 md:gap-12">
             {paragraphs.map((paragraph) => (
               <p key={paragraph} data-reveal="rise" className="break-inside-avoid">
-                {paragraph}
+                {/* A note belongs to the first paragraph that has its word. */}
+                <AnnotatedText
+                  notes={notes.filter((note) => firstWith(about[locale], note.term) === paragraph)}
+                >
+                  {paragraph}
+                </AnnotatedText>
               </p>
             ))}
           </div>
@@ -58,7 +65,7 @@ export function LinerNotes() {
           <aside
             aria-labelledby="now-heading"
             data-reveal="row"
-            className="bg-surface/70 px-6 pt-6 pb-5"
+            className="slip rotate-[0.8deg] px-6 pt-6 pb-5 transition-[rotate] duration-(--dur-kyu) hover:rotate-0"
           >
             <h3 id="now-heading" className="small-print text-accent flex items-center gap-3">
               <Ja term="now" className="text-sm leading-none tracking-normal" />
@@ -90,15 +97,7 @@ export function LinerNotes() {
         <h3 data-reveal="rise" className="small-print text-accent">
           {t.notes.pathHeading}
         </h3>
-        <ol className="mt-4 grid gap-x-10 gap-y-6 sm:grid-cols-2 xl:grid-cols-4">
-          {path.map((entry) => (
-            <li key={entry.id} data-reveal="row">
-              <p className="small-print text-ink-soft">{entry.period[locale]}</p>
-              <p className="mt-2 text-2xl leading-tight">{entry.title[locale]}</p>
-              <p className="text-ink-soft mt-2 max-w-[40ch] leading-snug">{entry.text[locale]}</p>
-            </li>
-          ))}
-        </ol>
+        <Timeline />
       </div>
     </section>
   )

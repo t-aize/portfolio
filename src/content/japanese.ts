@@ -10,39 +10,50 @@
  * - Only standard, unambiguous words. No sentence, no wordplay, nothing "translated".
  * - A word is a gloss of something already written in French or English next to it. It never
  *   carries information on its own, which is why components hide it from assistive technology.
+ *   Its reading and its meaning are shown to a visitor who points at it (`components/gloss.tsx`).
  * - After any change, run `bun run fonts:subset`. A test fails if the font is out of date.
  */
 import type { JapaneseTerm } from './schema'
 
 export const japanese = {
   /** The author's first name in katakana. Used as a signature next to "Tom B.". */
-  signature: { text: 'トム', reading: 'Tomu', meaning: 'Tom (first name, katakana)' },
+  signature: { text: 'トム', reading: 'Tomu', meaning: { fr: 'Tom', en: 'Tom' } },
 
   /** Gloss of the catalogue (projects). */
-  works: { text: '作品', reading: 'sakuhin', meaning: 'works, pieces' },
+  works: { text: '作品', reading: 'sakuhin', meaning: { fr: 'œuvres', en: 'works' } },
   /** Gloss of the liner notes (about page). */
-  about: { text: '自己紹介', reading: 'jiko shōkai', meaning: 'self-introduction' },
+  about: {
+    text: '自己紹介',
+    reading: 'jiko shōkai',
+    meaning: { fr: 'se présenter', en: 'introducing oneself' },
+  },
   /** Gloss of the "now" section. */
-  now: { text: '近況', reading: 'kinkyō', meaning: 'recent news about oneself' },
+  now: {
+    text: '近況',
+    reading: 'kinkyō',
+    meaning: { fr: 'nouvelles récentes', en: 'recent news' },
+  },
   /** Gloss of the listening page. */
-  music: { text: '音楽', reading: 'ongaku', meaning: 'music' },
+  music: { text: '音楽', reading: 'ongaku', meaning: { fr: 'musique', en: 'music' } },
   /** Gloss of the contact section. */
-  contact: { text: '連絡先', reading: 'renrakusaki', meaning: 'contact details' },
+  contact: {
+    text: '連絡先',
+    reading: 'renrakusaki',
+    meaning: { fr: 'coordonnées', en: 'contact details' },
+  },
   /** Gloss of the colophon page: the page of a Japanese book that credits how it was made. */
-  colophon: { text: '奥付', reading: 'okuzuke', meaning: 'colophon (of a book)' },
+  colophon: {
+    text: '奥付',
+    reading: 'okuzuke',
+    meaning: { fr: 'colophon d’un livre', en: 'colophon of a book' },
+  },
 
   /** Gloss of the technology watch, whose subject is cryptography. */
-  cipher: { text: '暗号', reading: 'angō', meaning: 'cipher, code (cryptography)' },
-
-  /**
-   * Printed on the band of the hidden record. Part of the drawing, like the band itself: it is
-   * how a Japanese pressing marks a sample copy, and it says nothing about what Tom owns.
-   */
-  promo: { text: '見本盤', reading: 'mihonban', meaning: 'sample copy of a record, not for sale' },
+  cipher: { text: '暗号', reading: 'angō', meaning: { fr: 'chiffre, code secret', en: 'cipher' } },
 
   /** The two sides of a record, used as the names of the light and dark themes. */
-  sideA: { text: 'A面', reading: 'ē-men', meaning: 'side A (of a record)' },
-  sideB: { text: 'B面', reading: 'bī-men', meaning: 'side B (of a record)' },
+  sideA: { text: 'A面', reading: 'ē-men', meaning: { fr: 'face A', en: 'side A' } },
+  sideB: { text: 'B面', reading: 'bī-men', meaning: { fr: 'face B', en: 'side B' } },
 } as const satisfies Record<string, JapaneseTerm>
 
 export type JapaneseKey = keyof typeof japanese

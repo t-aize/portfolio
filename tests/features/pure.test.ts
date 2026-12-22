@@ -1,14 +1,30 @@
 /**
- * The pure functions behind the three pointer-driven features: the background, the tracklist
- * and the records. The rest of those features is DOM and GPU work, checked in the browser.
+ * The pure functions behind what moves and what is drawn: the background, the record, the pencil
+ * marks, the demonstrations. The rest of those features is DOM and GPU work, checked in the
+ * browser.
  */
 import { describe, expect, test } from 'bun:test'
 
+import { annotate, wordsOf } from '#/features/annotations/annotated-text'
+import { placeFor, shiftFor } from '#/features/annotations/popup'
+import { markPath, seedOf } from '#/features/annotations/rough'
 import { bufferSize, MAX_PIXEL_RATIO, parseHex, scrollProgress } from '#/features/backdrop/math'
-import { tintFor, TINTS } from '#/features/listening/record-object'
-import { standsInRow } from '#/features/listening/shelf'
-import { MAX_TILT_DEG, tiltFor } from '#/features/listening/tilt'
+import {
+  ARM_LENGTH,
+  armAngle,
+  bandAt,
+  bandRadius,
+  CENTRE,
+  INNER,
+  OUTER,
+  PIVOT,
+  turnBetween,
+} from '#/features/cover/geometry'
+import { fingerprints, firstBreak } from '#/features/figures/fingerprint'
+import { market, positionFor, trade } from '#/features/figures/market'
+import { isThrown } from '#/features/listening/stack'
 import { swell } from '#/features/tracklist/pointer'
+import { previewLeft } from '#/features/tracklist/preview'
 
 describe('backdrop', () => {
   test('colour tokens become shader colours', () => {
@@ -51,38 +67,112 @@ describe('tracklist swell', () => {
   })
 })
 
-describe('record tilt', () => {
-  const box = { left: 100, top: 200, width: 300, height: 300 }
-
-  test('no tilt at the centre', () => {
-    const { rx, ry } = tiltFor(250, 350, box)
-    expect(rx).toBeCloseTo(0)
-    expect(ry).toBeCloseTo(0)
+describe('the record of the cover', () => {
+  test('the first track is on the outside, and the middle is the label', () => {
+    expect(bandAt(bandRadius(0, 6), 6)).toBe(0)
+    expect(bandAt(bandRadius(5, 6), 6)).toBe(5)
+    expect(bandAt(0, 6)).toBe('label')
+    expect(bandAt(INNER, 6)).toBe(5)
+    expect(bandAt(OUTER + 60, 6)).toBeUndefined()
   })
 
-  test('the side under the pointer moves away, up to the maximum', () => {
-    expect(tiltFor(400, 350, box).ry).toBeCloseTo(MAX_TILT_DEG)
-    expect(tiltFor(100, 350, box).ry).toBeCloseTo(-MAX_TILT_DEG)
-    expect(tiltFor(250, 200, box).rx).toBeCloseTo(MAX_TILT_DEG)
+  test('the arm puts its needle on the track it is sent to', () => {
+    for (const track of [0, 3, 5]) {
+      const radius = bandRadius(track, 6)
+      const angle = ((armAngle(radius) + 90) * Math.PI) / 180
+      const needle = {
+        x: PIVOT.x + Math.cos(angle) * ARM_LENGTH,
+        y: PIVOT.y + Math.sin(angle) * ARM_LENGTH,
+      }
+      expect(Math.hypot(needle.x - CENTRE, needle.y - CENTRE)).toBeCloseTo(radius)
+    }
   })
 
-  test('a pointer outside the box does not tilt further', () => {
-    expect(tiltFor(9000, 350, box).ry).toBeCloseTo(MAX_TILT_DEG)
+  test('the hand turns the disc by the shortest way', () => {
+    expect(turnBetween(170, -170)).toBe(20)
+    expect(turnBetween(-170, 170)).toBe(-20)
+    expect(turnBetween(10, 40)).toBe(30)
   })
 })
 
-describe('printed matter of the records', () => {
-  test('each record gets an ink, and the inks come round again', () => {
-    expect(tintFor(0)).toBe(TINTS[0])
-    expect(tintFor(TINTS.length)).toBe(TINTS[0])
-    expect(new Set(TINTS.map((_, index) => tintFor(index))).size).toBe(TINTS.length)
+describe('pencil marks', () => {
+  test('a word always gets the same mark, and two words get two', () => {
+    expect(markPath('circle', 120, 30, seedOf('Wyck'))).toBe(
+      markPath('circle', 120, 30, seedOf('Wyck')),
+    )
+    expect(markPath('underline', 120, 30, seedOf('Rust'))).not.toBe(
+      markPath('underline', 120, 30, seedOf('web')),
+    )
   })
 
-  test('only several compact discs stand side by side', () => {
-    expect(standsInRow([{ year: 2022 }, { year: 2026 }])).toBe(true)
-    // A record alone has no neighbour, and a vinyl record needs the whole row to open.
-    expect(standsInRow([{ year: 2022 }])).toBe(false)
-    expect(standsInRow([{ year: 2022 }, { year: 1977 }])).toBe(false)
-    expect(standsInRow([])).toBe(false)
+  test('a note marks the first whole word it names, and the text stays whole', () => {
+    const text = 'Rustique, du Rust, puis du Rust.'
+    const segments = annotate(text, [{ term: 'Rust', title: '', text: '' }])
+    expect(segments.map((segment) => segment.text)).toEqual([
+      'Rustique, du ',
+      'Rust',
+      ', puis du Rust.',
+    ])
+    const words = wordsOf(segments).map((word) => word.text)
+    expect(words.join('')).toBe(text)
+  })
+
+  test('a bubble is centred on its word, and moves only to stay on the screen', () => {
+    const above = placeFor({ left: 100, top: 500, bottom: 530, width: 40 }, 844)
+    expect(above.side).toBe('above')
+    expect(above.middle).toBe(120)
+    expect(placeFor({ left: 350, top: 20, bottom: 50, width: 40 }, 844).side).toBe('below')
+
+    expect(shiftFor(195, 200, 390)).toBe(0)
+    // Against the left edge it goes right, against the right edge it goes left.
+    expect(20 - 200 / 2 + shiftFor(20, 200, 390)).toBeGreaterThan(0)
+    expect(370 + 200 / 2 + shiftFor(370, 200, 390)).toBeLessThan(390)
+  })
+})
+
+describe('demonstrations', () => {
+  test('the size of a position follows the risk and the stop', () => {
+    expect(positionFor(100, 98, 100)).toEqual({ side: 'long', distance: 2, size: 50 })
+    expect(positionFor(100, 104, 100)).toEqual({ side: 'short', distance: 4, size: 25 })
+    // A stop on the price itself does not ask for an infinite position.
+    expect(positionFor(100, 100, 100).size).toBe(400)
+  })
+
+  test('the market is the same on the server and in the browser', () => {
+    expect(market(30, 4)).toEqual(market(30, 4))
+    for (const { open, high, low, close } of market(60, 9)) {
+      expect(high).toBeGreaterThanOrEqual(Math.max(open, close))
+      expect(low).toBeLessThanOrEqual(Math.min(open, close))
+    }
+    expect(trade({ open: 1, high: 2, low: 1, close: 2 }, 3)).toEqual({
+      open: 1,
+      high: 3,
+      low: 1,
+      close: 3,
+    })
+  })
+
+  test('changing a line breaks every fingerprint from there on, and none before', async () => {
+    const [sealed, current] = await Promise.all([
+      fingerprints(['a', 'b', 'c', 'd']),
+      fingerprints(['a', 'x', 'c', 'd']),
+    ])
+    expect(firstBreak(sealed, sealed)).toBe(-1)
+    expect(firstBreak(sealed, current)).toBe(1)
+    expect(current.map((print, at) => print === sealed[at])).toEqual([true, false, false, false])
+  })
+})
+
+describe('sleeves and previews', () => {
+  test('a sleeve is thrown when it goes far, or fast', () => {
+    const still = { x: 0, y: 0 }
+    expect(isThrown({ x: 20, y: 10 }, still)).toBe(false)
+    expect(isThrown({ x: -200, y: 0 }, still)).toBe(true)
+    expect(isThrown({ x: 20, y: 0 }, { x: 900, y: 0 })).toBe(true)
+  })
+
+  test('the picture of a project changes side before it leaves the screen', () => {
+    expect(previewLeft(300, 1440)).toBeGreaterThan(300)
+    expect(previewLeft(1300, 1440)).toBeLessThan(1300)
   })
 })

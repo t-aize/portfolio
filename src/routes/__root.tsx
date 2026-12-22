@@ -44,7 +44,7 @@ export const Route = createRootRoute({
       { name: 'color-scheme', content: 'light dark' },
     ],
     links: [
-      // The three files that set the first screen (the intro, then the cover): text, small
+      // The three files that set the first screen (the cover): text, small
       // print and the katakana signature. Fetched with the HTML so no glyph swaps in view.
       // Not in development: Vite serves the stylesheet's own font URLs with a cache-busting
       // query, so a preload never matches them there and the browser reports it as unused.

@@ -23,6 +23,7 @@ import { site } from '#/content/site'
 import { CvPreview } from '#/features/cv/cv-preview'
 import { useTranslation } from '#/hooks/use-locale'
 
+import { CopyButton } from './copy-button'
 import { ExternalLink } from './external-link'
 import { GitHubIcon, LinkedInIcon, MailIcon, SheetIcon } from './icons'
 
@@ -40,11 +41,19 @@ export function ContactChannels() {
   const { t } = useTranslation()
 
   return (
-    <ul className="border-rule mt-10 max-w-[44rem] border-b">
+    <ul className="border-rule border-b">
       <Channel icon={MailIcon} name={t.contact.channels.email}>
-        <a href={`mailto:${site.email}`} className={LINK}>
-          {site.email}
-        </a>
+        <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href={`mailto:${site.email}`} className={LINK}>
+            {site.email}
+          </a>
+          <CopyButton
+            text={site.email}
+            label={t.contact.copyLabel}
+            copy={t.contact.copy}
+            copied={t.contact.copied}
+          />
+        </span>
       </Channel>
       <Channel icon={LinkedInIcon} name={t.contact.channels.linkedin}>
         <ExternalLink href={site.links.linkedin} className={LINK} me>
@@ -78,9 +87,14 @@ function Channel({ icon: Icon, name, children }: ChannelProps) {
   return (
     <li
       data-reveal="row"
-      className="border-rule grid gap-x-6 gap-y-1 border-t py-4 sm:grid-cols-[9.5rem_1fr] sm:items-center lg:py-5"
+      className="group border-rule relative grid gap-x-6 gap-y-1 border-t py-4 sm:grid-cols-[9.5rem_1fr] sm:items-center lg:py-6"
     >
-      <span className="small-print text-ink-soft flex items-center gap-3">
+      {/* A band of paper that slides under the row that is pointed at. */}
+      <span
+        aria-hidden="true"
+        className="bg-surface ease-jo absolute -inset-x-4 inset-y-0 -z-10 origin-left scale-x-0 transition-transform duration-(--dur-ha) group-focus-within:scale-x-100 group-hover:scale-x-100"
+      />
+      <span className="small-print text-ink-soft group-hover:text-accent flex items-center gap-3 transition-colors duration-(--dur-kyu)">
         <Icon className={ICON} />
         {name}
       </span>

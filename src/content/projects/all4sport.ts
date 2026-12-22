@@ -16,14 +16,32 @@ export const all4sport: Project = {
   },
   body: {
     fr: [
-      'Un site marchand et un module de traitement des commandes, en réponse à un cas d’étude du BTS SIO, option SLAM. L’entreprise, l’appel d’offres et toutes les données sont fictifs.',
-      'Côté client : un catalogue, un panier fusionné à la connexion, le stock affiché par magasin. Côté équipe : un parcours de commande où chaque étape est saisie par le rôle qui en est responsable, et une API REST pour le lot logistique.',
-      'Réalisé à deux, avec Laravel, Inertia et React. Le projet est terminé et archivé en lecture seule.',
+      {
+        heading: 'Le sujet',
+        text: 'Un site marchand et un module de traitement des commandes, en réponse à un cas d’étude du BTS SIO, option SLAM. L’entreprise, l’appel d’offres et toutes les données sont fictifs.',
+      },
+      {
+        heading: 'Ce qu’il fait',
+        text: 'Côté client : un catalogue, un panier fusionné à la connexion, le stock affiché par magasin. Côté équipe : un parcours de commande où chaque étape est saisie par le rôle qui en est responsable, et une API REST pour le lot logistique.',
+      },
+      {
+        heading: 'Le résultat',
+        text: 'Réalisé à deux, avec Laravel, Inertia et React. Le projet est terminé et archivé en lecture seule.',
+      },
     ],
     en: [
-      'An online shop and an order-processing module, built for a case study of my software diploma (BTS SIO, SLAM track). The company, the call for tenders and all the data are fictional.',
-      'For customers: a catalogue, a basket merged at login, stock shown per shop. For staff: an order workflow where each step is entered by the role that owns it, and a REST API for the logistics team.',
-      'Built by two people, with Laravel, Inertia and React. The project is finished and archived read-only.',
+      {
+        heading: 'The brief',
+        text: 'An online shop and an order-processing module, built for a case study of my software diploma (BTS SIO, SLAM track). The company, the call for tenders and all the data are fictional.',
+      },
+      {
+        heading: 'What it does',
+        text: 'For customers: a catalogue, a basket merged at login, stock shown per shop. For staff: an order workflow where each step is entered by the role that owns it, and a REST API for the logistics team.',
+      },
+      {
+        heading: 'The result',
+        text: 'Built by two people, with Laravel, Inertia and React. The project is finished and archived read-only.',
+      },
     ],
   },
   repository: 'https://github.com/t-aize/all4sport',

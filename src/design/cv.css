@@ -595,7 +595,7 @@
     background: none;
   }
 
-  :root:has(.cv-screen) :is(.spine, .backdrop, .intro, footer, .cv-chrome) {
+  :root:has(.cv-screen) :is(.spine, .backdrop, footer, .cv-chrome) {
     display: none;
   }
 

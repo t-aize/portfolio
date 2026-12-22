@@ -31,6 +31,12 @@ suspicious = "warn"
 perf = "warn"
 
 [lint.rules]
+# The React Compiler memoises components, handlers and objects at build time (vite.config.ts), so
+# asking for it by hand as well only adds noise. Motion also takes its animations as objects.
+"react-perf/jsx-no-new-function-as-prop" = "off"
+"react-perf/jsx-no-new-object-as-prop" = "off"
+"react-perf/jsx-no-new-array-as-prop" = "off"
+"react-perf/jsx-no-jsx-as-prop" = "off"
 "eqeqeq" = ["error", "smart"]
 "no-console" = ["warn", { allow = ["warn", "error"] }]
 "prefer-const" = "error"

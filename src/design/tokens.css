@@ -81,7 +81,7 @@
 
 /* ── Space ────────────────────────────────────────────────────────────────────────────────
  * The width of the spine, the band fixed to the left edge. The page is offset by the same
- * amount, and the intro lands its own band exactly on it.
+ * amount.
  *
  * The safe areas are the parts of a phone's screen under the notch, the rounded corners and
  * the home indicator (the page asks to run under them with `viewport-fit=cover`). On the left,

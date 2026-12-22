@@ -1,71 +1,52 @@
 /**
  * The cover: the front of the sleeve, and the first screen of the journey.
  *
- * A record cover says one thing; so does this. The living background is its picture, and the
- * space around the sentence is 間 (ma): the interval that lets it be read slowly.
+ * On the left, who and what: a name, one sentence set large, a short introduction and three
+ * facts. On the right, a record with the projects pressed on it (`record.tsx`), which can be
+ * turned, thrown and played. On a phone the record comes under the text.
  *
- * What is on it:
- * - the signature, トム, set vertically and very large in the top right corner, the way a
- *   Japanese sleeve prints the artist's name. It is the one loud mark of the page. On a
- *   phone there is no margin to stand it in, so it is set as a line above the name instead;
- * - the name, then the statement, which arrives word by word after the intro (`SplitText`);
- * - a short introduction and three facts, set like the credits at the bottom of a sleeve.
- *
- * Nothing on it says "scroll". The cover is only as tall as what it says, so the catalogue
- * starts underneath it on the same screen: what comes next is visible, which is clearer than
- * an instruction. It starts at the top of the page, with no empty band above it.
- *
- * Everything is plain text in the prerendered HTML. The arrival is an enhancement written in
- * section 2 of `design/motion.css`: each part carries the beat it comes in on (`--at`), and
- * the stylesheet plays them as one movement. The component has no state and no effect.
+ * The text is in the prerendered HTML. Its arrival is an enhancement written in section 1 of
+ * `design/motion.css`: each part carries the beat it comes in on (`--at`), and the stylesheet
+ * plays them as one movement, from the first paint.
  */
 import { stopId } from '#/components/navigation'
-import { Ja } from '#/components/typography/ja'
+import { statementNotes } from '#/content/annotations'
 import { site } from '#/content/site'
+import { ArrivingText } from '#/features/annotations/annotated-text'
 import { useTranslation } from '#/hooks/use-locale'
 import { cssVars } from '#/lib/css-vars'
-import { SplitText } from '#/motion/split-text'
 
-/** When the facts come in, in beats after the arrival starts, and how far apart. */
-const FACTS_ENTRY = 2.5
-const FACTS_STEP = 0.25
+import { Record } from './record'
 
-/** Entry of a part in the arrival (section 2 of `design/motion.css`). */
-function entryAt(beats: number) {
-  return cssVars({ '--at': beats })
-}
+/** When the facts come in, in beats after the first paint, and how far apart. */
+const FACTS_ENTRY = 1
+const FACTS_STEP = 0.125
 
 export function Cover() {
-  const { t } = useTranslation()
+  const { locale, t } = useTranslation()
 
   return (
     <section
       id={stopId('cover')}
       aria-labelledby="cover-name"
-      className="relative isolate pt-8 pb-8 sm:[--sign:clamp(7rem,min(2rem+15vw,26svh),17rem)] lg:pt-10"
+      className="relative isolate grid gap-x-12 gap-y-12 pt-8 pb-8 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_min(44vw,100svh-15rem,44rem)] lg:items-center lg:py-8"
     >
-      <Ja
-        term="signature"
-        className="cover-sign text-accent sm:tategaki pointer-events-none mb-8 block text-[5.5rem] leading-[0.92] font-semibold select-none sm:absolute sm:top-6 sm:right-0 sm:-z-10 sm:mb-0 sm:text-(length:--sign) sm:whitespace-nowrap lg:top-10"
-      />
-
-      <h1 id="cover-name" className="arrive text-3xl [--at:0.5] lg:text-4xl">
-        {site.name}
-      </h1>
-      <p className="mt-3 max-w-[21ch] text-[clamp(2.75rem,min(1rem+6.2vw,10.5svh),7rem)] leading-none font-[450] tracking-[-0.03em] sm:max-w-[min(21ch,calc(100%_-_var(--sign)))] lg:mt-6">
-        <SplitText>{t.home.statement}</SplitText>
-      </p>
-
-      <div className="mt-10 grid gap-x-12 gap-y-8 sm:pr-(--sign) lg:grid-cols-[1fr_auto] lg:items-end">
-        <p className="arrive max-w-[44ch] text-xl leading-snug [--at:2] lg:text-2xl lg:leading-snug">
+      <div>
+        <h1 id="cover-name" className="arrive text-3xl lg:text-4xl">
+          {site.name}
+        </h1>
+        <p className="mt-4 max-w-[17ch] text-[clamp(2.9rem,min(0.75rem+4.8vw,11svh),6.25rem)] leading-[0.98] font-[450] tracking-[-0.03em] text-balance lg:mt-6">
+          <ArrivingText notes={statementNotes[locale]}>{t.home.statement}</ArrivingText>
+        </p>
+        <p className="arrive mt-8 max-w-[42ch] text-xl leading-snug [--at:0.75] lg:mt-10 lg:text-2xl lg:leading-snug">
           {t.home.lead}
         </p>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 lg:min-w-72">
+        <dl className="mt-8 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
           {t.home.facts.map((fact, index) => (
             <div
               key={fact.label}
               className="arrive col-span-2 grid grid-cols-subgrid items-baseline"
-              style={entryAt(FACTS_ENTRY + index * FACTS_STEP)}
+              style={cssVars({ '--at': FACTS_ENTRY + index * FACTS_STEP })}
             >
               <dt className="small-print text-ink-soft">{fact.label}</dt>
               <dd>{fact.value}</dd>
@@ -73,6 +54,8 @@ export function Cover() {
           ))}
         </dl>
       </div>
+
+      <Record />
     </section>
   )
 }

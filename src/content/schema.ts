@@ -16,6 +16,12 @@ import type { Localized } from '#/lib/locale'
  */
 export type ProjectStatus = 'in-progress' | 'archived'
 
+/** One part of a project page: what it is about, in a few words, then the text. */
+export interface Passage {
+  readonly heading: string
+  readonly text: string
+}
+
 /** One track of the catalogue. Track numbers are not stored: they come from the list order. */
 export interface Project {
   /** URL segment under `/catalogue`. Also names the shared-element transition of the title. */
@@ -28,8 +34,8 @@ export interface Project {
   readonly stack: readonly string[]
   /** One sentence, shown in the tracklist and used as the page description. */
   readonly summary: Localized
-  /** Paragraphs of the project page. */
-  readonly body: Localized<readonly string[]>
+  /** The project page, told in order: the problem, the choices, what came out of it. */
+  readonly body: Localized<readonly Passage[]>
   /**
    * Public source repository. Leave it out for private work: the page then says so in words
    * and renders no link at all.
@@ -44,5 +50,5 @@ export interface JapaneseTerm {
   /** Hepburn romanisation. */
   readonly reading: string
   /** What the word is meant to say. */
-  readonly meaning: string
+  readonly meaning: Localized
 }

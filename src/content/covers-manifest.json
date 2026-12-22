@@ -6,7 +6,7 @@
     "released": "2022-10-26",
     "copyright": "℗ 2022 londog",
     "source": "https://music.apple.com/jp/album/love-is-always-single/1649266890",
-    "bytes": 20944
+    "bytes": 43632
   },
   "the-bay-edit": {
     "appleId": 1877617252,
@@ -15,33 +15,24 @@
     "released": "2026-03-04",
     "copyright": "℗ 2026 Inaka Disco",
     "source": "https://music.apple.com/jp/album/the-bay-edit-single/1877617252",
-    "bytes": 14438
+    "bytes": 24866
   },
-  "milk-and-honey": {
-    "appleId": 6788689944,
-    "title": "Milk and Honey - Single",
-    "artist": "Milk Talk",
-    "released": "2026-08-05",
-    "copyright": "℗ 2026 Inaka Disco",
-    "source": "https://music.apple.com/jp/album/milk-and-honey-single/6788689944",
-    "bytes": 24340
+  "labyrinth": {
+    "appleId": 1226343415,
+    "title": "ラビリンス - EP",
+    "artist": "MONDO GROSSO",
+    "released": "2017-04-28",
+    "copyright": "℗ 2017 AVEX MUSIC CREATIVE INC.",
+    "source": "https://music.apple.com/jp/album/%E3%83%A9%E3%83%93%E3%83%AA%E3%83%B3%E3%82%B9-ep/1226343415",
+    "bytes": 18686
   },
-  "twilight-zone": {
-    "appleId": 1536908399,
-    "title": "TWILIGHT ZONE",
-    "artist": "吉田美奈子",
-    "released": "1977-03-01",
-    "copyright": "℗ 1977 Sony Music Labels Inc.",
-    "source": "https://music.apple.com/jp/album/twilight-zone/1536908399",
-    "bytes": 14344
-  },
-  "in-love-with-myself": {
-    "appleId": 6826369313,
-    "title": "In Love With Myself (from Cyberpunk: Edgerunners 2) - Single",
-    "artist": "Kalman Chodakiewitz, Eli Shiffman & Petite Meller",
-    "released": "2026-10-20",
-    "copyright": "℗ 2026 CD PROJEKT S.A., under exclusive license to Milan Records, a label of Sony Music Entertainment",
-    "source": "https://music.apple.com/jp/album/in-love-with-myself-from-cyberpunk-edgerunners-2-single/6826369313",
-    "bytes": 34746
+  "gene": {
+    "appleId": 1752992571,
+    "title": "GENE",
+    "artist": "a子",
+    "released": "2024-07-10",
+    "copyright": "℗ 2024 PONY CANYON / IRORI Records",
+    "source": "https://music.apple.com/jp/album/gene/1752992571",
+    "bytes": 40628
   }
 }

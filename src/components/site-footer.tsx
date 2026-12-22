@@ -14,7 +14,7 @@ import { localeParams } from '#/lib/locale'
 
 import { ContactChannels } from './contact-channels'
 import { ExternalLink } from './external-link'
-import { SectionGloss, SectionHeading } from './headings'
+import { SectionHeading } from './headings'
 import { stopId, stopNumber } from './navigation'
 import { Ja } from './typography/ja'
 
@@ -30,17 +30,18 @@ export function SiteFooter() {
         aria-labelledby="contact-heading"
         className="relative isolate pt-10 pb-[calc(4rem+var(--safe-bottom))] lg:pt-14 lg:pb-[calc(6rem+var(--safe-bottom))]"
       >
-        <SectionGloss term="contact" />
-        <SectionHeading id="contact-heading" number={stopNumber('contact')}>
+        <SectionHeading id="contact-heading" number={stopNumber('contact')} gloss="contact">
           {t.contact.heading}
         </SectionHeading>
-        <p
-          data-reveal="rise"
-          className="mt-8 max-w-[36ch] text-xl leading-snug lg:text-2xl lg:leading-snug"
-        >
-          {t.contact.body}
-        </p>
-        <ContactChannels />
+        <div className="mt-10 grid items-start gap-x-16 gap-y-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <p
+            data-reveal="rise"
+            className="max-w-[30ch] text-2xl leading-snug lg:text-3xl lg:leading-snug"
+          >
+            {t.contact.body}
+          </p>
+          <ContactChannels />
+        </div>
       </section>
 
       <div className="small-print border-rule text-ink-soft flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t py-6">

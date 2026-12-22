@@ -13,18 +13,15 @@
  * Top to bottom:
  * - the signature, which leads back to the cover;
  * - the stops of the journey, numbered like tracks. The current one is marked while the page
- *   scrolls, and a line along the edge fills as the page is read (CSS, scroll-driven). The name
- *   of a stop slides out on hover and focus; the same numbers are printed in front of the
- *   section headings, so the two can be matched without it;
+ *   scrolls, and a line along the edge fills as the page is read (CSS, scroll-driven). The names
+ *   of the stops slide out together when the band is pointed at, and one by one with the
+ *   keyboard; the same numbers are printed in front of the section headings;
  * - the technology watch, written along the band like a title on a spine, then the language
  *   and the side of the record.
  *
  * On the home page the stops are plain in-page anchors, so the browser handles the jump and the
  * focus, and the page glides to the section. Elsewhere they are router links to the home page
  * and its hash.
- *
- * During the intro a sheet slides over the page and stops exactly on this band (see section 1
- * of `design/motion.css`), which is why its width is a token, `--spine`.
  */
 import { Link, useLocation } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
@@ -45,9 +42,12 @@ const STOP_IDS = STOPS.map((stop) => stop.id)
 const STOP_LINK =
   'group small-print text-ink-soft ease-kyu hover:text-ink focus-visible:text-ink aria-[current]:text-ink relative flex h-9 w-full items-center justify-center transition-colors duration-(--dur-kyu)'
 
-/** The name of a stop: a flag that slides out of the spine, over the page. */
+/**
+ * The name of a stop: a flag that slides out of the spine, over the page. Pointing anywhere on
+ * the list brings all of them out, one after the other, and the one under the pointer is lit.
+ */
 const FLAG =
-  'bg-ink text-paper ease-jo pointer-events-none absolute top-1/2 left-full -translate-x-2 -translate-y-1/2 px-3 py-2 whitespace-nowrap opacity-0 transition-[opacity,translate] duration-(--dur-kyu) group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
+  'bg-paper text-ink border-rule ease-jo pointer-events-none absolute top-1/2 left-full -translate-x-3 -translate-y-1/2 border px-3 py-1.5 whitespace-nowrap opacity-0 transition-[opacity,translate,background-color,color] duration-(--dur-kyu) group-hover/stops:translate-x-0 group-hover/stops:opacity-100 group-hover:bg-ink group-hover:text-paper group-focus-visible:bg-ink group-focus-visible:text-paper group-focus-visible:translate-x-0 group-focus-visible:opacity-100'
 
 export function Spine() {
   const { locale, t } = useTranslation()
@@ -67,9 +67,9 @@ export function Spine() {
         <Ja term="signature" className="tategaki text-accent text-lg leading-none lg:text-xl" />
       </SpineLink>
 
-      <nav aria-label={t.a11y.journey} className="w-full">
+      <nav aria-label={t.a11y.journey} className="group/stops w-full">
         <ol>
-          {STOPS.map((stop) => (
+          {STOPS.map((stop, index) => (
             <li key={stop.key}>
               <SpineLink
                 stop={stop}
@@ -78,7 +78,9 @@ export function Spine() {
                 className={STOP_LINK}
               >
                 <span aria-hidden="true">{stopNumber(stop.key)}</span>
-                <span className={FLAG}>{t.nav[stop.key]}</span>
+                <span className={FLAG} style={{ transitionDelay: `${index * 25}ms` }}>
+                  {t.nav[stop.key]}
+                </span>
                 {/* The mark of the current stop: a notch on the inner edge of the band. */}
                 <span
                   aria-hidden="true"
@@ -182,6 +184,8 @@ function SpineLink({ stop, onHome, label, current, className, children }: SpineL
       to="/{-$locale}"
       params={localeParams(locale)}
       hash={stop.id}
+      // Every page is under the home page: without this, the router calls all the stops current.
+      activeOptions={{ exact: true }}
       aria-label={label}
       aria-current={current}
       className={className}

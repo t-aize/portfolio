@@ -55,15 +55,29 @@ function commitSide(side: Side): void {
   document.dispatchEvent(new Event(SIDE_CHANGE_EVENT))
 }
 
+/** Where the visitor pressed, in pixels from the top left corner of the window. */
+export interface PressPoint {
+  readonly x: number
+  readonly y: number
+}
+
+/** Tells the stylesheet where the new side opens from, and how far the last corner is. */
+function openFrom(root: HTMLElement, { x, y }: PressPoint): void {
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  root.style.setProperty('--flip-x', `${Math.round(x)}px`)
+  root.style.setProperty('--flip-y', `${Math.round(y)}px`)
+  root.style.setProperty('--flip-radius', `${Math.ceil(radius)}px`)
+}
+
 /**
  * Flips the record.
  *
  * When motion is allowed and the browser supports View Transitions, the new side is revealed
- * by a wipe (section 5 of `design/motion.css`): `data-flip` marks the transition so the
- * stylesheet can tell it apart from a page navigation. Otherwise the side changes at once,
- * which is the whole reduced-motion behaviour: same result, no travel.
+ * from the point that was pressed (section 5 of `design/motion.css`): `data-flip` marks the
+ * transition so the stylesheet can tell it apart from a page navigation. Otherwise the side
+ * changes at once, which is the whole reduced-motion behaviour: same result, no travel.
  */
-export function flipSide(): void {
+export function flipSide(from?: PressPoint): void {
   const root = document.documentElement
   const next = otherSide(readSide())
   const animated =
@@ -74,6 +88,7 @@ export function flipSide(): void {
     return
   }
 
+  if (from !== undefined) openFrom(root, from)
   root.dataset['flip'] = ''
   const transition = document.startViewTransition(() => {
     commitSide(next)

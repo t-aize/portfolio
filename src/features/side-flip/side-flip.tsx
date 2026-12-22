@@ -26,7 +26,10 @@ export function SideFlip() {
   return (
     <button
       type="button"
-      onClick={flipSide}
+      onClick={(event) => {
+        const box = event.currentTarget.getBoundingClientRect()
+        flipSide({ x: box.left + box.width / 2, y: box.top + box.height / 2 })
+      }}
       aria-label={label}
       title={label}
       className="text-ink flex cursor-pointer flex-col items-center gap-1.5 py-1 text-xs leading-none lg:text-sm"

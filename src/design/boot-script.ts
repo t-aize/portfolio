@@ -9,11 +9,9 @@
  * - `data-motion="on" | "reduced"`: every "hidden until animated" style is written under
  *   `[data-motion='on']`. Without JavaScript the attribute is absent, so nothing is ever hidden:
  *   the prerendered page is complete and readable on its own.
- * - `data-intro="full" | "short"`: present while the intro plays (see `features/intro`). The
- *   first page of a visit gets the full count-in, later hard loads in the same tab a short
- *   one; `sessionStorage` remembers which. Never set under reduced motion. The intro removes
- *   the attribute when it ends; a timer here removes it anyway, so a script error can never
- *   leave the sheet over the page.
+ * - `data-arrival`: present for the first moments of a page, while its parts come in one after
+ *   the other (section 1 of `design/motion.css`). Nothing covers the page and nothing waits:
+ *   the first part moves at once. Never set under reduced motion, and removed by a timer.
  *
  * It also keeps both attributes in sync when the system preference changes while the page is
  * open, and tells the React side about it through a DOM event (see `features/side-flip`).
@@ -31,26 +29,23 @@ export const SIDE_STORAGE_KEY = 'side'
 /** Event dispatched on `document` whenever `data-side` changes. */
 export const SIDE_CHANGE_EVENT = 'sidechange'
 
-/** sessionStorage key set once the intro has been shown in this tab. */
-export const INTRO_STORAGE_KEY = 'intro'
-
-/** Safety net: `data-intro` never outlives this delay, whatever happens to the page's scripts. */
-export const INTRO_WINDOW_MS = 9000
+/** How long the arrival lasts: its last part has settled by then. */
+export const ARRIVAL_WINDOW_MS = 2600
 
 /**
  * Session storage key: the path of the page the visitor was reading, scrolled down, when it
  * was last hidden. Loading that page again in the same tab (a reload, or coming back to it)
- * lands in the middle of it, because the scroll position is restored, and an intro there
- * would cover text the visitor was already reading: the boot script leaves it out.
+ * lands in the middle of it, because the scroll position is restored, and text the visitor was
+ * already reading must not come in again: the boot script leaves the arrival out.
  */
 export const SCROLLED_STORAGE_KEY = 'scrolled'
 
 /**
- * Name of the `data-` property of `<html>` that holds when the intro started, in milliseconds
+ * Name of the `data-` property of `<html>` that holds when the arrival started, in milliseconds
  * on the page's clock. Scripts that join the arrival late (`motion/reveal.ts`) read it to stay
  * on the beat.
  */
-export const INTRO_STARTED_AT = 'introAt'
+export const ARRIVAL_STARTED_AT = 'arrivalAt'
 
 /**
  * One line for whoever opens the console: where the code is, and where the credits are. The
@@ -103,11 +98,8 @@ export const bootScript = `(function () {
   applySide()
   applyMotion()
   if (!calm.matches) {
-    var seen = false
     var midway = false
     try {
-      seen = sessionStorage.getItem('${INTRO_STORAGE_KEY}') !== null
-      sessionStorage.setItem('${INTRO_STORAGE_KEY}', '1')
       midway = sessionStorage.getItem('${SCROLLED_STORAGE_KEY}') === location.pathname
     } catch (error) {}
     addEventListener('pagehide', function () {
@@ -117,12 +109,12 @@ export const bootScript = `(function () {
       } catch (error) {}
     })
     if (!midway && location.hash === '') {
-      root.dataset.intro = seen ? 'short' : 'full'
-      root.dataset.${INTRO_STARTED_AT} = String(Math.round(performance.now()))
+      root.dataset.arrival = ''
+      root.dataset.${ARRIVAL_STARTED_AT} = String(Math.round(performance.now()))
       setTimeout(function () {
-        delete root.dataset.intro
-        delete root.dataset.introSheet
-      }, ${INTRO_WINDOW_MS})
+        delete root.dataset.arrival
+        delete root.dataset.${ARRIVAL_STARTED_AT}
+      }, ${ARRIVAL_WINDOW_MS})
     }
   }
   dark.addEventListener('change', function () {

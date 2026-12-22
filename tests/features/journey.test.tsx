@@ -5,10 +5,11 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { fireEvent, screen, within } from '@testing-library/react'
 
-import { shelfReleases } from '#/content/listening'
+import { releases } from '#/content/listening'
 import { projects } from '#/content/projects'
 import { Cover } from '#/features/cover/cover'
-import { Shelf } from '#/features/listening/shelf'
+import { ProjectFigure } from '#/features/figures/project-figure'
+import { Listening } from '#/features/listening/listening'
 import { onTracklistPointerLeave } from '#/features/tracklist/pointer'
 import { Tracklist } from '#/features/tracklist/tracklist'
 
@@ -40,13 +41,32 @@ describe('<Cover>', () => {
     )
     // The name and the introduction take theirs from a class; the facts from their index.
     const facts = entries.filter((entry) => !Number.isNaN(entry))
-    expect(facts).toEqual([2.5, 2.75, 3])
-    expect(container.querySelector('.cover-sign')).toHaveAttribute('aria-hidden', 'true')
+    expect(facts).toEqual([1, 1.125, 1.25])
+    expect(container.querySelectorAll('.split-word').length).toBeGreaterThan(5)
   })
 
   test('the statement is in the markup as plain text, whatever the motion', async () => {
-    await renderAt('/en', <Cover />)
-    expect(screen.getByText('I build software, from the web to the desktop.')).toBeInTheDocument()
+    const { container } = await renderAt('/en', <Cover />)
+    expect(container.textContent).toContain('I build software, from the web to the desktop.')
+  })
+
+  test('the record is an illustration: what it says is under it, with a real link', async () => {
+    const { container } = await renderAt('/', <Cover />)
+    expect(container.querySelector('.record')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByRole('link', { name: 'Wyck' })).toHaveAttribute('href', '/catalogue/wyck')
+  })
+
+  test('an annotated word opens its note, and Escape closes it', async () => {
+    await renderAt('/', <Cover />)
+    const word = screen.getByRole('button', { name: 'bureau' })
+    expect(screen.queryByRole('note')).toBeNull()
+
+    fireEvent.click(word)
+    expect(word).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('note')).toHaveTextContent('GPUI')
+
+    fireEvent.keyDown(word, { key: 'Escape' })
+    expect(word).toHaveAttribute('aria-expanded', 'false')
   })
 })
 
@@ -72,19 +92,16 @@ describe('<Tracklist>', () => {
     expect(document.activeElement).toBe(links[0] ?? null)
   })
 
-  test('under a mouse, the letters near the cursor swell and the tag appears', async () => {
+  test('under a mouse, the letters near the cursor swell', async () => {
     document.documentElement.dataset['motion'] = 'on'
     const { container } = await renderAt('/', <Tracklist />)
     const letter = container.querySelector<HTMLElement>('[data-letter]')
-    const tag = container.querySelector('[data-track-tag]')
 
     fireEvent.pointerMove(letter ?? container, { pointerType: 'mouse', clientX: 0, clientY: 0 })
     expect(letter?.style.getPropertyValue('--w')).toBe('1.000')
-    expect(tag).toHaveAttribute('data-on')
 
     fireEvent.pointerLeave(container.firstElementChild ?? container, { pointerType: 'mouse' })
     expect(letter?.style.getPropertyValue('--w')).toBe('')
-    expect(tag).not.toHaveAttribute('data-on')
   })
 
   test('reduced motion: the pointer changes nothing', async () => {
@@ -94,130 +111,70 @@ describe('<Tracklist>', () => {
 
     fireEvent.pointerMove(letter ?? container, { pointerType: 'mouse', clientX: 0, clientY: 0 })
     expect(letter?.style.getPropertyValue('--w')).toBe('')
-    expect(container.querySelector('[data-track-tag]')).not.toHaveAttribute('data-on')
   })
 })
 
-describe('<Shelf>', () => {
-  test('every record is a closed disclosure button that controls its details', async () => {
-    const { container } = await renderAt('/', <Shelf />)
-    const objects = screen.getAllByRole('button')
+describe('demonstrations', () => {
+  test.each(projects.map((project) => project.slug))(
+    '%s has one, and says its data is made up',
+    async (slug) => {
+      const { container } = await renderAt('/en', <ProjectFigure slug={slug} />)
+      // The curves of the portfolio are the real ones: its legend must not say otherwise.
+      const legend = container.querySelector('figcaption')?.textContent ?? ''
+      expect(legend.includes('made-up data')).toBe(slug !== 'portfolio')
+    },
+  )
 
-    expect(objects).toHaveLength(shelfReleases.length)
-    for (const object of objects) {
-      expect(object).toHaveAttribute('aria-expanded', 'false')
-      const details = container.querySelector(`#${object.getAttribute('aria-controls')}`)
-      expect(details).not.toBeNull()
-    }
+  test('Wyck: moving the stop changes the size', async () => {
+    const { container } = await renderAt('/en', <ProjectFigure slug="wyck" />)
+    const size = () => container.querySelector('figure > p')?.textContent
+    const before = size()
+    const stop = screen.getByRole('slider', { name: 'Stop' })
+    fireEvent.change(stop, { target: { value: String(Number(stop.getAttribute('min')) + 1) } })
+    expect(before).toStartWith('Buy ')
+    expect(size()).not.toBe(before)
   })
 
-  test('pressing a record opens it, Escape closes it', async () => {
-    await renderAt('/en', <Shelf />)
-    const record = screen.getByRole('button', { name: /TWILIGHT ZONE/ })
-    const item = record.closest('li')
-
-    fireEvent.click(record)
-    expect(record).toHaveAttribute('aria-expanded', 'true')
-    expect(item).toHaveAttribute('data-open')
-
-    fireEvent.keyDown(record, { key: 'Escape' })
-    expect(record).toHaveAttribute('aria-expanded', 'false')
-    expect(item).not.toHaveAttribute('data-open')
-  })
-
-  test('the name of the button says what will happen, by format', async () => {
-    await renderAt('/en', <Shelf />)
-    expect(
-      screen.getByRole('button', { name: /^Slide the record out of its sleeve/ }),
-    ).toBeDefined()
-    expect(screen.getAllByRole('button', { name: /^Open the case/ })).toHaveLength(3)
-  })
-
-  test('each record credits its artwork and links to its release', async () => {
-    await renderAt('/en', <Shelf />)
-    const item = screen.getByRole('button', { name: /TWILIGHT ZONE/ }).closest('li')
-    const details = within(item ?? document.body)
-
-    expect(details.getByText(/Artwork: ℗ 1977/)).toBeInTheDocument()
-    expect(details.getByRole('link', { name: /View on Apple Music/ })).toHaveAttribute(
-      'href',
-      expect.stringContaining('music.apple.com'),
+  test('ODM: a switch is a toggle button', async () => {
+    await renderAt('/en', <ProjectFigure slug="odm" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Cut switch B' }))
+    expect(screen.getByRole('button', { name: 'Restore switch B' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
     )
+    expect(screen.getByRole('status')).toHaveTextContent('0 ping lost out of 3')
   })
+})
 
-  test('the object itself is decoration: its print is hidden, its names are beside it', async () => {
-    const { container } = await renderAt('/en', <Shelf />)
-    const bodies = [...container.querySelectorAll('.object-body')]
-    expect(bodies).toHaveLength(shelfReleases.length)
-    for (const body of bodies) expect(body).toHaveAttribute('aria-hidden', 'true')
-    // Each title is still exposed exactly once, by the heading beside the object.
-    expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(shelfReleases.length)
-  })
+describe('<Listening>', () => {
+  test('every release is in the page, one is open, and the pile is decoration', async () => {
+    const { container } = await renderAt('/en', <Listening />)
+    const items = [...container.querySelectorAll('details')]
 
-  test('a compact disc has a band, a two-sided disc and a folded note; a vinyl has a card', async () => {
-    const { container } = await renderAt('/en', <Shelf />)
-    const cd = container.querySelector('[data-format="cd"]')
-    const vinyl = container.querySelector('[data-format="vinyl"]')
-
-    expect(cd?.querySelector('.obi')).toHaveTextContent('愛はいつも')
-    expect(cd?.querySelector('.obi [lang="ja"]')).not.toBeNull()
-    expect(cd?.querySelectorAll('.cd-face')).toHaveLength(2)
-    expect(cd?.querySelector('.cd-note-in')).toHaveTextContent(
-      shelfReleases[0]?.note.en ?? 'missing',
-    )
-    expect(vinyl?.querySelector('.lp-card')).toHaveTextContent('The one album I mention by name')
-    expect(vinyl?.querySelector('.lp-label')).toHaveTextContent('TWILIGHT ZONE')
-  })
-
-  test('a release is described by what it is, not by the object it is drawn as', async () => {
-    await renderAt('/en', <Shelf />)
-    const item = screen.getByRole('button', { name: /Love Is Always/u }).closest('li')
-    const facts = item?.querySelector('p')
-
-    // "Single, 2022" is a fact about the music. "CD" would say Tom owns one: he does not.
-    expect(facts).toHaveTextContent('01Single2022')
-    expect(item?.textContent).not.toMatch(/\bCD\b|Vinyl/u)
-  })
-
-  test('every printed name carries the scale at which it fits its area', async () => {
-    const { container } = await renderAt('/en', <Shelf />)
-    const prints = [...container.querySelectorAll<HTMLElement>('.object-body .fit')]
-
-    expect(prints.length).toBeGreaterThan(shelfReleases.length * 3)
-    for (const print of prints) {
-      const scale = Number(print.style.getPropertyValue('--fit'))
-      expect(scale).toBeGreaterThanOrEqual(0.6)
-      expect(scale).toBeLessThanOrEqual(1)
-      expect(Number(print.style.getPropertyValue('--lines'))).toBeGreaterThanOrEqual(1)
+    expect(items).toHaveLength(releases.length)
+    expect(items.filter((item) => item.open)).toHaveLength(1)
+    for (const image of container.querySelectorAll('img')) {
+      expect(image.closest('[aria-hidden="true"]')).not.toBeNull()
+      expect(image).toHaveAttribute('loading', 'lazy')
+      expect(image).toHaveAttribute('width')
+      expect(image).toHaveAttribute('height')
     }
   })
 
-  test('the artwork is the only image of an object, and only the favourite wears a sticker', async () => {
-    const { container } = await renderAt('/', <Shelf />)
-    for (const object of container.querySelectorAll('.object')) {
-      expect(object.querySelectorAll('img')).toHaveLength(1)
-      const front = object.querySelector('img')?.parentElement
-      // The band sits on the hinge, beside the image. The sticker of the favourite is stuck on
-      // the plastic, in a corner. Nothing else is laid over the artwork.
-      expect(front?.querySelectorAll(':scope > span:not(.obi, .hype-sticker)')).toHaveLength(0)
+  test('each release credits its artwork and links to its page', async () => {
+    const { container } = await renderAt('/en', <Listening />)
+    for (const item of container.querySelectorAll('details')) {
+      expect(item).toHaveTextContent(/Artwork: ℗ \d{4}/u)
+      expect(item.querySelector('a')).toHaveAttribute(
+        'href',
+        expect.stringContaining('music.apple.com'),
+      )
     }
-    const stickers = container.querySelectorAll('.hype-sticker')
-    expect(stickers).toHaveLength(shelfReleases.filter((release) => release.favourite).length)
-    expect(stickers).toHaveLength(1)
   })
 
-  test('official Japanese titles are marked as Japanese and stay readable', async () => {
-    const { container } = await renderAt('/', <Shelf />)
-    const japanese = [...container.querySelectorAll('[lang="ja"]:not([aria-hidden])')]
-    expect(japanese.map((element) => element.textContent)).toContain('愛はいつも')
-  })
-
-  test('covers load lazily and reserve their space', async () => {
-    const { container } = await renderAt('/', <Shelf />)
-    for (const cover of container.querySelectorAll('img')) {
-      expect(cover).toHaveAttribute('loading', 'lazy')
-      expect(cover).toHaveAttribute('width')
-      expect(cover).toHaveAttribute('height')
-    }
+  test('GENE is the album Tom always comes back to', async () => {
+    await renderAt('/', <Listening />)
+    const group = screen.getByRole('heading', { name: 'J’y reviens toujours' }).parentElement
+    expect(within(group ?? document.body).getByText('GENE')).toBeInTheDocument()
   })
 })

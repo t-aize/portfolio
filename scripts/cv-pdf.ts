@@ -355,7 +355,7 @@ async function print(
   const session = stringOf(attached['sessionId'])
 
   await devtools.send('Page.enable', {}, session)
-  // The page as it is served, before any script: side A, no intro, nothing waiting to move.
+  // The page as it is served, before any script: side A, nothing waiting to move.
   await devtools.send('Emulation.setScriptExecutionDisabled', { value: true }, session)
   await devtools.send('Emulation.setEmulatedMedia', { media: 'print' }, session)
   const loaded = devtools.event('Page.loadEventFired', session)

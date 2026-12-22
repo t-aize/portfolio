@@ -1,5 +1,5 @@
 /**
- * Downloads the cover of every release on the listening shelf.
+ * Downloads the cover of every release of the Listening section.
  *
  * Why a script and not a hot link: the site is static and makes no third-party request while a
  * visitor reads it. The covers are fetched once, here, and committed with the site.

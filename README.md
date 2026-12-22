@@ -15,8 +15,9 @@ Personal site of [Tom B.](https://github.com/t-aize), meant to be read the way a
 - [Vite 8](https://vite.dev) with the [React Compiler](https://react.dev/learn/react-compiler)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [TypeScript 7](https://www.typescriptlang.org)
+- [Motion](https://motion.dev) for what a hand moves: the record, the sleeves, the notes, the demonstrations
 
-No animation library and no 3D library: motion is CSS (View Transitions, scroll-driven animations, 3D transforms) plus one hand-written WebGL2 shader for the background.
+What arrives and what scrolls is CSS (View Transitions, scroll-driven animations), and the background is one hand-written WebGL2 shader. No 3D.
 
 ## Getting started
 
@@ -59,13 +60,13 @@ Git hooks are managed by [Husky](https://typicode.github.io/husky): on commit, s
 ```text
 src/routes       File-based routes, kept thin: params, <head>, and one page component
 src/pages        One component per page (home, project, CV, colophon)
-src/features     The parts with behaviour: intro, backdrop, cover, tracklist,
-                 liner-notes, listening, side-flip, cv
+src/features     The parts with behaviour: backdrop, cover, tracklist, figures,
+                 annotations, liner-notes, listening, side-flip, cv
 src/components   The frame shared by every page: shell, spine, footer, headings
 src/content      Everything that is written: dictionaries (fr, en), projects, profile,
-                 CV, listening shelf, Japanese vocabulary, list of pages
-src/design       Tokens, base styles, motion, 3D objects, fonts, tempo and easings
-src/motion       Motion helpers without UI: view transitions, split text, follow
+                 CV, releases, notes in the margins, Japanese vocabulary, list of pages
+src/design       Tokens, base styles, motion, objects, fonts, tempo and easings
+src/motion       Motion helpers without UI: reveals, view transitions, springs, follow
 src/lib          Locale, SEO, small typed helpers
 src/hooks        React hooks
 scripts          Build-time scripts (font subset, cover fetch, icons, CSP, PDF of the CV)
@@ -80,12 +81,14 @@ Every module starts with a comment that explains why it exists. The short versio
 - The home page is the whole read, and there is no header. The only fixed element is the spine, a narrow band of paper on the left edge inspired by the obi (帯) of Japanese records. It lists the five stops, marks the current one and holds the language and theme controls. It is deliberately quiet: the same paper as the page, one shade deeper.
 - The light theme is side A (A面) and the dark theme is side B (B面). The site follows the system until the visitor flips the record, and the choice is kept in `localStorage`.
 - Every duration is a note value of a single tempo (`src/design/tempo.ts`, mirrored in `src/design/tokens.css`), and every curve is one of three (`src/design/easings.ts`). Tests fail if code and stylesheet drift apart.
-- The intro is a count-in of four beats, followed by the arrival of the cover, written as one sequence in `src/design/motion.css`. Later loads in the same tab count one beat instead of four. Any key, click or scroll skips the count. A page reloaded in the middle of its scroll has no intro, and neither have crawlers, visitors without JavaScript or visitors who asked for reduced motion.
+- Nothing covers the page while it loads. Its parts come in one after the other from the first paint (section 1 of `src/design/motion.css`), in about two seconds. A page reloaded in the middle of its scroll does not arrive again, and neither does it for crawlers, visitors without JavaScript or visitors who asked for reduced motion.
+- The cover holds a record with the projects pressed on it (`src/features/cover`), flat, in SVG. It turns by itself, can be turned and thrown by hand, the arm goes to the project that is pointed at, a press opens it, and a press on the label changes side. It illustrates the catalogue under it, which holds every link, so it is hidden from assistive technology.
+- Each project has a demonstration (`src/features/figures`): a small thing to handle that shows one idea of the project, with made-up data, and that says so. None shows a private product or a real network.
+- Some words carry a note (`src/features/annotations`, texts in `src/content/annotations.ts`): a pencil mark drawn on the text, and a bubble on hover, focus or tap. The word is a real button and stays part of its sentence.
+- Two kinds of movement, two tools. What plays by itself follows the tempo below and is written in CSS. What answers a hand depends on how fast the hand was: it uses Motion, with one of the springs of `src/motion/springs.ts`.
 - Further down, each part of the page comes in once, the first time it is scrolled into view (`src/motion/reveal.ts`). Headings, text, rows and records each have their own gesture. What is already on screen when the page loads never animates.
 - The background is one WebGL2 fragment shader (`src/features/backdrop`), loaded after the page is interactive, drawn at half resolution and paused when the tab is hidden. Without WebGL or with reduced motion, a CSS gradient stays.
-- The music of the Listening section is drawn as records, built with CSS 3D transforms (`src/design/objects.css`), without a 3D library. It is a way of showing music and nothing more: Tom listens to these tracks, he does not own the discs, and the copy never says he does. A release from before 1990 is drawn as a vinyl record in its sleeve, a later one as a compact disc in a jewel case. The covers are the official artwork. The paper bands, disc prints, labels and inserts are original drawings made for this site.
-- Names printed on the records are set at the size at which they fit (`src/features/listening/print-fit.ts`): a long credit shrinks and wraps inside its disc or its note, and a test fails if a release cannot fit.
-- A few things are left to find (`src/features/discoveries`, `src/design/discoveries.css`): the label and the date of each release scratched near the centre of its disc, and a stamp card that fills as the records are opened. A full card leaves, and a hidden track takes its place, for good. Each has an equivalent for someone who does not see it. The only thing the browser remembers for this is the list of records opened: it stays in `localStorage` and is read back as untrusted input. What is said about each release (label, date, who made it) is sourced next to it in `src/content/listening.ts`.
+- The music of the Listening section is a pile of sleeves to go through by hand and the same releases as a list (`src/features/listening`). The list is made of native `<details>`, so it works with a keyboard and without JavaScript. It is a way of showing music and nothing more: Tom listens to these tracks, he does not own the discs, and the copy never says he does. The covers are the official artwork. What is said about each release (label, date, who made it) is sourced next to it in `src/content/listening.ts`.
 - The contact section lists e-mail, LinkedIn and GitHub as plain links, each with a small mark (`src/components/icons.tsx`). The address is not disguised: `src/components/contact-channels.tsx` says why.
 - The CV is one sheet of A4 drawn from typed content (`src/content/cv.ts`, `src/features/cv`, `src/design/cv.css`), always in the colours of side A. The same component is the page `/cv`, the preview window opened from the contact section (a native modal `<dialog>`, loaded on demand) and the source of the PDF files. Every length on the sheet is a fraction of its width, so it is the same document at any size; on a phone it becomes a plain column of text instead of a shrunken page.
 - Everything is in the prerendered HTML. Styles that hide something until it animates only apply once a script has run and motion is allowed.
@@ -95,8 +98,8 @@ Every module starts with a comment that explains why it exists. The short versio
 ### Adding a release to the Listening section
 
 1. Find the release on Apple Music and copy the number at the end of its URL.
-2. Add one entry to `releases` in `src/content/listening.ts` (title, artist, year, `appleId`, label, day of release, a note and a sourced fact in French and English).
-3. Run `bun run covers:fetch`. The cover is downloaded to `public/covers`, the format (vinyl or CD) follows from the year, and the tests check that the year matches the official release date.
+2. Add one entry to `releases` in `src/content/listening.ts` (title, artist, year, `appleId`, label, day of release, a colour, a note and a sourced fact in French and English).
+3. Run `bun run covers:fetch`. The cover is downloaded to `public/covers`, and the tests check that the year matches the official release date.
 4. If the release has a Japanese title, also run `bun run fonts:subset`.
 
 ### Updating the CV
@@ -123,7 +126,7 @@ The site is static: no application server, no database, no form, no third-party 
 - **Subresource Integrity** does not apply: every script and stylesheet comes from the same origin and the same deployment as the page that loads it, so there is no third party whose file could change.
 - **Trusted Types** are not enforced. The code of the site has no HTML sink (a test checks that the reviewed boot script is the only use of `dangerouslySetInnerHTML`), but React and the router create elements in ways a `require-trusted-types-for` policy would refuse or would need a pass-through policy for, which protects nothing.
 - **Contact details.** The e-mail address, the LinkedIn profile and the full name on the CV are published on purpose. The address appears once per page, as a plain `mailto:` link, and in no metadata.
-- **Input.** The only input the site reads is its own `localStorage`. It is versioned, bounded and validated field by field (`src/features/discoveries/memory.ts`), and never written to the page as markup. Outbound links carry `rel="noopener noreferrer"`.
+- **Input.** The only input the site reads is its own storage: the side of the record and whether the page was scrolled. Both are compared to known values, and never written to the page as markup. Outbound links carry `rel="noopener noreferrer"`.
 - **Supply chain.** Dependencies are pinned to exact versions, installed from a frozen lockfile, and no package is allowed to run an install script (`trustedDependencies` is an empty list, which also turns off Bun's default allowance). CI runs `bun audit`, CodeQL and GitHub's dependency review.
 - **Reporting.** `/.well-known/security.txt` (RFC 9116) points to GitHub's private vulnerability reporting. Its `Expires` date has to be renewed once a year, and a test fails when it has passed.
 

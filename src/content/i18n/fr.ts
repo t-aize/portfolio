@@ -26,7 +26,6 @@ export const fr = {
     /** Labels of the theme button: they name the action, not the current state. */
     flipToSideA: 'Retourner le disque : face A, thème clair',
     flipToSideB: 'Retourner le disque : face B, thème sombre',
-    skipIntro: 'Passer l’introduction',
   },
 
   nav: {
@@ -57,8 +56,13 @@ export const fr = {
     /** Heading of the short list under the catalogue: projects without a page. */
     otherProjects: 'Autres projets',
     catalogueIntro: 'Ce sur quoi je travaille, puis ce que j’ai rangé.',
-    /** Word on the tag that follows the pointer over a track. */
-    open: 'Ouvrir',
+    /** Under the record of the cover: the track the arm is on, and what can be done with it. */
+    record: {
+      playing: 'Sur le disque',
+      hint: 'Faites tourner le disque. Chaque sillon est un projet, le macaron change de face.',
+    },
+    /** Link of a project to its page, after its summary. */
+    readMore: 'Lire le projet',
   },
 
   project: {
@@ -89,21 +93,15 @@ export const fr = {
   listening: {
     heading: 'Écoute',
     intro:
-      'J’écoute beaucoup de musique japonaise, de toutes les époques. Voici les morceaux du moment, dessinés comme des disques. Ils s’ouvrent quand on les touche.',
+      'J’écoute beaucoup de musique japonaise, de toutes les époques. Voici les morceaux du moment. Attrapez la pochette du dessus et lancez-la derrière.',
     groups: {
       'on-repeat': 'En boucle',
       returning: 'J’y reviens toujours',
-      promo: 'Morceau caché',
     },
     /** What a release is. Shown as a fact about the music, next to its year. */
     kinds: {
       single: 'Single',
       album: 'Album',
-    },
-    /** Accessible names of the objects: they say what pressing will do. */
-    open: {
-      vinyl: 'Sortir le disque de sa pochette : {title}, {artist}',
-      cd: 'Ouvrir le boîtier : {title}, {artist}',
     },
     view: 'Voir sur Apple Music',
     /** Printed beside the kind and the year of Tom's favourite record. */
@@ -149,19 +147,13 @@ export const fr = {
       'Mentions légales du site de Tom B. : éditeur, hébergeur, propriété intellectuelle et données personnelles.',
   },
 
-  /** The things a curious visitor finds: see `features/discoveries`. */
-  discoveries: {
-    card: {
-      heading: 'Carte à tampons',
-      progress: '{count} sur {total}.',
-      hint: 'Un tampon par disque ouvert.',
-      complete: 'Carte complète. Un morceau caché arrive.',
-    },
-  },
-
   contact: {
     heading: 'Contact',
     body: 'Écrivez-moi par e-mail, c’est le plus direct. Je suis aussi sur LinkedIn et sur GitHub.',
+    /** Button beside the address, and what it says once pressed. */
+    copy: 'Copier',
+    copied: 'Copié',
+    copyLabel: 'Copier l’adresse e-mail',
     /** Names of the rows of the contact list. */
     channels: {
       email: 'E-mail',
