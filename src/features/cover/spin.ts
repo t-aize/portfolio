@@ -15,9 +15,10 @@
 import { useAnimationFrame, useInView, useMotionValue, useReducedMotion } from 'motion/react'
 import { type PointerEvent, type RefObject, useEffect, useRef } from 'react'
 
+import { turnBetween } from '#/lib/angle'
 import { follow } from '#/motion/follow'
 
-import { angleIn, takesFinger, turnBetween } from './geometry'
+import { angleIn, takesFinger } from './geometry'
 
 /** Turning by itself, and while the pointer is on it: slow enough to read along the grooves. */
 const IDLE_SPEED = 26

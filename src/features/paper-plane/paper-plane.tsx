@@ -1,204 +1,301 @@
 /**
  * A paper plane that waits on the line over the addresses.
  *
- * It leaves when the address is copied, and it can be thrown by hand, in any direction. It goes
- * once around, leaves the page by the side with a dashed line behind it, and a new sheet folds
- * itself into the next one.
+ * Pressed, or when the address is copied, it makes a loop across the page and leaves by the side.
+ * It can also be taken: it turns its nose where the hand goes, and thrown, it flies straight on
+ * into an edge of the screen, which shakes. The plane crumples and falls. Put down without a
+ * throw, it goes back to its line. Each time a plane is lost, a new sheet folds itself.
  *
  * Nothing depends on it: it is hidden from assistive technology, and it stays where it is for a
  * visitor who asked for less motion.
  */
-import { animate, motion, type PanInfo, useMotionValue, useReducedMotion } from 'motion/react'
-import { useId, useRef, useState } from 'react'
+import {
+  animate,
+  motion,
+  type MotionValue,
+  type PanInfo,
+  useMotionValue,
+  useReducedMotion,
+} from 'motion/react'
+import { type RefObject, useRef, useState } from 'react'
 
+import { angleOf, turnBetween } from '#/lib/angle'
 import { HEAVY } from '#/motion/springs'
 
-import { AT_REST, type Flight, flight, NOSE, type Point, throwDirection } from './flight'
+import {
+  AT_REST,
+  type Bounds,
+  crashInto,
+  type Edge,
+  type Loop,
+  loop,
+  NOSE,
+  type Point,
+  speedOf,
+  throwDirection,
+} from './flight'
+import { Impact, Paper, Trail } from './paper'
 
-const FLIGHT_S = 2.3
-const FOLD_S = 1.1
+const LOOP_EASE = [0.3, 0.1, 0.65, 1] as const
 
-/** The same five corners all along: a sheet, half folded, then a plane seen from the side. */
-const SHEET = 'M14 3L14 43 29 43 44 43 44 3Z'
-const HALF = 'M9 4L17 42 30 37 48 35 35 9Z'
-const PLANE = 'M4 5L21 43 31 29 53 21 28.5 13Z'
+/** Under this speed, in pixels per second, the hand has no direction to give. */
+const STEERS = 90
+
+/** The width of the plane on most screens, in pixels: 3.3rem. */
+const SMALLEST = 53
+
+/** How fast things fall, in pixels per second squared. */
+const GRAVITY = 3200
+
+/** Which way each edge pushes the plane back. */
+const PUSHES: Readonly<Record<Edge, Point>> = {
+  left: { x: 1, y: 0 },
+  right: { x: -1, y: 0 },
+  top: { x: 0, y: 1 },
+  bottom: { x: 0, y: -1 },
+}
 
 type Phase =
-  { readonly name: 'rest' } | { readonly name: 'folding' } | ({ readonly name: 'flying' } & Flight)
+  | { readonly name: 'rest' }
+  | { readonly name: 'folding' }
+  | ({ readonly name: 'looping' } & Loop)
+  | { readonly name: 'thrown'; readonly path: string; readonly duration: number }
+  | {
+      readonly name: 'crashed'
+      readonly path: string
+      readonly duration: number
+      readonly edge: Edge
+      readonly at: Point
+      readonly scale: number
+    }
+
+const LOOKS = {
+  rest: 'flat',
+  looping: 'flat',
+  thrown: 'flat',
+  crashed: 'crumpled',
+  folding: 'folding',
+} as const
 
 /** The plane of a page, and the way to make it leave. */
 export function usePaperPlane() {
   const calm = useReducedMotion() === true
-  const box = useRef<HTMLDivElement>(null)
+  const home = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>({ name: 'rest' })
 
   return {
-    box,
+    home,
     phase,
     setPhase,
-    fly: (direction: Point = AT_REST) => {
-      const place = box.current?.getBoundingClientRect()
-      if (calm || place === undefined || phase.name === 'flying') return
-      const middle = place.left + place.width / 2
+    calm,
+    /** The loop. It always starts from the line, whatever the hand did before. */
+    fly: () => {
+      const place = home.current?.getBoundingClientRect()
+      if (calm || place === undefined || phase.name !== 'rest') return
       setPhase({
-        name: 'flying',
-        ...flight({
+        name: 'looping',
+        ...loop({
           from: { x: place.width / 2, y: place.height / 2 },
-          direction,
-          room: { left: middle, right: document.documentElement.clientWidth - middle },
+          run: place.left + place.width / 2,
+          height: window.innerHeight,
         }),
       })
     },
   }
 }
 
+/** The part of the screen in which a plane can fly: beside the spine, and above the end. */
+function skyAround(home: RefObject<HTMLElement | null>): Bounds {
+  const page = home.current?.closest('footer')?.getBoundingClientRect()
+  return {
+    left: page?.left ?? 0,
+    right: page?.right ?? document.documentElement.clientWidth,
+    top: 0,
+    bottom: Math.min(window.innerHeight, page?.bottom ?? window.innerHeight),
+  }
+}
+
+/** Turns to an angle by the shortest way. */
+function turnTo(angle: MotionValue<number>, target: number) {
+  return animate(angle, angle.get() + turnBetween(angle.get(), target), {
+    type: 'spring',
+    stiffness: 420,
+    damping: 32,
+  })
+}
+
 interface PaperPlaneProps {
   readonly plane: ReturnType<typeof usePaperPlane>
 }
 
-export function PaperPlane({ plane: { box, phase, setPhase, fly } }: PaperPlaneProps) {
+export function PaperPlane({ plane: { home, phase, setPhase, calm, fly } }: PaperPlaneProps) {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
-  const flying = phase.name === 'flying'
+  const angle = useMotionValue(AT_REST)
+  /** 1 when the nose is to the right, and -1 when the plane is turned over to go left. */
+  const side = useMotionValue(-1)
+  const squash = useMotionValue(1)
+  const opacity = useMotionValue(1)
+  const free = phase.name === 'rest'
+  /** Motion also reports a tap at the end of a drag: only a press that did not move is one. */
+  const moved = useRef(false)
+
+  const face = (direction: Point) => {
+    turnTo(angle, angleOf(direction))
+    // Going straight up or down, it stays on the side it was.
+    if (Math.abs(direction.x) > 0.2) animate(side, Math.sign(direction.x), { duration: 0.16 })
+  }
+
+  const steer = (_: unknown, { velocity }: PanInfo) => {
+    const speed = Math.hypot(velocity.x, velocity.y)
+    if (calm || speed < STEERS) return
+    face({ x: velocity.x / speed, y: velocity.y / speed })
+  }
+
+  const goHome = () => {
+    animate(x, 0, HEAVY)
+    animate(y, 0, HEAVY)
+    turnTo(angle, AT_REST)
+    animate(side, -1, { duration: 0.2 })
+  }
+
+  const startAgain = () => {
+    x.jump(0)
+    y.jump(0)
+    angle.jump(AT_REST)
+    side.jump(-1)
+    opacity.jump(1)
+    setPhase({ name: 'folding' })
+  }
+
+  /** Straight on, into an edge, and down. */
+  const crash = async (velocity: Point, direction: Point) => {
+    const place = home.current?.getBoundingClientRect()
+    if (place === undefined) return
+    const middle = { x: place.width / 2, y: place.height / 2 }
+    const start = { x: x.get(), y: y.get() }
+    const from = { x: place.left + middle.x + start.x, y: place.top + middle.y + start.y }
+    const nose = place.width * NOSE
+    const sky = skyAround(home)
+    const { edge, distance } = crashInto(from, direction, nose, sky)
+    const duration = Math.max(distance / speedOf(velocity, sky), 0.06)
+    const end = { x: start.x + direction.x * distance, y: start.y + direction.y * distance }
+    const flight = {
+      path: `M${middle.x + start.x} ${middle.y + start.y}L${middle.x + end.x} ${middle.y + end.y}`,
+      duration,
+    }
+
+    setPhase({ name: 'thrown', ...flight })
+    face(direction)
+    await Promise.all([
+      animate(x, end.x, { duration, ease: 'linear' }),
+      animate(y, end.y, { duration, ease: 'linear' }),
+    ])
+
+    setPhase({
+      name: 'crashed',
+      ...flight,
+      edge,
+      scale: place.width / SMALLEST,
+      at: {
+        x: middle.x + end.x + direction.x * nose,
+        y: middle.y + end.y + direction.y * nose,
+      },
+    })
+    await animate(squash, [1, 0.55, 1.08, 1], { duration: 0.32 })
+
+    // It comes off the edge, and falls to the bottom of the screen.
+    const push = PUSHES[edge]
+    const floor = sky.bottom - place.top - place.height * 0.95
+    const drop = Math.max(floor - end.y, 0)
+    const fall = Math.min(Math.sqrt((2 * drop) / GRAVITY), 0.95)
+    if (fall > 0.08) {
+      animate(x, end.x + push.x * place.width * 0.9, { duration: fall, ease: 'easeOut' })
+      animate(angle, angle.get() + turnBetween(angle.get(), side.get() > 0 ? 22 : 158), {
+        duration: fall,
+      })
+      await animate(y, floor, { duration: fall, ease: 'easeIn' })
+      await animate(y, [floor, floor - place.height * 0.35, floor], {
+        duration: 0.26,
+        ease: ['easeOut', 'easeIn'],
+      })
+    }
+    await animate(opacity, 0, { duration: 0.35, delay: 0.55 })
+    startAgain()
+  }
 
   const letGo = (_: unknown, { velocity }: PanInfo) => {
     const direction = throwDirection(velocity)
-    if (direction !== undefined) {
-      fly(direction)
+    if (calm || direction === undefined) {
+      goHome()
       return
     }
-    animate(x, 0, HEAVY)
-    animate(y, 0, HEAVY)
+    void crash(velocity, direction)
   }
 
+  const looping = phase.name === 'looping'
+  const straight = phase.name === 'thrown' || phase.name === 'crashed'
+
   return (
-    <motion.div
-      ref={box}
+    <div
+      ref={home}
       aria-hidden="true"
-      data-alive={flying ? '' : undefined}
-      className={`absolute right-1 bottom-full z-20 h-[2.6rem] w-[3.3rem] touch-none select-none sm:right-6 ${
-        flying ? 'pointer-events-none' : 'cursor-grab active:cursor-grabbing'
-      }`}
-      style={{ x, y }}
-      drag={!flying}
-      dragMomentum={false}
-      onDragEnd={letGo}
-      onTap={() => {
-        fly()
-      }}
+      data-alive={looping || phase.name === 'thrown' ? '' : undefined}
+      className="absolute right-1 bottom-full z-20 aspect-[58/46] w-[clamp(3.3rem,2.7vw,6.5rem)] sm:right-6"
     >
-      {flying ? <Trail path={phase.path} /> : null}
+      {looping ? <Trail path={phase.path} duration={phase.duration} ease={LOOP_EASE} /> : null}
+      {straight ? <Trail path={phase.path} duration={phase.duration} ease="linear" /> : null}
+      {phase.name === 'crashed' ? (
+        <Impact at={phase.at} edge={phase.edge} scale={phase.scale} />
+      ) : null}
       <motion.div
-        key={phase.name}
-        className="absolute inset-0"
-        style={
-          flying
-            ? {
-                offsetPath: `path("${phase.path}")`,
-                offsetRotate: `auto ${phase.side === 'left' ? 180 - NOSE : NOSE}deg`,
-              }
-            : {}
-        }
-        {...(flying
-          ? {
-              initial: { offsetDistance: '0%' },
-              animate: { offsetDistance: '100%' },
-              transition: { duration: FLIGHT_S, ease: [0.3, 0.1, 0.65, 1] },
-              onAnimationComplete: () => {
-                x.jump(0)
-                y.jump(0)
-                setPhase({ name: 'folding' })
-              },
-            }
-          : { whileHover: { y: -4, rotate: 5 }, transition: HEAVY })}
+        className={`absolute inset-0 touch-none select-none ${
+          free ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'
+        }`}
+        style={{ x, y, opacity }}
+        drag={free}
+        dragMomentum={false}
+        onPointerDown={() => {
+          moved.current = false
+        }}
+        onDragStart={() => {
+          moved.current = true
+        }}
+        onDrag={steer}
+        onDragEnd={letGo}
+        onTap={() => {
+          if (!moved.current) fly()
+        }}
       >
-        <Paper
-          folding={phase.name === 'folding'}
-          mirrored={flying && phase.side === 'right'}
-          onFolded={() => {
-            setPhase({ name: 'rest' })
-          }}
-        />
+        <motion.div
+          key={looping ? 'looping' : 'here'}
+          className="absolute inset-0"
+          style={
+            looping
+              ? { offsetPath: `path("${phase.path}")`, offsetRotate: `auto ${-AT_REST}deg` }
+              : {}
+          }
+          {...(looping
+            ? {
+                initial: { offsetDistance: '0%' },
+                animate: { offsetDistance: '100%' },
+                transition: { duration: phase.duration, ease: [...LOOP_EASE] },
+                onAnimationComplete: startAgain,
+              }
+            : { whileHover: { y: -4, rotate: 5 }, transition: HEAVY })}
+        >
+          <motion.div className="absolute inset-0" style={{ rotate: angle }}>
+            <motion.div className="absolute inset-0" style={{ scaleX: squash, scaleY: side }}>
+              <Paper
+                state={LOOKS[phase.name]}
+                onFolded={() => {
+                  setPhase({ name: 'rest' })
+                }}
+              />
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </motion.div>
-    </motion.div>
-  )
-}
-
-interface PaperProps {
-  readonly folding: boolean
-  readonly mirrored: boolean
-  readonly onFolded: () => void
-}
-
-function Paper({ folding, mirrored, onFolded }: PaperProps) {
-  return (
-    <svg
-      viewBox="0 0 58 46"
-      aria-hidden="true"
-      className={`boils text-ink size-full overflow-visible ${mirrored ? '-scale-x-100' : ''}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {folding ? (
-        <>
-          <motion.path
-            d={SHEET}
-            fill="var(--paper)"
-            initial={{ d: SHEET, opacity: 0 }}
-            animate={{ d: [SHEET, SHEET, HALF, PLANE], opacity: [0, 1, 1, 1] }}
-            transition={{ duration: FOLD_S, times: [0, 0.4, 0.68, 1] }}
-            onAnimationComplete={onFolded}
-          />
-          <motion.path
-            d="M20 13L37 12.5M20 20L38 19.5M20 27L31 26.5"
-            stroke="var(--signal)"
-            initial={{ pathLength: 0, opacity: 1 }}
-            animate={{ pathLength: [0, 1, 1], opacity: [1, 1, 0] }}
-            transition={{ duration: FOLD_S * 0.62, times: [0, 0.65, 1] }}
-          />
-        </>
-      ) : (
-        <>
-          <path d={PLANE} fill="var(--paper)" />
-          <path d="M4 5L31 29 33.5 42 25.5 36" />
-        </>
-      )}
-    </svg>
-  )
-}
-
-/** The dashed line behind the plane: it is uncovered as the plane goes, then it fades. */
-function Trail({ path }: { readonly path: string }) {
-  const id = useId()
-  return (
-    <motion.svg
-      className="pointer-events-none absolute inset-0 size-full overflow-visible"
-      fill="none"
-      strokeLinecap="round"
-      initial={{ opacity: 0.9 }}
-      animate={{ opacity: [0.9, 0.9, 0] }}
-      transition={{ duration: FLIGHT_S, times: [0, 0.7, 1] }}
-    >
-      <mask id={id} maskUnits="userSpaceOnUse" x={-4000} y={-1500} width={8000} height={3000}>
-        <motion.path
-          d={path}
-          stroke="#fff"
-          strokeWidth={8}
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: FLIGHT_S, ease: [0.3, 0.1, 0.65, 1] }}
-        />
-      </mask>
-      <path
-        d={path}
-        mask={`url(#${id})`}
-        stroke="var(--signal)"
-        strokeWidth={2}
-        strokeDasharray="2 9"
-      />
-    </motion.svg>
+    </div>
   )
 }

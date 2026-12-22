@@ -31,15 +31,15 @@ import {
   OUTER,
   PIVOT,
   takesFinger,
-  turnBetween,
 } from '#/features/cover/geometry'
 import { fingerprints, firstBreak } from '#/features/figures/fingerprint'
 import { market, positionFor, trade } from '#/features/figures/market'
 import { stepUnder } from '#/features/figures/order'
 import { isThrown } from '#/features/listening/stack'
-import { AT_REST, flight, throwDirection } from '#/features/paper-plane/flight'
+import { crashInto, loop, speedOf, throwDirection } from '#/features/paper-plane/flight'
 import { swell } from '#/features/tracklist/pointer'
 import { previewLeft } from '#/features/tracklist/preview'
+import { turnBetween } from '#/lib/angle'
 
 describe('backdrop', () => {
   test('colour tokens become shader colours', () => {
@@ -99,28 +99,56 @@ describe('tracklist swell', () => {
   })
 })
 
-function numbers(path: string): number[] {
-  return (path.match(/-?\d+(?:\.\d+)?/gu) ?? []).map(Number)
-}
-
 describe('the paper plane', () => {
-  const from = { x: 26, y: 20 }
-  const room = { left: 1200, right: 100 }
+  const screens = [
+    { run: 345, height: 844 },
+    { run: 1350, height: 900 },
+    { run: 1720, height: 1080 },
+    { run: 3500, height: 2160 },
+  ]
+  /** The radius of the loop: the first number after the arc. */
+  const radiusOn = (screen: (typeof screens)[number]) =>
+    Number(/a(\d+\.\d)/u.exec(loop({ from: { x: 0, y: 0 }, ...screen }).path)?.[1])
 
-  test('it leaves from where it is, and ends past the edge it was thrown at', () => {
-    const left = flight({ from, direction: AT_REST, room })
-    expect(left.side).toBe('left')
-    expect(left.path).toStartWith('M26.0 20.0 ')
-    expect(numbers(left.path).at(-2)).toBeLessThan(from.x - room.left)
+  test('the loop grows with the screen, and takes a little longer', () => {
+    const radii = screens.map(radiusOn)
+    const durations = screens.map((screen) => loop({ from: { x: 0, y: 0 }, ...screen }).duration)
+    expect(radii).toEqual(radii.toSorted((a, b) => a - b))
+    expect(radii.at(-1)).toBeGreaterThan((radii[1] ?? 0) * 2)
+    expect(durations).toEqual(durations.toSorted((a, b) => a - b))
+    expect(durations.at(-1)).toBeLessThan(3.5)
+  })
 
-    const right = flight({ from, direction: { x: 1, y: 0 }, room })
-    expect(right.side).toBe('right')
-    expect(numbers(right.path).at(-2)).toBeGreaterThan(from.x + room.right)
+  test('the loop starts on the plane and ends out of the page', () => {
+    const { path } = loop({ from: { x: 26, y: 20 }, run: 1200, height: 900 })
+    expect(path).toStartWith('M26.0 20.0 ')
+    expect(Number(path.split(' ').at(-2))).toBeLessThan(26 - 1200)
   })
 
   test('a plane that is only put down does not fly', () => {
-    expect(throwDirection({ x: 20, y: -30 })).toBeUndefined()
+    expect(throwDirection({ x: 120, y: -90 })).toBeUndefined()
     expect(throwDirection({ x: 300, y: -400 })).toEqual({ x: 0.6, y: -0.8 })
+  })
+
+  test('thrown, it goes straight on to the first edge its nose meets', () => {
+    const sky = { left: 50, right: 1000, top: 0, bottom: 800 }
+    const from = { x: 500, y: 400 }
+    expect(crashInto(from, { x: -1, y: 0 }, 30, sky)).toEqual({ edge: 'left', distance: 420 })
+    expect(crashInto(from, { x: 1, y: 0 }, 30, sky)).toEqual({ edge: 'right', distance: 470 })
+    expect(crashInto(from, { x: 0, y: -1 }, 30, sky)).toEqual({ edge: 'top', distance: 370 })
+    expect(crashInto(from, { x: 0.6, y: 0.8 }, 30, sky)).toEqual({ edge: 'bottom', distance: 470 })
+  })
+
+  test('against an edge already, it does not go backwards', () => {
+    const sky = { left: 0, right: 100, top: 0, bottom: 100 }
+    expect(crashInto({ x: 10, y: 50 }, { x: -1, y: 0 }, 30, sky).distance).toBe(0)
+  })
+
+  test('a harder throw is faster, within limits', () => {
+    const sky = { left: 0, right: 1200, top: 0, bottom: 900 }
+    expect(speedOf({ x: 400, y: 0 }, sky)).toBe(1200)
+    expect(speedOf({ x: 2000, y: 0 }, sky)).toBe(2000)
+    expect(speedOf({ x: 90_000, y: 0 }, sky)).toBe(3600)
   })
 })
 

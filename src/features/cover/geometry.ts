@@ -19,8 +19,6 @@ export const PIVOT = { x: 958, y: 112 } as const
 const ARM = 556
 export const ARM_AT_REST = -9
 
-const TURN = 360
-
 /** Middle of the band of a track, from the centre. The first track is on the outside. */
 export function bandRadius(index: number, count: number): number {
   return OUTER - bandWidth(count) * (index + 0.5)
@@ -87,11 +85,6 @@ export function angleIn(
   y: number,
 ): number {
   return Math.atan2(y - box.top - box.height / 2, x - box.left - box.width / 2) * DEGREES
-}
-
-/** The shortest way from an angle to another, from -180 to 180. */
-export function turnBetween(from: number, to: number): number {
-  return ((((to - from + TURN / 2) % TURN) + TURN) % TURN) - TURN / 2
 }
 
 export interface Groove {
