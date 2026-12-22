@@ -9,6 +9,7 @@
  * A link to one of Tom's own profiles also says `rel="me"`: the plain, standard way to tell
  * a machine that the person behind this site and behind that profile is the same one.
  */
+import { ArrowUpRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { useTranslation } from '#/hooks/use-locale'
@@ -32,28 +33,11 @@ export function ExternalLink({ href, children, className, me = false }: External
       className={className}
     >
       {children}
-      <OutboundArrow />
+      <ArrowUpRight
+        className="mr-[-0.12em] ml-[0.08em] inline-block size-[0.85em] align-[-0.06em]"
+        strokeWidth={1.75}
+      />
       <span className="sr-only"> {t.a11y.externalLink}</span>
     </a>
-  )
-}
-
-/**
- * The outbound arrow, drawn rather than typed: an arrow character is not part of the Latin
- * subset of the text typeface, so it would be rendered by whatever fallback font the system
- * has. A drawn arrow looks the same everywhere and takes the colour of the text.
- */
-function OutboundArrow() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 10 10"
-      className="ml-[0.3em] inline-block size-[0.55em] -translate-y-[0.1em]"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
-    >
-      <path d="M2 8 8 2M3.5 2H8v4.5" />
-    </svg>
   )
 }

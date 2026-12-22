@@ -22,6 +22,7 @@
  * same name to its heading, so the browser carries the title from the list to the page.
  */
 import { Link } from '@tanstack/react-router'
+import { ArrowRight } from 'lucide-react'
 import { motion } from 'motion/react'
 import { type KeyboardEvent, useState } from 'react'
 
@@ -199,7 +200,7 @@ function Feature({ project, index, tool, onTool }: FeatureProps) {
             className="group-hover:text-accent ease-kyu mt-8 flex items-center gap-3 text-xl italic transition-colors duration-(--dur-kyu)"
           >
             {t.home.readMore}
-            <ArrowLine />
+            <StepArrow />
           </p>
         </div>
       </div>
@@ -245,18 +246,13 @@ function TrackLink({ project }: { readonly project: Project }) {
   )
 }
 
-/** A line that grows into an arrow when its block is pointed at. */
-function ArrowLine() {
+/** An arrow that steps forward when its block is pointed at. */
+function StepArrow() {
   return (
-    <svg
-      viewBox="0 0 64 12"
-      className="ease-jo h-3 w-16 origin-left scale-x-60 transition-transform duration-(--dur-ha) group-hover:scale-x-100"
-      fill="none"
-      stroke="currentColor"
+    <ArrowRight
+      className="ease-jo size-7 -translate-x-3 transition-transform duration-(--dur-ha) group-hover:translate-x-0"
       strokeWidth={1.25}
-    >
-      <path d="M0 6h62M56 1l6 5-6 5" />
-    </svg>
+    />
   )
 }
 

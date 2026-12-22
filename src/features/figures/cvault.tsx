@@ -5,6 +5,7 @@
  * from the line above, for real, with the SHA-256 of the browser. Press a line to rewrite it,
  * and see what follows stop matching.
  */
+import { Check, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
@@ -93,18 +94,6 @@ export function CvaultFigure() {
 
 /** A closed or a broken seal, so the state is not told by the colour alone. */
 function Seal({ broken }: { readonly broken: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      aria-hidden="true"
-      className="size-3"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={broken ? 'M2 2l8 8M10 2l-8 8' : 'M1.5 6.5l3 3 6-7'} />
-    </svg>
-  )
+  const Mark = broken ? X : Check
+  return <Mark className="size-3.5" strokeWidth={2.5} />
 }

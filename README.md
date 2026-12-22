@@ -15,6 +15,7 @@ Personal site of [Tom B.](https://github.com/t-aize), meant to be read the way a
 - [Vite 8](https://vite.dev) with the [React Compiler](https://react.dev/learn/react-compiler)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [TypeScript 7](https://www.typescriptlang.org)
+- [Lucide](https://lucide.dev) for the icons, except the logos of LinkedIn and GitHub (`src/components/icons.tsx`)
 - [Motion](https://motion.dev) for what a hand moves: the record, the sleeves, the notes, the demonstrations
 
 What arrives and what scrolls is CSS (View Transitions, scroll-driven animations), and the background is one hand-written WebGL2 shader. No 3D.
@@ -89,7 +90,7 @@ Every module starts with a comment that explains why it exists. The short versio
 - Further down, each part of the page comes in once, the first time it is scrolled into view (`src/motion/reveal.ts`). Headings, text, rows and records each have their own gesture. What is already on screen when the page loads never animates.
 - The background is two WebGL2 fragment shaders (`src/features/backdrop`), loaded after the page is interactive and paused when the tab is hidden: a soft field drawn small, then the paper at the resolution of the screen. Its random numbers are integers, so every graphics chip draws the same picture. Without WebGL or with reduced motion, a CSS gradient stays.
 - The music of the Listening section is a pile of sleeves to go through by hand and the same releases as a list (`src/features/listening`). The list is made of native `<details>`, so it works with a keyboard and without JavaScript. It is a way of showing music and nothing more: Tom listens to these tracks, he does not own the discs, and the copy never says he does. The covers are the official artwork. What is said about each release (label, date, who made it) is sourced next to it in `src/content/listening.ts`.
-- The contact section lists e-mail, LinkedIn and GitHub as plain links, each with a small mark (`src/components/icons.tsx`). The address is not disguised: `src/components/contact-channels.tsx` says why.
+- The contact section lists e-mail, LinkedIn and GitHub as plain links, each with an icon. The address is not disguised: `src/components/contact-channels.tsx` says why.
 - The CV is one sheet of A4 drawn from typed content (`src/content/cv.ts`, `src/features/cv`, `src/design/cv.css`), always in the colours of side A. The same component is the page `/cv`, the preview window opened from the contact section (a native modal `<dialog>`, loaded on demand) and the source of the PDF files. Every length on the sheet is a fraction of its width, so it is the same document at any size; on a phone it becomes a plain column of text instead of a shrunken page.
 - Everything is in the prerendered HTML. Styles that hide something until it animates only apply once a script has run and motion is allowed.
 - Japanese is used in small doses. Every Japanese string lives in `src/content/japanese.ts` (plus the official titles in `src/content/listening.ts`), is rendered with `lang="ja"`, and only those glyphs are shipped.

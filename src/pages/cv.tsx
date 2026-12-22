@@ -9,6 +9,8 @@
  * The line above the sheet is not a heading. The sheet has its own (`<h1>`, the name), and a
  * page has one.
  */
+import { Download } from 'lucide-react'
+
 import { cvInterface, cvPdfPath } from '#/content/cv'
 import { CvSheet } from '#/features/cv/cv-sheet'
 import { useLocale } from '#/hooks/use-locale'
@@ -22,6 +24,7 @@ export function CvPage() {
       <div className="cv-chrome">
         <p className="small-print text-ink-soft">{words.printHint}</p>
         <a href={cvPdfPath(locale)} download className="cv-download small-print">
+          <Download className="size-[1.4em]" />
           {words.download}
         </a>
       </div>

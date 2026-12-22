@@ -1,14 +1,13 @@
 /**
- * The four small marks of the contact section: an envelope, LinkedIn, GitHub, a sheet of paper.
+ * The marks of LinkedIn and GitHub, for the contact section.
  *
- * They are inline SVG, drawn in the colour of the text around them (`currentColor`), so they
- * follow the side of the record like any other ink. Each one sits next to the name of what it
- * stands for, so they are decoration: hidden from assistive technology, never the only label.
+ * Every other icon of the site comes from Lucide (`lucide-react`), which no longer ships the
+ * logos of companies. These two are trademarks, used the way their owners ask: the official
+ * shapes, untouched (taken from Simple Icons, which publishes them under CC0), with clear space
+ * around them and in a single flat colour, the one of the text next to them.
  *
- * Two of them are trademarks and are used the way their owners ask: the shapes are the official
- * ones, untouched (taken from Simple Icons, which publishes them under CC0), with clear space
- * around them and in a single flat colour. The envelope and the sheet are drawn for this site,
- * with the same stroke as the outbound arrow of `external-link.tsx`.
+ * Each one sits next to the name of what it stands for, so it is decoration: hidden from
+ * assistive technology, never the only label.
  */
 import type { ReactNode } from 'react'
 
@@ -26,18 +25,6 @@ function Frame({ className, children }: FrameProps) {
     <svg aria-hidden="true" viewBox="0 0 24 24" className={className}>
       {children}
     </svg>
-  )
-}
-
-/** An envelope, drawn for the site: a rectangle and its flap. */
-export function MailIcon({ className }: IconProps) {
-  return (
-    <Frame className={className}>
-      <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-        <rect x="2.75" y="5.25" width="18.5" height="13.5" rx="1" />
-        <path d="m3.25 6.25 8.75 7 8.75-7" strokeLinecap="round" />
-      </g>
-    </Frame>
   )
 }
 
@@ -61,24 +48,6 @@ export function GitHubIcon({ className }: IconProps) {
         fill="currentColor"
         d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
       />
-    </Frame>
-  )
-}
-
-/** A sheet of paper with a folded corner and three lines of text: the CV. Drawn for the site. */
-export function SheetIcon({ className }: IconProps) {
-  return (
-    <Frame className={className}>
-      <g
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M13.75 2.75h-8v18.5h12.5v-14z" />
-        <path d="M13.75 2.75v4.5h4.5M8.75 11.75h6.5M8.75 14.75h6.5M8.75 17.75h4" />
-      </g>
     </Frame>
   )
 }

@@ -17,7 +17,8 @@
  * The CV is not a way to write to Tom, but it is what a visitor who came for a hire looks for
  * next to the address, so it is the fourth row.
  */
-import type { ReactNode } from 'react'
+import { FileText, Mail } from 'lucide-react'
+import type { ComponentType, ReactNode } from 'react'
 
 import { site } from '#/content/site'
 import { CvPreview } from '#/features/cv/cv-preview'
@@ -25,7 +26,7 @@ import { useTranslation } from '#/hooks/use-locale'
 
 import { CopyButton } from './copy-button'
 import { ExternalLink } from './external-link'
-import { GitHubIcon, LinkedInIcon, MailIcon, SheetIcon } from './icons'
+import { GitHubIcon, LinkedInIcon } from './icons'
 
 /** A profile URL as a short handle: `https://www.linkedin.com/in/someone/` gives `in/someone`. */
 export function profileHandle(url: string): string {
@@ -42,7 +43,7 @@ export function ContactChannels() {
 
   return (
     <ul className="border-rule border-b">
-      <Channel icon={MailIcon} name={t.contact.channels.email}>
+      <Channel icon={Mail} name={t.contact.channels.email}>
         <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <a href={`mailto:${site.email}`} className={LINK}>
             {site.email}
@@ -65,7 +66,7 @@ export function ContactChannels() {
           {site.handle}
         </ExternalLink>
       </Channel>
-      <Channel icon={SheetIcon} name={t.contact.channels.cv}>
+      <Channel icon={FileText} name={t.contact.channels.cv}>
         <CvPreview className={LINK} />
       </Channel>
     </ul>
@@ -73,8 +74,8 @@ export function ContactChannels() {
 }
 
 interface ChannelProps {
-  /** One of the marks of `icons.tsx`. */
-  readonly icon: (props: { readonly className?: string }) => ReactNode
+  /** From Lucide, or one of the two logos of `icons.tsx`. */
+  readonly icon: ComponentType<{ className?: string; strokeWidth?: number }>
   readonly name: string
   readonly children: ReactNode
 }
@@ -95,7 +96,7 @@ function Channel({ icon: Icon, name, children }: ChannelProps) {
         className="bg-surface ease-jo absolute -inset-x-4 inset-y-0 -z-10 origin-left scale-x-0 transition-transform duration-(--dur-ha) group-focus-within:scale-x-100 group-hover:scale-x-100"
       />
       <span className="small-print text-ink-soft group-hover:text-accent flex items-center gap-3 transition-colors duration-(--dur-kyu)">
-        <Icon className={ICON} />
+        <Icon className={ICON} strokeWidth={1.5} />
         {name}
       </span>
       <span className="text-xl font-[450] tracking-[-0.01em] sm:text-2xl lg:text-3xl">

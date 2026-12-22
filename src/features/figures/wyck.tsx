@@ -5,6 +5,7 @@
  * stop is a native slider stood up along the prices, so it works with a mouse, a finger and the
  * arrow keys. The last candle keeps trading while the chart is on screen.
  */
+import { ChevronsUpDown } from 'lucide-react'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
 
@@ -214,7 +215,7 @@ export function WyckFigure() {
           className="stop-tag bg-signal text-paper pointer-events-none absolute right-1 z-10 flex -translate-y-1/2 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-semibold tabular-nums"
           style={{ top: share(stop) }}
         >
-          <Grip />
+          <ChevronsUpDown className="-mx-0.5 size-3.5" strokeWidth={2.5} />
           {price.format(stop)}
         </span>
       </motion.div>
@@ -268,15 +269,6 @@ function CandleMark({ index, open, high, low, close }: CandleMarkProps) {
         />
       ) : null}
     </g>
-  )
-}
-
-/** Two small arrows: this can be dragged up and down. */
-function Grip() {
-  return (
-    <svg viewBox="0 0 8 12" className="h-3 w-2" fill="currentColor">
-      <path d="M4 0l4 5H0zM4 12L0 7h8z" />
-    </svg>
   )
 }
 

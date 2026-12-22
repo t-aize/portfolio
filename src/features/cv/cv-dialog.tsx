@@ -19,6 +19,7 @@
  * This module is loaded on demand by `cv-preview.tsx`.
  */
 import { Link } from '@tanstack/react-router'
+import { Download, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -70,6 +71,7 @@ export function CvDialog({ onClose }: CvDialogProps) {
         </p>
         <div className="cv-actions">
           <a href={cvPdfPath(locale)} download className="cv-download small-print">
+            <Download className="size-[1.4em]" />
             {words.download}
           </a>
           <Link
@@ -83,7 +85,7 @@ export function CvDialog({ onClose }: CvDialogProps) {
         </div>
         <button type="button" onClick={close} className="cv-close small-print">
           {words.close}
-          <Cross />
+          <X className="size-[1.4em]" />
         </button>
       </div>
       <div className="cv-dialog-scroll">
@@ -91,21 +93,5 @@ export function CvDialog({ onClose }: CvDialogProps) {
       </div>
     </dialog>,
     document.body,
-  )
-}
-
-/** Drawn, like the outbound arrow: a multiplication sign is not a close button. */
-function Cross() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 10 10"
-      className="size-[0.8em]"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
-    >
-      <path d="M1.5 1.5 8.5 8.5M8.5 1.5 1.5 8.5" />
-    </svg>
   )
 }

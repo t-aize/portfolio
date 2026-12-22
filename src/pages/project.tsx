@@ -12,6 +12,7 @@
  * "coming soon" button: a private project is simply described.
  */
 import { Link } from '@tanstack/react-router'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { ExternalLink } from '#/components/external-link'
 import { stopId } from '#/components/navigation'
@@ -113,7 +114,7 @@ export function ProjectPage({ track }: ProjectPageProps) {
       >
         <div>
           {previous === undefined ? null : (
-            <NeighbourLink project={previous} label={t.project.previous} />
+            <NeighbourLink project={previous} label={t.project.previous} back />
           )}
         </div>
         <div className="text-right">
@@ -124,13 +125,17 @@ export function ProjectPage({ track }: ProjectPageProps) {
   )
 }
 
+const NEIGHBOUR_ARROW = 'size-4 shrink-0'
+
 interface NeighbourLinkProps {
   readonly project: Project
   readonly label: string
+  /** Whether it goes back: the arrow comes first and points to the left. */
+  readonly back?: boolean
 }
 
 /** A link to the previous or next track: what it is in small print, then its title. */
-function NeighbourLink({ project, label }: NeighbourLinkProps) {
+function NeighbourLink({ project, label, back = false }: NeighbourLinkProps) {
   const { locale } = useTranslation()
 
   return (
@@ -139,7 +144,13 @@ function NeighbourLink({ project, label }: NeighbourLinkProps) {
       params={trackParams(locale, project.slug)}
       className="group inline-block"
     >
-      <span className="small-print text-ink-soft block">{label}</span>
+      <span
+        className={`small-print text-ink-soft flex items-center gap-2 ${back ? '' : 'justify-end'}`}
+      >
+        {back ? <ArrowLeft className={NEIGHBOUR_ARROW} /> : null}
+        {label}
+        {back ? null : <ArrowRight className={NEIGHBOUR_ARROW} />}
+      </span>
       <span className="ease-kyu group-hover:decoration-accent mt-2 block text-2xl underline decoration-transparent decoration-1 underline-offset-[0.2em] transition-colors duration-(--dur-kyu) lg:text-3xl">
         {project.title}
       </span>
