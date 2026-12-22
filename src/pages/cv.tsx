@@ -24,7 +24,7 @@ export function CvPage() {
       <div className="cv-chrome">
         <p className="small-print text-ink-soft">{words.printHint}</p>
         <a href={cvPdfPath(locale)} download className="cv-download small-print">
-          <Download className="size-[1.4em]" />
+          <Download className="arrow-fall size-[1.4em]" />
           {words.download}
         </a>
       </div>

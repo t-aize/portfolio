@@ -19,9 +19,10 @@ interface CopyButtonProps {
   readonly label: string
   readonly copy: string
   readonly copied: string
+  readonly onCopied?: () => void
 }
 
-export function CopyButton({ text, label, copy, copied }: CopyButtonProps) {
+export function CopyButton({ text, label, copy, copied, onCopied }: CopyButtonProps) {
   const running = useSyncExternalStore(
     never,
     () => true,
@@ -45,6 +46,7 @@ export function CopyButton({ text, label, copy, copied }: CopyButtonProps) {
     try {
       await navigator.clipboard.writeText(text)
       setDone(true)
+      onCopied?.()
     } catch {
       // The browser refused: the text is there to be selected by hand.
     }

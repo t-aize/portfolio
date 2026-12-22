@@ -53,6 +53,30 @@ export function armAngle(radius: number): number {
   return towardsCentre - 90 - Math.acos(Math.min(Math.max(cosine, -1), 1)) * DEGREES
 }
 
+/** The arm cannot go further in than the last band. */
+export function armLimit(count: number): number {
+  return armAngle(bandRadius(count - 1, count))
+}
+
+/** Distance from the centre to the needle, for an angle of the arm: `armAngle` the other way. */
+export function needleRadius(angle: number): number {
+  const turned = angle / DEGREES
+  const x = PIVOT.x - Math.sin(turned) * ARM
+  const y = PIVOT.y + Math.cos(turned) * ARM
+  return Math.hypot(x - CENTRE, y - CENTRE)
+}
+
+/** Angle of a point around the pivot of the arm, counted like the angle of the arm. */
+export function angleAtPivot(
+  box: Pick<DOMRect, 'left' | 'top' | 'width' | 'height'>,
+  x: number,
+  y: number,
+): number {
+  const across = x - box.left - (PIVOT.x / VIEW) * box.width
+  const down = y - box.top - (PIVOT.y / VIEW) * box.height
+  return Math.atan2(-across, down) * DEGREES
+}
+
 /** Length of the arm, for its drawing. */
 export const ARM_LENGTH = ARM
 

@@ -6,6 +6,8 @@
  * speed, and the disc comes back by itself. The angle goes straight into the style of the disc:
  * nothing is rendered by React while it turns.
  *
+ * It stops when the arm is put aside, and is held back for a moment when the needle comes down.
+ *
  * On a touch screen the disc and the page want the same gesture. When the whole disc is on the
  * screen, the finger has it at once. When it is cut by an edge, a swipe scrolls the page, and a
  * short press takes the disc.
@@ -25,6 +27,9 @@ const READING_SPEED = 7
 const FRICTION_HALF_LIFE_MS = 420
 const FASTEST = 900
 
+/** What is left of the speed when the needle comes down on the disc. */
+const NEEDLE_GRIP = 0.12
+
 /** A press that moved less than this is a click, not a throw. */
 const CLICK_SLOP_PX = 6
 
@@ -42,11 +47,13 @@ interface Hold {
 interface SpinOptions {
   readonly frame: RefObject<HTMLElement | null>
   readonly disc: RefObject<HTMLElement | null>
+  /** The arm is beside the disc: nothing plays, and nothing turns. */
+  readonly parked: boolean
   /** The disc was pressed without being turned. */
   readonly onPress: (event: PointerEvent<HTMLElement>) => void
 }
 
-export function useSpin({ frame, disc, onPress }: SpinOptions) {
+export function useSpin({ frame, disc, parked, onPress }: SpinOptions) {
   const rotate = useMotionValue(0)
   const speed = useRef(IDLE_SPEED)
   const reading = useRef(false)
@@ -58,7 +65,8 @@ export function useSpin({ frame, disc, onPress }: SpinOptions) {
   useAnimationFrame((_, delta) => {
     if (!visible || calm || hold.current !== undefined) return
     const elapsed = Math.min(delta, 100)
-    const target = reading.current ? READING_SPEED : IDLE_SPEED
+    const playing = reading.current ? READING_SPEED : IDLE_SPEED
+    const target = parked ? 0 : playing
     speed.current = follow(speed.current, target, elapsed, FRICTION_HALF_LIFE_MS)
     rotate.set((rotate.get() + (speed.current * elapsed) / 1000) % 360)
   })
@@ -89,6 +97,10 @@ export function useSpin({ frame, disc, onPress }: SpinOptions) {
     whole,
     setReading: (value: boolean) => {
       reading.current = value
+    },
+    /** The needle touches the disc, which slows down and starts again by itself. */
+    catchDisc: () => {
+      speed.current *= NEEDLE_GRIP
     },
     handlers: {
       onPointerDown: (event: PointerEvent<HTMLElement>) => {

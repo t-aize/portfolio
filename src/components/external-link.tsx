@@ -34,7 +34,7 @@ export function ExternalLink({ href, children, className, me = false }: External
     >
       {children}
       <ArrowUpRight
-        className="mr-[-0.12em] ml-[0.08em] inline-block size-[0.85em] align-[-0.06em]"
+        className="arrow-out mr-[-0.12em] ml-[0.08em] inline-block size-[0.85em] align-[-0.06em]"
         strokeWidth={1.75}
       />
       <span className="sr-only"> {t.a11y.externalLink}</span>

@@ -86,7 +86,7 @@ export function PreviewCard({ preview }: { readonly preview: Preview }) {
             animate={{ opacity: 1, scale: 1, y: '-50%' }}
             exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.12 } }}
             transition={QUICK}
-            className="slip absolute inset-x-0 top-0 rounded-2xl p-6 [&_button]:hidden [&_figcaption]:hidden"
+            className="slip absolute inset-x-0 top-0 rounded-2xl p-6 [&_button]:hidden [&_figcaption]:hidden [&_output]:hidden"
           >
             <ProjectFigure slug={preview.slug} />
           </motion.div>

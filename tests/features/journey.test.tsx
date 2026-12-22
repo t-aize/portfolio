@@ -6,9 +6,11 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { fireEvent, screen, within } from '@testing-library/react'
 
 import { releases } from '#/content/listening'
+import { path } from '#/content/profile'
 import { projects } from '#/content/projects'
 import { Cover } from '#/features/cover/cover'
 import { ProjectFigure } from '#/features/figures/project-figure'
+import { Timeline } from '#/features/liner-notes/timeline'
 import { Listening } from '#/features/listening/listening'
 import { onTracklistPointerLeave } from '#/features/tracklist/pointer'
 import { Tracklist } from '#/features/tracklist/tracklist'
@@ -148,6 +150,50 @@ describe('demonstrations', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Switch A unplug' }))
     expect(screen.getByRole('status')).toHaveTextContent('0 out of 3')
     expect(alerts()).toEqual(['nothing to report', 'nothing to report'])
+  })
+})
+
+describe('the order of All4sport', () => {
+  test('the button takes the order from step to step, and starts a new one at the end', async () => {
+    const { container } = await renderAt('/', <ProjectFigure slug="all4sport" />)
+    const current = () => container.querySelector('[aria-current="step"]')?.textContent
+    expect(current()).toContain('Validée')
+
+    for (const name of ['En préparation', 'Expédiée', 'Livrée']) {
+      fireEvent.click(screen.getByRole('button', { name: 'Étape suivante' }))
+      expect(current()).toContain(name)
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Nouvelle commande' }))
+    expect(current()).toContain('Transmise')
+  })
+
+  test('there is one parcel, on the current step, and it is only a drawing', async () => {
+    const { container } = await renderAt('/', <ProjectFigure slug="all4sport" />)
+    const parcels = container.querySelectorAll('.cursor-grab')
+    expect(parcels).toHaveLength(1)
+    expect(parcels[0]?.closest('[aria-hidden="true"]')).not.toBeNull()
+    expect(parcels[0]?.closest('li')).toHaveAttribute('aria-current', 'step')
+  })
+})
+
+describe('<Timeline>', () => {
+  test('every moment has its drawing, which is decoration, and its words', async () => {
+    const { container } = await renderAt('/', <Timeline />)
+    const moments = [...container.querySelectorAll('li')]
+    expect(moments).toHaveLength(path.length)
+    for (const [index, moment] of moments.entries()) {
+      expect(moment.querySelector('.sketch')?.closest('[aria-hidden="true"]')).not.toBeNull()
+      expect(moment).toHaveTextContent(path[index]?.title.fr ?? 'missing')
+    }
+  })
+
+  test('a finger on a moment wakes its drawing up', async () => {
+    const { container } = await renderAt('/', <Timeline />)
+    const moment = container.querySelector('li')
+    if (moment === null) throw new Error('no moment')
+    expect(moment).not.toHaveAttribute('data-alive')
+    fireEvent.pointerDown(moment, { pointerType: 'touch' })
+    expect(moment).toHaveAttribute('data-alive')
   })
 })
 

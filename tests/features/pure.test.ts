@@ -18,12 +18,16 @@ import {
 } from '#/features/backdrop/math'
 import { FIELD_SHADER, PAPER_SHADER } from '#/features/backdrop/shader'
 import {
+  angleAtPivot,
+  ARM_AT_REST,
   ARM_LENGTH,
   armAngle,
+  armLimit,
   bandAt,
   bandRadius,
   CENTRE,
   INNER,
+  needleRadius,
   OUTER,
   PIVOT,
   takesFinger,
@@ -31,7 +35,9 @@ import {
 } from '#/features/cover/geometry'
 import { fingerprints, firstBreak } from '#/features/figures/fingerprint'
 import { market, positionFor, trade } from '#/features/figures/market'
+import { stepUnder } from '#/features/figures/order'
 import { isThrown } from '#/features/listening/stack'
+import { AT_REST, flight, throwDirection } from '#/features/paper-plane/flight'
 import { swell } from '#/features/tracklist/pointer'
 import { previewLeft } from '#/features/tracklist/preview'
 
@@ -93,6 +99,51 @@ describe('tracklist swell', () => {
   })
 })
 
+function numbers(path: string): number[] {
+  return (path.match(/-?\d+(?:\.\d+)?/gu) ?? []).map(Number)
+}
+
+describe('the paper plane', () => {
+  const from = { x: 26, y: 20 }
+  const room = { left: 1200, right: 100 }
+
+  test('it leaves from where it is, and ends past the edge it was thrown at', () => {
+    const left = flight({ from, direction: AT_REST, room })
+    expect(left.side).toBe('left')
+    expect(left.path).toStartWith('M26.0 20.0 ')
+    expect(numbers(left.path).at(-2)).toBeLessThan(from.x - room.left)
+
+    const right = flight({ from, direction: { x: 1, y: 0 }, room })
+    expect(right.side).toBe('right')
+    expect(numbers(right.path).at(-2)).toBeGreaterThan(from.x + room.right)
+  })
+
+  test('a plane that is only put down does not fly', () => {
+    expect(throwDirection({ x: 20, y: -30 })).toBeUndefined()
+    expect(throwDirection({ x: 300, y: -400 })).toEqual({ x: 0.6, y: -0.8 })
+  })
+})
+
+/** A parcel of 40 pixels, from its middle. */
+function parcelAt(x: number, y: number) {
+  return { left: x - 20, right: x + 20, top: y - 20, bottom: y + 20 }
+}
+
+describe('the order of All4sport', () => {
+  const steps = [0, 100, 200].map((left) => ({ left, right: left + 100, top: 50, bottom: 150 }))
+
+  test('it is on the step under its middle', () => {
+    expect(stepUnder(steps, parcelAt(50, 100))).toBe(0)
+    expect(stepUnder(steps, parcelAt(230, 60))).toBe(2)
+  })
+
+  test('a little above or below is close enough, further is nowhere', () => {
+    expect(stepUnder(steps, parcelAt(150, 40))).toBe(1)
+    expect(stepUnder(steps, parcelAt(150, 300))).toBeUndefined()
+    expect(stepUnder([], parcelAt(150, 100))).toBeUndefined()
+  })
+})
+
 describe('the record of the cover', () => {
   test('the first track is on the outside, and the middle is the label', () => {
     expect(bandAt(bandRadius(0, 6), 6)).toBe(0)
@@ -112,6 +163,27 @@ describe('the record of the cover', () => {
       }
       expect(Math.hypot(needle.x - CENTRE, needle.y - CENTRE)).toBeCloseTo(radius)
     }
+  })
+
+  test('the needle is found again from the angle of the arm', () => {
+    for (const track of [0, 1, 2, 3, 4, 5]) {
+      const radius = bandRadius(track, 6)
+      expect(needleRadius(armAngle(radius))).toBeCloseTo(radius)
+      expect(bandAt(needleRadius(armAngle(radius)), 6)).toBe(track)
+    }
+  })
+
+  test('at rest the needle is off the disc, and by hand it never reaches the label', () => {
+    expect(bandAt(needleRadius(ARM_AT_REST), 6)).toBeUndefined()
+    expect(bandAt(needleRadius(armLimit(6)), 6)).toBe(5)
+  })
+
+  test('the hand is read around the pivot: straight down is 0, towards the disc is more', () => {
+    const box = { left: 10, top: 20, width: 500, height: 500 }
+    const pivot = { x: 10 + (PIVOT.x / 1000) * 500, y: 20 + (PIVOT.y / 1000) * 500 }
+    expect(angleAtPivot(box, pivot.x, pivot.y + 80)).toBeCloseTo(0)
+    expect(angleAtPivot(box, pivot.x - 80, pivot.y + 80)).toBeCloseTo(45)
+    expect(angleAtPivot(box, pivot.x + 80, pivot.y + 80)).toBeCloseTo(-45)
   })
 
   test('the hand turns the disc by the shortest way', () => {

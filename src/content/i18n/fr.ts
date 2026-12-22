@@ -59,7 +59,7 @@ export const fr = {
     /** Under the record of the cover: the track the arm is on, and what can be done with it. */
     record: {
       playing: 'Sur le disque',
-      hint: 'Faites tourner le disque. Chaque sillon est un projet, le macaron change de face.',
+      hint: 'Faites tourner le disque, posez le bras sur un projet, retournez le macaron.',
     },
     /** Link of a project to its page, after its summary. */
     readMore: 'Lire le projet',

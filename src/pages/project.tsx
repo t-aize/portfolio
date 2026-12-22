@@ -125,7 +125,7 @@ export function ProjectPage({ track }: ProjectPageProps) {
   )
 }
 
-const NEIGHBOUR_ARROW = 'size-4 shrink-0'
+const NEIGHBOUR_ARROW = 'ease-jo size-4 shrink-0 transition-transform duration-(--dur-kyu)'
 
 interface NeighbourLinkProps {
   readonly project: Project
@@ -147,9 +147,9 @@ function NeighbourLink({ project, label, back = false }: NeighbourLinkProps) {
       <span
         className={`small-print text-ink-soft flex items-center gap-2 ${back ? '' : 'justify-end'}`}
       >
-        {back ? <ArrowLeft className={NEIGHBOUR_ARROW} /> : null}
+        {back ? <ArrowLeft className={`${NEIGHBOUR_ARROW} group-hover:-translate-x-1.5`} /> : null}
         {label}
-        {back ? null : <ArrowRight className={NEIGHBOUR_ARROW} />}
+        {back ? null : <ArrowRight className={`${NEIGHBOUR_ARROW} group-hover:translate-x-1.5`} />}
       </span>
       <span className="ease-kyu group-hover:decoration-accent mt-2 block text-2xl underline decoration-transparent decoration-1 underline-offset-[0.2em] transition-colors duration-(--dur-kyu) lg:text-3xl">
         {project.title}

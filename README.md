@@ -16,7 +16,7 @@ Personal site of [Tom B.](https://github.com/t-aize), meant to be read the way a
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [TypeScript 7](https://www.typescriptlang.org)
 - [Lucide](https://lucide.dev) for the icons, except the logos of LinkedIn and GitHub (`src/components/icons.tsx`)
-- [Motion](https://motion.dev) for what a hand moves: the record, the sleeves, the notes, the demonstrations
+- [Motion](https://motion.dev) for what a hand moves: the record and its arm, the sleeves, the notes, the drawings, the paper plane
 
 What arrives and what scrolls is CSS (View Transitions, scroll-driven animations), and the background is one hand-written WebGL2 shader. No 3D.
 

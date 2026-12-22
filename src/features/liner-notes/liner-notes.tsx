@@ -85,7 +85,7 @@ export function LinerNotes() {
             <Link
               to="/{-$locale}/veille"
               params={localeParams(locale)}
-              className="text-link mt-2 inline-block text-2xl leading-tight"
+              className="text-link pencil-link mt-2 text-2xl leading-tight"
             >
               {t.veille.title}
             </Link>

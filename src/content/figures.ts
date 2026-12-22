@@ -55,7 +55,14 @@ export interface FigureCopy {
     readonly curves: readonly { readonly key: 'jo' | 'ha' | 'kyu'; readonly use: string }[]
   }
   readonly all4sport: FigureText & {
-    readonly steps: readonly { readonly name: string; readonly role: string }[]
+    readonly steps: readonly {
+      readonly name: string
+      readonly role: string
+      /** The role as it is written in `refused`. */
+      readonly turn: string
+    }[]
+    /** The order was put down on the wrong step. `{role}` */
+    readonly refused: string
     readonly next: string
     readonly again: string
   }
@@ -124,14 +131,15 @@ export const figures: Localized<FigureCopy> = {
     },
     all4sport: {
       title: 'Une commande, un rôle par étape',
-      hint: 'Faites avancer la commande.',
+      hint: 'Prenez la commande et posez-la sur l’étape suivante.',
       steps: [
-        { name: 'Transmise', role: 'automatique' },
-        { name: 'Validée', role: 'service client' },
-        { name: 'En préparation', role: 'opérateur' },
-        { name: 'Expédiée', role: 'opérateur' },
-        { name: 'Livrée', role: 'livreur' },
+        { name: 'Transmise', role: 'automatique', turn: 'du site' },
+        { name: 'Validée', role: 'service client', turn: 'du service client' },
+        { name: 'En préparation', role: 'opérateur', turn: 'de l’opérateur' },
+        { name: 'Expédiée', role: 'opérateur', turn: 'de l’opérateur' },
+        { name: 'Livrée', role: 'livreur', turn: 'du livreur' },
       ],
+      refused: 'Pas si vite : c’est au tour {role}.',
       next: 'Étape suivante',
       again: 'Nouvelle commande',
     },
@@ -199,14 +207,15 @@ export const figures: Localized<FigureCopy> = {
     },
     all4sport: {
       title: 'One order, one role per step',
-      hint: 'Move the order forward.',
+      hint: 'Take the order and put it down on the next step.',
       steps: [
-        { name: 'Sent', role: 'automatic' },
-        { name: 'Confirmed', role: 'customer service' },
-        { name: 'In preparation', role: 'operator' },
-        { name: 'Shipped', role: 'operator' },
-        { name: 'Delivered', role: 'courier' },
+        { name: 'Sent', role: 'automatic', turn: 'the site' },
+        { name: 'Confirmed', role: 'customer service', turn: 'customer service' },
+        { name: 'In preparation', role: 'operator', turn: 'the operator' },
+        { name: 'Shipped', role: 'operator', turn: 'the operator' },
+        { name: 'Delivered', role: 'courier', turn: 'the courier' },
       ],
+      refused: 'Not so fast: it is up to {role}.',
       next: 'Next step',
       again: 'New order',
     },

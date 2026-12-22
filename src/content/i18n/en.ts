@@ -46,7 +46,7 @@ export const en: Dictionary = {
     catalogueIntro: 'What I am working on, and what I have finished.',
     record: {
       playing: 'On the record',
-      hint: 'Spin the record. Every groove is a project, the label turns it over.',
+      hint: 'Spin the record, put the arm down on a project, press the label to turn it over.',
     },
     readMore: 'Read the project',
   },

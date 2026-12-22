@@ -18,6 +18,7 @@ import { Backdrop } from '#/features/backdrop/backdrop'
 import { useReveals } from '#/hooks/use-reveals'
 import { useRouteFocus } from '#/hooks/use-route-focus'
 
+import { PencilFilters } from './pencil-filters'
 import { SiteFooter } from './site-footer'
 import { MAIN_ID, SkipLink } from './skip-link'
 import { Spine } from './spine'
@@ -34,6 +35,7 @@ export function Shell({ children }: ShellProps) {
   return (
     <MotionConfig reducedMotion="user">
       <SkipLink />
+      <PencilFilters />
       <Backdrop />
       <Spine />
       {/*

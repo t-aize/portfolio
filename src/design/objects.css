@@ -109,6 +109,164 @@
   user-select: none;
 }
 
+/* ── Drawings that come alive ─────────────────────────────────────────────────────────────
+ * A drawing trembles while it is alive, as in a cartoon made by hand: three slightly different
+ * versions of it, one after the other (`components/pencil-filters.tsx`).
+ */
+@keyframes boil {
+  0% {
+    filter: url('#boil-1');
+  }
+
+  34% {
+    filter: url('#boil-2');
+  }
+
+  67% {
+    filter: url('#boil-3');
+  }
+}
+
+[data-motion='on'] [data-alive] .boils {
+  animation: boil calc(var(--beat) * 0.75) step-end infinite;
+}
+
+/* A sketch is drawn when its row arrives, one line after the other. */
+@keyframes sketch-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* What leaves by a side of its sheet fades there, rather than being cut. */
+.sketch-passing {
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+[data-revealed='in'] .sketch [pathLength] {
+  animation: sketch-draw var(--dur-ma) var(--ease-ha) backwards;
+  animation-delay: calc(var(--reveal-order, 0) * var(--dur-tick));
+}
+
+/* ── Links and icons under the pointer ────────────────────────────────────────────────────
+ * The straight line under a link gives way to one drawn in pencil. For short links only: the
+ * line is one stroke, and cannot follow a text that wraps.
+ */
+@keyframes pencil-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.pencil-link {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: -0.1em;
+    inset-block-end: -0.24em;
+    block-size: 0.38em;
+    pointer-events: none;
+    background-color: var(--signal);
+    mask: url('./pencil-line.svg') 0 0 / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--dur-ha) var(--ease-jo);
+  }
+
+  &:is(:focus-visible, [data-written]) {
+    text-decoration-color: transparent;
+  }
+
+  &:is(:focus-visible, [data-written])::after {
+    clip-path: inset(0);
+  }
+
+  /* Written as soon as it is there: the title of the record that has just been chosen. */
+  &[data-written]::after {
+    animation: pencil-write var(--dur-ha) var(--ease-ha) backwards;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: transparent;
+    }
+
+    &:hover::after {
+      clip-path: inset(0);
+    }
+  }
+}
+
+/* The arrow of an outbound link leaves by its corner and comes back by the opposite one. */
+@keyframes arrow-out {
+  45% {
+    opacity: 0;
+    translate: 0.35em -0.35em;
+  }
+
+  46% {
+    opacity: 0;
+    translate: -0.35em 0.35em;
+  }
+}
+
+/* The arrow of a download falls into its tray, which gives a little under it. */
+@keyframes arrow-fall {
+  40% {
+    opacity: 0;
+    translate: 0 5px;
+  }
+
+  41% {
+    opacity: 0;
+    translate: 0 -9px;
+  }
+
+  80% {
+    opacity: 1;
+    translate: 0 1.5px;
+  }
+}
+
+@keyframes tray-give {
+  70% {
+    translate: 0;
+  }
+
+  82% {
+    translate: 0 1.75px;
+  }
+}
+
+@media (hover: hover) {
+  [data-motion='on'] a:hover > .arrow-out {
+    animation: arrow-out var(--dur-ha) var(--ease-kyu);
+  }
+
+  [data-motion='on'] a:hover > .arrow-fall {
+    & path {
+      animation: arrow-fall var(--dur-jo) var(--ease-kyu);
+    }
+
+    & path:nth-child(2) {
+      animation-name: tray-give;
+    }
+  }
+}
+
 /* ── The record ───────────────────────────────────────────────────────────────────────────
  * One flat disc in the strong colour of the side: vermilion by day, like the sun on the paper,
  * amber by night, like a lamp. The light on it does not turn with it: it is a separate layer,
@@ -173,6 +331,33 @@
 
   &:active {
     cursor: grabbing;
+  }
+}
+
+/* Lifted by the hand, the arm leaves a shadow further away. */
+.record-arm {
+  pointer-events: none;
+  transition: filter var(--dur-kyu) var(--ease-kyu);
+
+  &[data-held] {
+    filter: drop-shadow(-10px 16px 7px rgb(0 0 0 / 32%));
+  }
+}
+
+/* Wider than the arm, and wider still for a finger, which takes it sideways. */
+.record-arm-grip {
+  stroke-width: 70;
+  pointer-events: stroke;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+
+  [data-held] & {
+    cursor: grabbing;
+  }
+
+  @media (pointer: coarse) {
+    stroke-width: 120;
   }
 }
 

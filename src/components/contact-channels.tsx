@@ -17,11 +17,12 @@
  * The CV is not a way to write to Tom, but it is what a visitor who came for a hire looks for
  * next to the address, so it is the fourth row.
  */
-import { FileText, Mail } from 'lucide-react'
+import { FileText, Mail, MailOpen } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 
 import { site } from '#/content/site'
 import { CvPreview } from '#/features/cv/cv-preview'
+import { PaperPlane, usePaperPlane } from '#/features/paper-plane/paper-plane'
 import { useTranslation } from '#/hooks/use-locale'
 
 import { CopyButton } from './copy-button'
@@ -33,49 +34,77 @@ export function profileHandle(url: string): string {
   return new URL(url).pathname.replaceAll(/^\/|\/$/gu, '')
 }
 
-const LINK = 'text-link [overflow-wrap:anywhere]'
+const LINK = 'text-link pencil-link [overflow-wrap:anywhere]'
 
 /** The marks are sized with the small print they sit next to, not with the large link. */
 const ICON = 'size-5 shrink-0'
 
 export function ContactChannels() {
   const { t } = useTranslation()
+  const plane = usePaperPlane()
 
   return (
-    <ul className="border-rule border-b">
-      <Channel icon={Mail} name={t.contact.channels.email}>
-        <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href={`mailto:${site.email}`} className={LINK}>
-            {site.email}
-          </a>
-          <CopyButton
-            text={site.email}
-            label={t.contact.copyLabel}
-            copy={t.contact.copy}
-            copied={t.contact.copied}
-          />
-        </span>
-      </Channel>
-      <Channel icon={LinkedInIcon} name={t.contact.channels.linkedin}>
-        <ExternalLink href={site.links.linkedin} className={LINK} me>
-          {profileHandle(site.links.linkedin)}
-        </ExternalLink>
-      </Channel>
-      <Channel icon={GitHubIcon} name={t.contact.channels.github}>
-        <ExternalLink href={site.links.github} className={LINK} me>
-          {site.handle}
-        </ExternalLink>
-      </Channel>
-      <Channel icon={FileText} name={t.contact.channels.cv}>
-        <CvPreview className={LINK} />
-      </Channel>
-    </ul>
+    <div className="relative">
+      <PaperPlane plane={plane} />
+      <ul className="border-rule border-b">
+        <Channel icon={Envelope} name={t.contact.channels.email}>
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href={`mailto:${site.email}`} className={LINK}>
+              {site.email}
+            </a>
+            <CopyButton
+              text={site.email}
+              label={t.contact.copyLabel}
+              copy={t.contact.copy}
+              copied={t.contact.copied}
+              onCopied={() => {
+                plane.fly()
+              }}
+            />
+          </span>
+        </Channel>
+        <Channel icon={LinkedInIcon} name={t.contact.channels.linkedin}>
+          <ExternalLink href={site.links.linkedin} className={LINK} me>
+            {profileHandle(site.links.linkedin)}
+          </ExternalLink>
+        </Channel>
+        <Channel icon={GitHubIcon} name={t.contact.channels.github}>
+          <ExternalLink href={site.links.github} className={LINK} me>
+            {site.handle}
+          </ExternalLink>
+        </Channel>
+        <Channel icon={FileText} name={t.contact.channels.cv}>
+          <CvPreview className={LINK} />
+        </Channel>
+      </ul>
+    </div>
   )
+}
+
+/** The envelope opens while its row is pointed at. */
+function Envelope({ className = '', strokeWidth = 1.5 }: IconProps) {
+  return (
+    <span className="grid *:col-start-1 *:row-start-1">
+      <Mail
+        className={`${className} group-focus-within:opacity-0 group-hover:opacity-0`}
+        strokeWidth={strokeWidth}
+      />
+      <MailOpen
+        className={`${className} ease-jo -translate-y-px opacity-0 transition-transform duration-(--dur-kyu) group-focus-within:-translate-y-[3px] group-focus-within:opacity-100 group-hover:-translate-y-[3px] group-hover:opacity-100`}
+        strokeWidth={strokeWidth}
+      />
+    </span>
+  )
+}
+
+interface IconProps {
+  readonly className?: string
+  readonly strokeWidth?: number
 }
 
 interface ChannelProps {
   /** From Lucide, or one of the two logos of `icons.tsx`. */
-  readonly icon: ComponentType<{ className?: string; strokeWidth?: number }>
+  readonly icon: ComponentType<IconProps>
   readonly name: string
   readonly children: ReactNode
 }
@@ -96,7 +125,9 @@ function Channel({ icon: Icon, name, children }: ChannelProps) {
         className="bg-surface ease-jo absolute -inset-x-4 inset-y-0 -z-10 origin-left scale-x-0 transition-transform duration-(--dur-ha) group-focus-within:scale-x-100 group-hover:scale-x-100"
       />
       <span className="small-print text-ink-soft group-hover:text-accent flex items-center gap-3 transition-colors duration-(--dur-kyu)">
-        <Icon className={ICON} strokeWidth={1.5} />
+        <span className="ease-jo transition-transform duration-(--dur-kyu) group-focus-within:-translate-y-0.5 group-hover:-translate-y-0.5">
+          <Icon className={ICON} strokeWidth={1.5} />
+        </span>
         {name}
       </span>
       <span className="text-xl font-[450] tracking-[-0.01em] sm:text-2xl lg:text-3xl">
