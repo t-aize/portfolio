@@ -63,6 +63,11 @@ describe('social images', () => {
     expect(await pngSize(socialImagePath('en'))).toEqual(size)
   })
 
+  test('they are light enough for the apps that drop a heavy preview', () => {
+    expect(file(socialImagePath('fr')).size).toBeLessThan(300_000)
+    expect(file(socialImagePath('en')).size).toBeLessThan(300_000)
+  })
+
   test('its address carries the number of the drawing, so that a new one is fetched', () => {
     const { meta } = seo({ locale: 'fr', path: '/', title: 'Tom B.', description: '' })
     const content = `${site.url}/og/fr.png?v=${SOCIAL_IMAGE.version}`

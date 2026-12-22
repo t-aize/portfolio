@@ -26,6 +26,7 @@ import {
   INNER,
   OUTER,
   PIVOT,
+  takesFinger,
   turnBetween,
 } from '#/features/cover/geometry'
 import { fingerprints, firstBreak } from '#/features/figures/fingerprint'
@@ -117,6 +118,12 @@ describe('the record of the cover', () => {
     expect(turnBetween(170, -170)).toBe(20)
     expect(turnBetween(-170, 170)).toBe(-20)
     expect(turnBetween(10, 40)).toBe(30)
+  })
+
+  test('a finger has the whole disc at once, and a cut one after a short press', () => {
+    expect(takesFinger(true, 0)).toBe(true)
+    expect(takesFinger(false, 40)).toBe(false)
+    expect(takesFinger(false, 200)).toBe(true)
   })
 })
 

@@ -28,17 +28,29 @@
   }
 
   /*
-   * The paper colour is set on <body>, not on <html>. With <html> left transparent, the
-   * browser paints the body's background on the whole canvas, under everything, so the living
-   * background (features/backdrop, `z-index: -1`) still sits above it.
+   * The ground is set on <body>, not on <html>. With <html> left transparent, the browser paints
+   * the body's background on the whole canvas, under everything, so the living background
+   * (features/backdrop, `z-index: -1`) still sits above it.
    *
-   * It has to be the body: Safari on iOS 26 no longer reads `<meta name="theme-color">` and
-   * tints its top and bottom bars with the body's background colour instead. A transparent
-   * body there means white bars, which on side B flashed against the dark page each time the
-   * bars slid in or out during a scroll.
+   * It matters most on a phone. The bars of Safari (iOS 26) float over the page: the text goes
+   * on under them, but what is `position: fixed` may stop at their edge. There, only the body's
+   * background is left behind the text. So the ground is the colour the living background ends
+   * on, and nothing shows where one stops and the other starts. The same browser no longer
+   * reads `<meta name="theme-color">`: it tints its bars with this colour too.
    */
   body {
-    background-color: var(--paper);
+    background-color: var(--ground);
+
+    /* The band of the spine, which is fixed as well: drawn here once more, under the bars. */
+    @media screen {
+      background-image: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--obi) 55%, transparent) calc(var(--spine) - 1px),
+        var(--rule) calc(var(--spine) - 1px) var(--spine),
+        transparent var(--spine)
+      );
+    }
+
     min-height: 100dvh;
     font-size: 1.125rem;
     line-height: 1.6;
@@ -143,6 +155,11 @@
  * The living background, before (or without) its shader: two soft pools of the wash colours on
  * the paper. This is what reduced-motion visitors, no-JavaScript visitors and browsers without
  * WebGL keep; the canvas fades in above it once the first frame is drawn.
+ *
+ * On a phone both layers end on the ground, at the top and at the bottom (`--melt`): see the
+ * note on <body> above. It has no `background-color` on purpose. Safari takes the one of a fixed
+ * element that touches the edge of the screen and paints it, flat, behind its bars: with the
+ * paper there, the page seemed to stop at a pale strip.
  */
 .backdrop {
   position: fixed;
@@ -156,9 +173,12 @@
    */
   block-size: 100lvh;
   z-index: -1;
-  background:
+  background-image:
+    linear-gradient(var(--ground), transparent var(--melt)),
+    linear-gradient(to top, var(--ground), transparent var(--melt)),
     radial-gradient(120% 80% at 85% 0%, var(--wash-a), transparent 62%),
-    radial-gradient(110% 70% at 5% 100%, var(--wash-b), transparent 66%), var(--paper);
+    radial-gradient(110% 70% at 5% 100%, var(--wash-b), transparent 66%),
+    linear-gradient(var(--paper), var(--paper));
 }
 
 .backdrop canvas {

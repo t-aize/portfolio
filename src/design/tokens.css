@@ -18,6 +18,9 @@
  * --wash-a and --wash-b are the two tints the living background (features/backdrop) moves
  * between, on top of --paper. They are kept light enough for body text to stay AA on any of
  * them: tests/design/contrast.test.ts checks every pair.
+ *
+ * --ground is the wash at rest, one flat colour. The page stands on it: the living background
+ * melts into it along the top and the bottom of a phone, and the bars of the browser take it.
  */
 :root {
   --paper: #f5ecdc;
@@ -31,6 +34,7 @@
   --wash-a: #f5d9ad;
   --wash-b: #f2cbb2;
   --wash-glow: #fff8e8;
+  --ground: #f4e0c5;
 
   /*
    * The spine is a band of paper wrapped around the sleeve. It used to be vermilion and it
@@ -58,6 +62,7 @@
   --wash-a: #2b1838;
   --wash-b: #47202f;
   --wash-glow: #6a3a22;
+  --ground: #221526;
 
   --obi: #241c2a;
 
@@ -95,6 +100,16 @@
   --safe-left: env(safe-area-inset-left, 0px);
 
   --spine: calc(2.5rem + var(--safe-left));
+
+  /*
+   * How far from the top and the bottom of the screen the living background starts, in pixels
+   * because its shader reads it. Only where the bars of the browser float over the page.
+   */
+  --melt: 0px;
+
+  @media (hover: none) and (pointer: coarse) {
+    --melt: 120px;
+  }
 
   @media (min-width: 64rem) {
     --spine: calc(3.25rem + var(--safe-left));

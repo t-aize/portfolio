@@ -90,7 +90,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
         {/*
           Sets the side of the record and the motion preference before the first paint. It
-          also writes the one `theme-color` tag, which takes the paper of the side shown
+          also writes the one `theme-color` tag, which takes the ground of the side shown
           (`paintBars` in boot-script.ts): a tag rendered here could only follow the system
           preference, and React reorders and restores the tags it renders.
         */}

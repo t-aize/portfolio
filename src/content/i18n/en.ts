@@ -43,7 +43,7 @@ export const en: Dictionary = {
     ],
     catalogueHeading: 'Catalogue',
     otherProjects: 'Other projects',
-    catalogueIntro: 'What I am working on, then what I have put away.',
+    catalogueIntro: 'What I am working on, and what I have finished.',
     record: {
       playing: 'On the record',
       hint: 'Spin the record. Every groove is a project, the label turns it over.',
@@ -62,7 +62,7 @@ export const en: Dictionary = {
       archived: 'Archived',
     },
     viewRepository: 'View the repository on GitHub',
-    privateRepository: 'Private repository, no link for now.',
+    privateRepository: 'Private repository',
     previous: 'Previous track',
     next: 'Next track',
     trackNavigation: 'Other tracks',

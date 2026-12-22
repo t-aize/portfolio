@@ -49,6 +49,7 @@ export function Record() {
   const { locale, t } = useTranslation()
   const navigate = useNavigate()
   const frame = useRef<HTMLDivElement>(null)
+  const disc = useRef<HTMLDivElement>(null)
   const [playing, setPlaying] = useState(0)
   const project = projects[playing]
 
@@ -60,8 +61,9 @@ export function Record() {
     return bandAt((Math.hypot(x, y) / box.width) * VIEW, COUNT)
   }
 
-  const { rotate, handlers, setReading } = useSpin({
+  const { rotate, whole, handlers, setReading } = useSpin({
     frame,
+    disc,
     onPress: (event) => {
       const band = bandUnder(event)
       if (band === 'label') {
@@ -88,7 +90,9 @@ export function Record() {
       <div ref={frame} aria-hidden="true" className="record">
         <div className="record-shadow" />
         <motion.div
+          ref={disc}
           className="record-disc"
+          data-whole={whole ? '' : undefined}
           style={{ rotate }}
           {...handlers}
           onPointerMove={(event) => {

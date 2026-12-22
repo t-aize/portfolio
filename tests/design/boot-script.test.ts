@@ -6,11 +6,13 @@ import {
   CONSOLE_CREDITS,
   SCROLLED_STORAGE_KEY,
   SIDE_CHANGE_EVENT,
-  SIDE_PAPER,
+  SIDE_GROUND,
   SIDE_STORAGE_KEY,
 } from '#/design/boot-script'
 
 import { declarations, readTokens } from '../helpers/tokens'
+
+const BASE_CSS = new URL('../../src/design/base.css', import.meta.url)
 
 const root = document.documentElement
 const realMatchMedia = globalThis.matchMedia
@@ -118,21 +120,30 @@ describe('boot script', () => {
     boot()
     expect(bars()).toHaveLength(1)
     expect(bars()[0]?.getAttribute('media')).toBeNull()
-    expect(bars()[0]?.getAttribute('content')).toBe(SIDE_PAPER.b)
+    expect(bars()[0]?.getAttribute('content')).toBe(SIDE_GROUND.b)
 
     // The record is flipped with the button: the bars turn with it.
     root.dataset['side'] = 'a'
     document.dispatchEvent(new Event(SIDE_CHANGE_EVENT))
-    expect(bars()[0]?.getAttribute('content')).toBe(SIDE_PAPER.a)
+    expect(bars()[0]?.getAttribute('content')).toBe(SIDE_GROUND.a)
     document.head.innerHTML = ''
   })
 
   test.each([
     ['a', ':root'],
     ['b', ":root[data-side='b']"],
-  ] as const)('the paper of side %s matches --paper in tokens.css', async (side, selector) => {
+  ] as const)('the ground of side %s matches --ground in tokens.css', async (side, selector) => {
     const tokens = declarations(await readTokens(), selector)
-    expect(tokens['--paper']).toBe(SIDE_PAPER[side])
+    expect(tokens['--ground']).toBe(SIDE_GROUND[side])
+  })
+
+  test('the page stands on the ground, and nothing fixed gives the bars another colour', async () => {
+    const css = await Bun.file(BASE_CSS).text()
+    expect(css).toMatch(/\n {2}body \{\s+background-color: var\(--ground\);/u)
+    // Safari paints the `background-color` of a fixed layer behind its bars, over the ground.
+    const backdrop = css.slice(css.indexOf('\n.backdrop {'), css.indexOf('\n.backdrop canvas'))
+    expect(backdrop).toContain('position: fixed')
+    expect(backdrop).not.toMatch(/background(?:-color)?:/u)
   })
 
   test('reduced motion: no arrival at all', () => {

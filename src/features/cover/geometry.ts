@@ -93,3 +93,11 @@ export function grooves(index: number, count: number): Groove[] {
 export function circle(radius: number): string {
   return `M${CENTRE - radius} ${CENTRE} a${radius} ${radius} 0 1 1 ${radius * 2} 0 a${radius} ${radius} 0 1 1 ${-radius * 2} 0`
 }
+
+/** Held this long before it moves, a finger wants the disc and not the page. */
+const PRESS_MS = 120
+
+/** Whether a finger that moves on the disc turns it, rather than scrolling the page. */
+export function takesFinger(whole: boolean, pressedFor: number): boolean {
+  return whole || pressedFor >= PRESS_MS
+}

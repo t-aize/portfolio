@@ -7,7 +7,7 @@
  *
  * What keeps it smooth on a mid-range phone:
  * - the expensive shader draws into a small texture, a ninth of the CSS pixels (`fieldSize`), and
- *   the one that covers the screen only mixes four colours;
+ *   the one that covers the screen only mixes five colours;
  * - the loop does no allocation in WebGL and no layout: it reads three numbers;
  * - it stops entirely while the tab is hidden.
  *
@@ -28,6 +28,7 @@ const PALETTE = [
   ['u_wash_a', '--wash-a'],
   ['u_wash_b', '--wash-b'],
   ['u_glow', '--wash-glow'],
+  ['u_ground', '--ground'],
 ] as const
 
 /** The glow covers half of its distance to the pointer in this time. */
@@ -92,6 +93,7 @@ function createScene(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement): Sce
   const inPaper = {
     resolution: gl.getUniformLocation(paper, 'u_resolution'),
     scale: gl.getUniformLocation(paper, 'u_scale'),
+    melt: gl.getUniformLocation(paper, 'u_melt'),
     pointer: gl.getUniformLocation(paper, 'u_pointer'),
     scroll: gl.getUniformLocation(paper, 'u_scroll'),
   }
@@ -102,7 +104,7 @@ function createScene(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement): Sce
   const size = { width: 0, height: 0 }
 
   return {
-    /** Reads the palette of the current side from the document. */
+    /** Reads the palette of the current side, and where the wash ends, from the document. */
     recolour: () => {
       const styles = getComputedStyle(document.documentElement)
       gl.useProgram(paper)
@@ -110,6 +112,7 @@ function createScene(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement): Sce
         const rgb = parseHex(styles.getPropertyValue(property))
         if (rgb !== undefined) gl.uniform3f(location, rgb[0], rgb[1], rgb[2])
       }
+      gl.uniform1f(inPaper.melt, Number.parseFloat(styles.getPropertyValue('--melt')) || 0)
     },
 
     resize: () => {

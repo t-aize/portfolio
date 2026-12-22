@@ -6,7 +6,7 @@
  * translation (hreflang, both directions, plus `x-default`), and social tags that match.
  *
  * The social image is one static picture per language, drawn by `scripts/icons.ts`: the
- * name, the signature and the small print of the footer. Every page of a language shares it.
+ * cover of the site in small. Every page of a language shares it.
  */
 import { absoluteUrl, alternatesFor } from '#/content/pages'
 import { site } from '#/content/site'
@@ -18,7 +18,7 @@ import { type Locale, localizePath, otherLocale } from './locale'
  * Discord and the others keep an image for as long as its address stays the same, so the
  * number is part of the address: raise it whenever the drawing changes.
  */
-export const SOCIAL_IMAGE = { width: 1200, height: 630, version: 2 } as const
+export const SOCIAL_IMAGE = { width: 1200, height: 630, version: 3 } as const
 
 /** Public path of the social image of a language. */
 export function socialImagePath(locale: Locale): string {

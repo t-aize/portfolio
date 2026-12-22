@@ -10,13 +10,13 @@ import type { Project } from '../schema'
  *
  * Dates: first internship in June and July 2026 (first version on Next.js, tRPC, Drizzle and
  * SQLite), second from 16 November to 18 December 2026 (the rebuild, version 1.0.0 on
- * 21 November 2026).
+ * 21 November 2026). The project ended with that internship and is archived since.
  */
 export const odm: Project = {
   slug: 'odm',
   title: 'ODM',
   year: 2026,
-  status: 'in-progress',
+  status: 'archived',
   stack: ['React', 'NestJS', 'oRPC', 'TimescaleDB', 'Redis', 'Docker'],
   summary: {
     fr: 'La supervision de plus de 600 équipements réseau d’un site Alstom, refaite sur deux stages.',
@@ -34,7 +34,7 @@ export const odm: Project = {
       },
       {
         heading: 'Second stage',
-        text: 'Second stage, de novembre à décembre 2026 : j’ai repris le projet et refait toute l’infrastructure. Une interface en React avec TanStack, une API NestJS avec oRPC et Better Auth, un service à part qui envoie les pings avec fping et BullMQ, PostgreSQL et TimescaleDB pour l’historique, Redis entre les deux. Le tout s’installe en une commande avec Docker Compose, derrière Caddy.',
+        text: 'Second stage, de novembre à décembre 2026 : j’ai repris le projet et refait toute l’infrastructure. Une interface en React avec TanStack, une API NestJS avec oRPC et Better Auth, un service à part qui envoie les pings avec fping et BullMQ, PostgreSQL et TimescaleDB pour l’historique, Redis entre les deux. Le tout s’installe en une commande avec Docker Compose, derrière Caddy. Le projet s’est achevé avec ce stage : il est terminé, et archivé.',
       },
       {
         heading: 'Ce que j’en retiens',
@@ -52,7 +52,7 @@ export const odm: Project = {
       },
       {
         heading: 'Second internship',
-        text: 'Second internship, from November to December 2026: I took the project back and rebuilt the whole infrastructure. A React interface with TanStack, a NestJS API with oRPC and Better Auth, a separate service that sends the pings with fping and BullMQ, PostgreSQL and TimescaleDB for the history, Redis in between. It all installs with one command, with Docker Compose, behind Caddy.',
+        text: 'Second internship, from November to December 2026: I took the project back and rebuilt the whole infrastructure. A React interface with TanStack, a NestJS API with oRPC and Better Auth, a separate service that sends the pings with fping and BullMQ, PostgreSQL and TimescaleDB for the history, Redis in between. It all installs with one command, with Docker Compose, behind Caddy. The project ended with this internship: it is finished, and archived.',
       },
       {
         heading: 'What I take from it',

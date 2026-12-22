@@ -17,9 +17,14 @@
  * - `og/fr.png` and `og/en.png`: the 1200 by 630 image shown when a page is shared. After
  *   changing it, raise `SOCIAL_IMAGE.version` in `src/lib/seo.ts`.
  *
- * The mark: the site seen as a record. A sleeve the colour of the paper, the vermilion spine
- * that runs down the left edge of every page, and the disc. Three flat shapes, so that it
- * still reads at 16 pixels.
+ * The mark is the record of the cover: the disc, vermilion by day and amber by night, the light
+ * on its grooves and its label. A few flat shapes, so that it still reads at 16 pixels. The pale
+ * band of the track that plays is left out: at that size it turns a record into a target. The
+ * larger icons lay the disc on the page, with the arm.
+ *
+ * The social image is the cover in small: the spine, the name underlined in pencil, and the
+ * whole record (`record-svg.ts`), with the projects of the catalogue engraved on it. Run the
+ * script again after changing the catalogue.
  *
  * Rasterising is done by `@resvg/resvg-js` (a development dependency: a Rust SVG renderer
  * with prebuilt binaries and no install script). It does not read WOFF2, so the three
@@ -35,7 +40,10 @@ import subsetFont from 'subset-font'
 
 import { fr } from '../src/content/i18n/fr.ts'
 import { japanese } from '../src/content/japanese.ts'
+import { projects, trackNumber } from '../src/content/projects/index.ts'
 import { site } from '../src/content/site.ts'
+import { underlinePath } from '../src/features/annotations/rough.ts'
+import { armSvg, DISC_RADIUS, discSvg, lightSvg, type VinylColours } from './record-svg.ts'
 
 const root = path.resolve(import.meta.dir, '..')
 const publicDirectory = path.join(root, 'public')
@@ -43,117 +51,153 @@ const publicDirectory = path.join(root, 'public')
 // ── Colours ────────────────────────────────────────────────────────────────────────────────
 
 /** The colours of one side of the site, as the mark and the images use them. */
-interface Palette {
+interface Palette extends VinylColours {
   readonly paper: string
-  readonly surface: string
-  readonly ink: string
+  readonly ground: string
+  readonly inkPage: string
   readonly inkSoft: string
   readonly rule: string
+  readonly accent: string
+  readonly signal: string
   readonly washA: string
   readonly washB: string
+  readonly obi: string
 }
 
 /**
- * Reads a side's colours from the tokens. Each custom property is declared twice in
- * `tokens.css`, first for side A and then for side B: `occurrence` picks which.
+ * Reads a side's colours from the stylesheets. Each custom property is declared twice, first
+ * for side A and then for side B: `occurrence` picks which.
  */
-function paletteFrom(tokens: string, occurrence: 0 | 1): Palette {
+function paletteFrom(css: string, occurrence: 0 | 1): Palette {
   const read = (name: string): string => {
-    const matches = [...tokens.matchAll(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'gu'))]
+    const matches = [...css.matchAll(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'gu'))]
     const value = matches[occurrence]?.[1]
-    if (value === undefined) throw new Error(`tokens.css: --${name} not found`)
+    if (value === undefined) throw new Error(`--${name} not found in the stylesheets`)
     return value
   }
   return {
     paper: read('paper'),
-    surface: read('surface'),
-    ink: read('ink'),
+    ground: read('ground'),
+    inkPage: read('ink'),
     inkSoft: read('ink-soft'),
     rule: read('rule'),
+    accent: read('accent'),
+    signal: read('signal'),
     washA: read('wash-a'),
     washB: read('wash-b'),
+    obi: read('obi'),
+    vinyl: read('vinyl'),
+    deep: read('vinyl-deep'),
+    ink: read('vinyl-ink'),
+    light: read('vinyl-light'),
+    label: read('label'),
+    labelInk: read('label-ink'),
   }
 }
 
-const tokens = await Bun.file(path.join(root, 'src/design/tokens.css')).text()
-const light = paletteFrom(tokens, 0)
-const dark = paletteFrom(tokens, 1)
-
-/** The ink of the printed matter (the first tint of the records), and its side B match. */
-const VERMILION = '#ad3a21'
-const AMBER = '#ffb35a'
-
-interface MarkColours {
-  readonly sleeve: string
-  readonly spine: string
-  readonly disc: string
-}
-
-/**
- * The colours of the mark on each side. On side B the disc takes the night paper of the site,
- * and the sleeve a lighter shade of it, so that the square still stands out on a dark tab bar.
- */
-const MARK_LIGHT: MarkColours = { sleeve: light.paper, spine: VERMILION, disc: light.ink }
-const MARK_DARK: MarkColours = { sleeve: '#3a2f42', spine: AMBER, disc: dark.paper }
+const stylesheets = await Promise.all(
+  ['tokens.css', 'objects.css'].map((name) => Bun.file(path.join(root, 'src/design', name)).text()),
+)
+const light = paletteFrom(stylesheets.join('\n'), 0)
+const dark = paletteFrom(stylesheets.join('\n'), 1)
 
 // ── The mark ───────────────────────────────────────────────────────────────────────────────
 
-interface MarkOptions {
-  /** Corner radius of the sleeve, on a 32 unit grid. 0 for the shapes a system crops itself. */
-  readonly radius: number
-  /** Share of the canvas the drawing takes: 1, or less to stay inside a maskable safe zone. */
-  readonly scale: number
-  /** Whether to draw the groove, which only clutters the smallest sizes. */
-  readonly groove: boolean
+/** The parts of the mark. Colours come from classes or attributes. */
+type Part = 'vinyl' | 'deep' | 'light' | 'label' | 'labelInk'
+const PARTS: readonly Part[] = ['vinyl', 'deep', 'light', 'label', 'labelInk']
+
+/** Where the light of the mark stops, just inside its rim. */
+const GLEAM_RADIUS = 14.6
+
+/** A point of that circle, on the 32 unit grid. */
+function onRim(degrees: number): string {
+  const angle = (degrees * Math.PI) / 180
+  const x = 16 + Math.cos(angle) * GLEAM_RADIUS
+  const y = 16 + Math.sin(angle) * GLEAM_RADIUS
+  return `${x.toFixed(2)} ${y.toFixed(2)}`
 }
 
-/** The three shapes of the mark, on a 32 unit grid. Colours come from classes or attributes. */
-function markShapes({ radius, groove }: MarkOptions, colours: MarkColours | undefined): string {
-  const fill = (name: 'sleeve' | 'spine' | 'disc') =>
-    colours === undefined ? `class="${name}"` : `fill="${colours[name]}"`
-  const stroke = colours === undefined ? 'class="groove"' : `stroke="${colours.sleeve}"`
+/** A slice of the disc, from its middle to its rim: the light on the grooves. */
+function gleam(from: number, to: number): string {
+  return `M16 16L${onRim(from)}A${GLEAM_RADIUS} ${GLEAM_RADIUS} 0 0 1 ${onRim(to)}Z`
+}
+
+/**
+ * The mark, on a 32 unit grid that it fills. `fine` adds the grooves, which only clutter the
+ * smallest size.
+ */
+function markShapes(fine: boolean, colours: VinylColours | undefined): string {
+  const paint = (name: Part, property: 'fill' | 'stroke') =>
+    colours === undefined
+      ? `class="${property === 'fill' ? name : `${name}-line`}"`
+      : `${property}="${colours[name]}"`
+  const ring = (radius: number, width: number) =>
+    `<circle cx="16" cy="16" r="${radius}" fill="none" stroke-width="${width}" ${paint('deep', 'stroke')}/>`
 
   return [
-    `<clipPath id="sleeve"><rect width="32" height="32" rx="${radius}"/></clipPath>`,
-    `<g clip-path="url(#sleeve)">`,
-    `<rect width="32" height="32" ${fill('sleeve')}/>`,
-    `<rect width="7" height="32" ${fill('spine')}/>`,
-    `<circle cx="20.5" cy="16" r="8.5" ${fill('disc')}/>`,
-    groove
-      ? `<circle cx="20.5" cy="16" r="5.9" fill="none" ${stroke} stroke-width="0.5" opacity="0.3"/>`
-      : '',
-    `<circle cx="20.5" cy="16" r="3.2" ${fill('spine')}/>`,
-    `<circle cx="20.5" cy="16" r="0.9" ${fill('sleeve')}/>`,
-    `</g>`,
+    `<circle cx="16" cy="16" r="15.5" ${paint('vinyl', 'fill')}/>`,
+    `<path d="${gleam(-68, -32)}${gleam(112, 148)}" opacity="0.34" ${paint('light', 'fill')}/>`,
+    fine ? [ring(15.05, 0.9), ring(12.6, 0.45), ring(10.4, 0.45), ring(8.2, 0.45)].join('') : '',
+    `<circle cx="16" cy="16" r="${fine ? 5.8 : 6}" ${paint('label', 'fill')}/>`,
+    `<circle cx="16" cy="16" r="${fine ? 1.3 : 1.6}" ${paint('labelInk', 'fill')}/>`,
   ].join('')
 }
 
 /** The style rules that colour the shapes of the mark. */
-function markRules(colours: MarkColours): string {
-  return `.sleeve{fill:${colours.sleeve}}.spine{fill:${colours.spine}}.disc{fill:${colours.disc}}.groove{stroke:${colours.sleeve}}`
+function markRules(colours: VinylColours): string {
+  return PARTS.map(
+    (name) => `.${name}{fill:${colours[name]}}.${name}-line{stroke:${colours[name]}}`,
+  ).join('')
 }
 
 /** The favicon: one file for both preferences, switched by a media query inside the SVG. */
 function faviconSvg(): string {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">`,
-    `<!-- The site as a record: its sleeve, its spine on the left edge, its disc. Written by scripts/icons.ts. -->`,
-    `<style>${markRules(MARK_LIGHT)}@media (prefers-color-scheme:dark){${markRules(MARK_DARK)}}</style>`,
-    markShapes({ radius: 7, scale: 1, groove: true }, undefined),
+    `<!-- The record of the cover, vermilion by day and amber by night. Written by scripts/icons.ts. -->`,
+    `<style>${markRules(light)}@media (prefers-color-scheme:dark){${markRules(dark)}}</style>`,
+    markShapes(true, undefined),
     `</svg>`,
     '',
   ].join('\n')
 }
 
-/** The mark as a square image of side A, for the formats that cannot follow a preference. */
-function markSvg(size: number, options: MarkOptions): string {
-  const offset = (32 * (1 - options.scale)) / 2
+/** The mark alone, on nothing, for the small sizes. */
+function markSvg(size: number): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">${markShapes(size > 16, light)}</svg>`
+}
+
+interface TileOptions {
+  /** Corner radius, on a 32 unit grid. 0 for the shapes a system crops itself. */
+  readonly radius: number
+  /** Share of the tile the record takes. */
+  readonly scale: number
+}
+
+/** An icon for a home screen: the record and its arm, on the ground of the page. */
+function tileSvg(size: number, { radius, scale }: TileOptions): string {
+  // The disc is set a little low and to the left, to leave the arm its corner.
+  const offset = 16 * (1 - scale)
+  const x = offset - 0.9 * scale
+  const y = offset + 0.7 * scale
+  // The arm is drawn in the units of the record of the cover: its disc lands on the mark.
+  const unit = 15.5 / DISC_RADIUS
+  const arm = armSvg({
+    ink: light.inkPage,
+    base: light.obi,
+    signal: light.signal,
+    count: 6,
+    weight: 1.9,
+  })
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">`,
-    options.scale < 1 ? `<rect width="32" height="32" fill="${MARK_LIGHT.sleeve}"/>` : '',
-    `<g transform="translate(${offset} ${offset}) scale(${options.scale})">`,
-    markShapes(options, MARK_LIGHT),
-    `</g></svg>`,
+    `<defs><radialGradient id="a" cx="0.9" cy="0" r="1"><stop offset="0" stop-color="${light.washA}"/><stop offset="1" stop-color="${light.washA}" stop-opacity="0"/></radialGradient></defs>`,
+    `<rect width="32" height="32" rx="${radius}" fill="${light.paper}"/>`,
+    `<rect width="32" height="32" rx="${radius}" fill="url(#a)"/>`,
+    `<g transform="translate(${x} ${y}) scale(${scale})">${markShapes(true, light)}`,
+    `<g transform="translate(16 16) scale(${unit}) translate(-500 -500)">${arm}</g></g>`,
+    `</svg>`,
   ].join('')
 }
 
@@ -185,10 +229,18 @@ interface LoadedFont {
   readonly family: string
 }
 
-/** Converts a WOFF2 file to OpenType, keeping `text`, and writes it where resvg can read it. */
-async function loadFont(source: string, text: string, directory: string): Promise<LoadedFont> {
+/** Converts a WOFF2 file to OpenType, keeping `text` (at one weight, if it has several), and writes it where resvg can read it. */
+async function loadFont(
+  source: string,
+  text: string,
+  directory: string,
+  weight?: number,
+): Promise<LoadedFont> {
   const bytes = Buffer.from(await Bun.file(path.join(root, source)).arrayBuffer())
-  const sfnt = await subsetFont(bytes, text, { targetFormat: 'sfnt' })
+  const sfnt = await subsetFont(bytes, text, {
+    targetFormat: 'sfnt',
+    ...(weight === undefined ? {} : { variationAxes: { wght: weight } }),
+  })
   const file = path.join(directory, `${path.basename(source, '.woff2')}.otf`)
   await Bun.write(file, sfnt)
   return { file, family: familyName(sfnt) }
@@ -197,6 +249,14 @@ async function loadFont(source: string, text: string, directory: string): Promis
 function png(svg: string, fontFiles: readonly string[] = []): Buffer {
   const image = new Resvg(svg, { font: { fontFiles: [...fontFiles], loadSystemFonts: false } })
   return image.render().asPng()
+}
+
+/**
+ * The same picture in 256 colours, half the weight: some apps drop the image of a link
+ * past a few hundred kilobytes. The dither keeps the washes smooth.
+ */
+async function lighter(image: Buffer): Promise<Buffer> {
+  return new Bun.Image(image).png({ palette: true, dither: true, compressionLevel: 9 }).buffer()
 }
 
 /** An .ico file holding PNG images: a 6 byte header, a 16 byte entry per image, the images. */
@@ -235,40 +295,66 @@ interface OgFonts {
 
 /** One tint of the living background, fading out from a corner of the social image. */
 function wash(id: string, x: number, y: number, colour: string): string {
-  return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="820"><stop offset="0" stop-color="${colour}"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`
+  return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="760"><stop offset="0" stop-color="${colour}"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`
 }
 
+/** The spine of the image, where its text starts, and the box of the record. */
+const SPINE = 76
+const LEFT = 136
+const RECORD = { x: 548, y: 15, size: 600 } as const
+
+/** What is engraved on the record: the catalogue. */
+const TITLES = projects.map((project, index) => `${trackNumber(index)}  ${project.title}`)
+
 /**
- * The image of a shared link: a name, the signature, and the small print of the footer under
- * its rule. Nothing else, because an app shows it a few hundred pixels wide, next to the title
- * and the description of the page: a sentence here would be small and said twice.
- *
- * It is set on side B, whose two washes light the corners as the living background does.
+ * The image of a shared link: the cover of the site, in small. A name, what its owner does, the
+ * address, and the record. No sentence: an app shows this a few hundred pixels wide, next to
+ * the title and the description of the page.
  */
 function ogSvg(role: string, fonts: OgFonts): string {
   const host = new URL(site.url).host
-  const left = 80
-  const right = OG_WIDTH - left
   const canvas = `width="${OG_WIDTH}" height="${OG_HEIGHT}"`
-  const smallPrint = `y="562" font-family="${fonts.mono}" font-size="30" letter-spacing="3.6" fill="${dark.inkSoft}"`
+  const signature = Array.from(japanese.signature.text)
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" ${canvas} viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">`,
-    `<defs>${wash('wash-a', OG_WIDTH, 0, dark.washA)}${wash('wash-b', 0, OG_HEIGHT, dark.washB)}</defs>`,
-    `<rect ${canvas} fill="${dark.paper}"/>`,
+    `<defs>${wash('wash-a', OG_WIDTH, 0, light.washA)}${wash('wash-b', 0, OG_HEIGHT, light.washB)}`,
+    `<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="32"/></filter></defs>`,
+    `<rect ${canvas} fill="${light.paper}"/>`,
     `<rect ${canvas} fill="url(#wash-a)"/>`,
     `<rect ${canvas} fill="url(#wash-b)"/>`,
-    // The signature, vertical and large as on the cover. The thin stroke stands for the
-    // semi-bold the browser makes out of the only weight of the font.
-    ...Array.from(
-      japanese.signature.text,
+
+    // The spine, with the signature at its top.
+    `<rect width="${SPINE}" height="${OG_HEIGHT}" fill="${light.obi}" opacity="0.7"/>`,
+    `<rect x="${SPINE}" width="2" height="${OG_HEIGHT}" fill="${light.rule}"/>`,
+    ...signature.map(
       (character, index) =>
-        `<text x="1040" y="${236 + index * 200}" text-anchor="middle" font-family="${fonts.japanese}" font-size="216" fill="${AMBER}" stroke="${AMBER}" stroke-width="5">${character}</text>`,
+        `<text x="${SPINE / 2}" y="${84 + index * 40}" text-anchor="middle" font-family="${fonts.japanese}" font-size="40" fill="${light.accent}" stroke="${light.accent}" stroke-width="0.9">${character}</text>`,
     ),
-    `<text x="${left - 6}" y="436" font-family="${fonts.text}" font-size="200" letter-spacing="-6" fill="${dark.ink}">${escapeXml(site.name)}</text>`,
-    `<rect x="${left}" y="498" width="${right - left}" height="2" fill="${dark.rule}"/>`,
-    `<text x="${left}" ${smallPrint}>${escapeXml(host.toUpperCase())}</text>`,
-    `<text x="${right}" text-anchor="end" ${smallPrint}>${escapeXml(role.toUpperCase())}</text>`,
+
+    // The record.
+    `<svg x="${RECORD.x}" y="${RECORD.y}" width="${RECORD.size}" height="${RECORD.size}" viewBox="0 0 1000 1000" overflow="visible">`,
+    `<ellipse cx="500" cy="560" rx="430" ry="420" fill="#3c1405" opacity="0.3" filter="url(#shadow)"/>`,
+    discSvg({ colours: light, titles: TITLES, font: fonts.text, turn: -14 }),
+    ...signature.map(
+      (character, index) =>
+        `<text x="${446 + index * 108}" y="536" text-anchor="middle" font-family="${fonts.japanese}" font-size="104" fill="${light.labelInk}" stroke="${light.labelInk}" stroke-width="2.4">${character}</text>`,
+    ),
+    lightSvg(),
+    armSvg({
+      ink: light.inkPage,
+      base: light.obi,
+      signal: light.signal,
+      count: TITLES.length,
+      weight: 1,
+    }),
+    `</svg>`,
+
+    // The name, underlined in pencil as the words of the site are.
+    `<text x="${LEFT - 4}" y="312" font-family="${fonts.text}" font-size="130" letter-spacing="-4" fill="${light.inkPage}">${escapeXml(site.name)}</text>`,
+    `<path transform="translate(${LEFT} 208)" d="${underlinePath(350, 128, 7)}" fill="none" stroke="${light.signal}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    `<text x="${LEFT}" y="408" font-family="${fonts.text}" font-size="48" fill="${light.inkSoft}">${escapeXml(role)}</text>`,
+    `<text x="${LEFT}" y="566" font-family="${fonts.mono}" font-size="27" letter-spacing="3" fill="${light.accent}">${escapeXml(host.toUpperCase())}</text>`,
     `</svg>`,
   ].join('')
 }
@@ -283,21 +369,14 @@ async function write(name: string, data: string | Buffer): Promise<void> {
 `)
 }
 
-const rounded = { radius: 7, scale: 1 } as const
-
 await write('favicon.svg', faviconSvg())
-await write(
-  'favicon.ico',
-  ico(
-    [16, 32].map((size) => ({ size, data: png(markSvg(size, { ...rounded, groove: size > 16 })) })),
-  ),
-)
+await write('favicon.ico', ico([16, 32].map((size) => ({ size, data: png(markSvg(size)) }))))
 // iOS rounds the corners itself, and draws black behind anything transparent.
-await write('apple-touch-icon.png', png(markSvg(180, { radius: 0, scale: 1, groove: true })))
-await write('icon-192.png', png(markSvg(192, { ...rounded, groove: true })))
-await write('icon-512.png', png(markSvg(512, { ...rounded, groove: true })))
+await write('apple-touch-icon.png', png(tileSvg(180, { radius: 0, scale: 0.8 })))
+await write('icon-192.png', png(tileSvg(192, { radius: 7, scale: 0.8 })))
+await write('icon-512.png', png(tileSvg(512, { radius: 7, scale: 0.8 })))
 // A launcher may crop a maskable icon to a circle 80 % of its width: the drawing fits in it.
-await write('icon-maskable-512.png', png(markSvg(512, { radius: 3, scale: 0.56, groove: true })))
+await write('icon-maskable-512.png', png(tileSvg(512, { radius: 0, scale: 0.57 })))
 
 await write(
   'site.webmanifest',
@@ -311,8 +390,8 @@ await write(
       start_url: '/',
       scope: '/',
       display: 'browser',
-      background_color: light.paper,
-      theme_color: light.paper,
+      background_color: light.ground,
+      theme_color: light.ground,
       icons: [
         { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -325,14 +404,16 @@ await write(
 )
 
 const ROLES = { fr: 'Développeur', en: 'Developer' } as const
-const monoText = `${Object.values(ROLES).join('')}${new URL(site.url).host}`.toUpperCase()
+const serifText = `${site.name}${Object.values(ROLES).join('')}${TITLES.join('')}`
+const monoText = new URL(site.url).host.toUpperCase()
 
 const fontDirectory = await mkdtemp(path.join(tmpdir(), 'portfolio-icons-'))
 try {
   const text = await loadFont(
     'node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
-    site.name,
+    serifText,
     fontDirectory,
+    480,
   )
   const mono = await loadFont(
     'node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2',
@@ -348,8 +429,8 @@ try {
   const files = [text.file, mono.file, signature.file]
 
   await Promise.all(
-    (['fr', 'en'] as const).map((locale) =>
-      write(`og/${locale}.png`, png(ogSvg(ROLES[locale], fonts), files)),
+    (['fr', 'en'] as const).map(async (locale) =>
+      write(`og/${locale}.png`, await lighter(png(ogSvg(ROLES[locale], fonts), files))),
     ),
   )
 } finally {

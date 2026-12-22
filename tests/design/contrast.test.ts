@@ -2,7 +2,7 @@
  * Contrast of every text colour on every background it can meet, on both sides of the record.
  *
  * WCAG AA asks for 4.5:1 for body text. The living background moves between `--paper`,
- * `--wash-a` and `--wash-b`, so text colours are checked against all three: whatever the shader
+ * `--wash-a` and `--wash-b`, and ends on `--ground`, so text colours are checked against all of them: whatever the shader
  * draws, the text above it stays readable.
  */
 import { describe, expect, test } from 'bun:test'
@@ -25,7 +25,7 @@ function contrast(first: string, second: string): number {
 }
 
 const TEXT = ['--ink', '--ink-soft', '--accent']
-const BACKGROUNDS = ['--paper', '--surface', '--wash-a', '--wash-b']
+const BACKGROUNDS = ['--paper', '--surface', '--wash-a', '--wash-b', '--ground']
 const SIDES = [
   ['A (light)', ':root'],
   ['B (dark)', ":root[data-side='b']"],

@@ -333,8 +333,8 @@ export const cv: Cv = {
       id: 'interests',
       label: { fr: 'Centres d’intérêt', en: 'Interests' },
       text: {
-        fr: 'La musique japonaise, de la city pop des années 80 aux sorties de la semaine.',
-        en: 'Japanese music, from eighties city pop to new releases.',
+        fr: 'Développement, finance et trading, voitures, musique japonaise',
+        en: 'Software development, finance and trading, cars, Japanese music',
       },
     },
   ],

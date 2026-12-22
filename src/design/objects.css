@@ -150,9 +150,26 @@
 .record-disc {
   position: absolute;
   inset: 0;
+  border-radius: 50%;
   cursor: grab;
-  touch-action: pan-y;
+  /*
+   * On a touch screen the page still scrolls from a disc that is cut by the edge of the screen,
+   * which is how it arrives on a phone, right under the thumb. Once it is whole, the finger has
+   * the disc (features/cover/spin.ts). Two fingers zoom in both cases.
+   */
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
   will-change: transform;
+
+  &[data-whole] {
+    touch-action: pinch-zoom;
+  }
+
+  /* Only the round shape catches the hand, not the corners of its square. */
+  & > svg {
+    pointer-events: none;
+  }
 
   &:active {
     cursor: grabbing;

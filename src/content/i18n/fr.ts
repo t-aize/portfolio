@@ -55,7 +55,7 @@ export const fr = {
     catalogueHeading: 'Catalogue',
     /** Heading of the short list under the catalogue: projects without a page. */
     otherProjects: 'Autres projets',
-    catalogueIntro: 'Ce sur quoi je travaille, puis ce que j’ai rangé.',
+    catalogueIntro: 'Ce sur quoi je travaille, et ce que j’ai terminé.',
     /** Under the record of the cover: the track the arm is on, and what can be done with it. */
     record: {
       playing: 'Sur le disque',
@@ -77,7 +77,7 @@ export const fr = {
       archived: 'Archivé',
     },
     viewRepository: 'Voir le dépôt sur GitHub',
-    privateRepository: 'Dépôt privé, sans lien pour l’instant.',
+    privateRepository: 'Dépôt privé',
     previous: 'Piste précédente',
     next: 'Piste suivante',
     trackNavigation: 'Autres pistes',

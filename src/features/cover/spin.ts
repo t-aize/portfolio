@@ -5,13 +5,17 @@
  * have (a slow turn, slower still while its titles are being read). A throw only sets a new
  * speed, and the disc comes back by itself. The angle goes straight into the style of the disc:
  * nothing is rendered by React while it turns.
+ *
+ * On a touch screen the disc and the page want the same gesture. When the whole disc is on the
+ * screen, the finger has it at once. When it is cut by an edge, a swipe scrolls the page, and a
+ * short press takes the disc.
  */
 import { useAnimationFrame, useInView, useMotionValue, useReducedMotion } from 'motion/react'
-import { type PointerEvent, type RefObject, useRef } from 'react'
+import { type PointerEvent, type RefObject, useEffect, useRef } from 'react'
 
 import { follow } from '#/motion/follow'
 
-import { angleIn, turnBetween } from './geometry'
+import { angleIn, takesFinger, turnBetween } from './geometry'
 
 /** Turning by itself, and while the pointer is on it: slow enough to read along the grooves. */
 const IDLE_SPEED = 26
@@ -24,6 +28,9 @@ const FASTEST = 900
 /** A press that moved less than this is a click, not a throw. */
 const CLICK_SLOP_PX = 6
 
+/** The disc counts as whole from this share of it on the screen. */
+const WHOLE = 0.94
+
 interface Hold {
   angle: number
   time: number
@@ -34,16 +41,18 @@ interface Hold {
 
 interface SpinOptions {
   readonly frame: RefObject<HTMLElement | null>
+  readonly disc: RefObject<HTMLElement | null>
   /** The disc was pressed without being turned. */
   readonly onPress: (event: PointerEvent<HTMLElement>) => void
 }
 
-export function useSpin({ frame, onPress }: SpinOptions) {
+export function useSpin({ frame, disc, onPress }: SpinOptions) {
   const rotate = useMotionValue(0)
   const speed = useRef(IDLE_SPEED)
   const reading = useRef(false)
   const hold = useRef<Hold | undefined>(undefined)
   const visible = useInView(frame)
+  const whole = useInView(frame, { amount: WHOLE })
   const calm = useReducedMotion() === true
 
   useAnimationFrame((_, delta) => {
@@ -54,14 +63,36 @@ export function useSpin({ frame, onPress }: SpinOptions) {
     rotate.set((rotate.get() + (speed.current * elapsed) / 1000) % 360)
   })
 
+  // React listens to touches passively, and a passive listener cannot hold the page still.
+  useEffect(() => {
+    const element = disc.current
+    if (element === null) return undefined
+    let pressedAt = 0
+    const onStart = (event: TouchEvent) => {
+      pressedAt = event.timeStamp
+    }
+    const onMove = (event: TouchEvent) => {
+      // Not cancelable: the page has started to scroll, and the gesture is its own.
+      if (!event.cancelable || event.touches.length !== 1) return
+      if (takesFinger(whole, event.timeStamp - pressedAt)) event.preventDefault()
+    }
+    element.addEventListener('touchstart', onStart, { passive: true })
+    element.addEventListener('touchmove', onMove, { passive: false })
+    return () => {
+      element.removeEventListener('touchstart', onStart)
+      element.removeEventListener('touchmove', onMove)
+    }
+  }, [disc, whole])
+
   return {
     rotate,
+    whole,
     setReading: (value: boolean) => {
       reading.current = value
     },
     handlers: {
       onPointerDown: (event: PointerEvent<HTMLElement>) => {
-        if (event.button !== 0) return
+        if (event.button !== 0 || !event.isPrimary) return
         event.currentTarget.setPointerCapture(event.pointerId)
         const box = frame.current?.getBoundingClientRect()
         if (box === undefined) return
@@ -77,7 +108,7 @@ export function useSpin({ frame, onPress }: SpinOptions) {
       onPointerMove: (event: PointerEvent<HTMLElement>) => {
         const held = hold.current
         const box = frame.current?.getBoundingClientRect()
-        if (held === undefined || box === undefined) return
+        if (held === undefined || box === undefined || !event.isPrimary) return
         if (!held.moved) {
           held.moved = Math.hypot(event.clientX - held.x, event.clientY - held.y) > CLICK_SLOP_PX
           if (!held.moved) return
@@ -92,6 +123,7 @@ export function useSpin({ frame, onPress }: SpinOptions) {
         held.time = event.timeStamp
       },
       onPointerUp: (event: PointerEvent<HTMLElement>) => {
+        if (!event.isPrimary) return
         const held = hold.current
         hold.current = undefined
         // A hand that stopped before letting go does not throw.

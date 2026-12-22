@@ -125,6 +125,9 @@ uniform vec3 u_paper;
 uniform vec3 u_wash_a;
 uniform vec3 u_wash_b;
 uniform vec3 u_glow;
+/** The flat colour of the page, and how many CSS pixels the wash takes to leave it. */
+uniform vec3 u_ground;
+uniform float u_melt;
 
 out vec4 color;
 ${RANDOM}
@@ -145,6 +148,11 @@ void main() {
   float fibre = random(ivec2(gl_FragCoord.xy / (u_scale * 1.5)));
   float dust = random(ivec2(gl_FragCoord.xy) + 4096);
   wash += (fibre - 0.5) * 0.013 + (dust - 0.5) * 0.009;
+
+  // Along the top and the bottom the wash, grain included, is exactly the ground: on a phone
+  // the page goes on under the bars of the browser, where this canvas may not.
+  float edge = min(gl_FragCoord.y, u_resolution.y - gl_FragCoord.y) / u_scale;
+  wash = mix(u_ground, wash, u_melt > 0.0 ? smoothstep(0.0, u_melt, edge) : 1.0);
 
   color = vec4(wash, 1.0);
 }`
