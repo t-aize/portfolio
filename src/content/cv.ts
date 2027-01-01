@@ -260,8 +260,8 @@ export const cv: Cv = {
 
   projects: [
     fromCatalogue('wyck', {
-      fr: 'Un terminal qui calcule lui-même la taille des positions. Application et serveur en Rust, sites en TypeScript. Dépôt privé.',
-      en: 'A terminal that sizes positions by itself. App and server in Rust, sites in TypeScript. Private repository.',
+      fr: 'Terminal de trading pour le bureau et le web, synchronisé en direct : services en TypeScript, cœur de l’application en Rust. Dépôt privé.',
+      en: 'Trading terminal for desktop and web, kept in sync live: services in TypeScript, core of the app in Rust. Private repository.',
     }),
     fromCatalogue('cvault', {
       fr: 'Magasin clé-valeur chiffré, accessible en TCP : authentification Argon2id, journal et instantanés chiffrés, journal d’audit qui révèle toute altération.',
@@ -290,8 +290,8 @@ export const cv: Cv = {
       id: 'frameworks',
       label: { fr: 'Frameworks', en: 'Frameworks' },
       text: {
-        fr: 'React, Next.js, TanStack, NestJS, Elysia, Effect, Axum, GPUI, Laravel, Flutter, FastAPI',
-        en: 'React, Next.js, TanStack, NestJS, Elysia, Effect, Axum, GPUI, Laravel, Flutter, FastAPI',
+        fr: 'React, Next.js, TanStack, NestJS, Elysia, Effect, Tauri, Axum, GPUI, Laravel, Flutter, FastAPI',
+        en: 'React, Next.js, TanStack, NestJS, Elysia, Effect, Tauri, Axum, GPUI, Laravel, Flutter, FastAPI',
       },
     },
     {
@@ -339,7 +339,7 @@ export const cv: Cv = {
     },
   ],
 
-  updated: { fr: 'Mis à jour en décembre 2026', en: 'Updated in December 2026' },
+  updated: { fr: 'Mis à jour en janvier 2027', en: 'Updated in January 2027' },
 }
 
 /** Headings of the sheet. Kept with the content: they only load with the CV. */

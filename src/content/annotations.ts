@@ -19,7 +19,7 @@ export interface Note {
 }
 
 const WEB = ['TypeScript', 'React', 'TanStack', 'NestJS', 'Next.js']
-const DESKTOP = ['Rust', 'GPUI']
+const DESKTOP = ['Tauri', 'React', 'Rust']
 
 /** On the sentence of the cover. */
 export const statementNotes: Localized<readonly Note[]> = {
@@ -33,7 +33,7 @@ export const statementNotes: Localized<readonly Note[]> = {
     {
       term: 'bureau',
       title: 'Côté bureau',
-      text: 'Wyck, un terminal de trading. L’interface est dessinée directement par la carte graphique.',
+      text: 'Wyck, un terminal de trading. La même interface que sur le web, autour d’un petit cœur en Rust.',
       tags: DESKTOP,
       mark: 'circle',
     },
@@ -48,7 +48,7 @@ export const statementNotes: Localized<readonly Note[]> = {
     {
       term: 'desktop',
       title: 'On the desktop',
-      text: 'Wyck, a trading terminal. Its interface is drawn directly by the graphics card.',
+      text: 'Wyck, a trading terminal. The same interface as on the web, around a small core in Rust.',
       tags: DESKTOP,
       mark: 'circle',
     },
@@ -72,8 +72,8 @@ export const aboutNotes: Localized<readonly Note[]> = {
     {
       term: 'Rust',
       title: 'Rust',
-      text: 'L’application et le serveur de Wyck.',
-      tags: ['GPUI', 'Axum'],
+      text: 'Les premières versions de Wyck, application et serveur. Aujourd’hui, le cœur de son application de bureau.',
+      tags: ['GPUI', 'Axum', 'Tauri'],
     },
     {
       term: 'du C',
@@ -118,8 +118,8 @@ export const aboutNotes: Localized<readonly Note[]> = {
     {
       term: 'Rust',
       title: 'Rust',
-      text: 'The app and the server of Wyck.',
-      tags: ['GPUI', 'Axum'],
+      text: 'The first versions of Wyck, app and server. Today, the core of its desktop app.',
+      tags: ['GPUI', 'Axum', 'Tauri'],
     },
     {
       term: 'C',

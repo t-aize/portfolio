@@ -67,4 +67,20 @@ export const borningChallenge: Project = {
     ],
   },
   repository: 'https://github.com/t-aize/borning-challenge',
+  reading: [
+    {
+      path: 'frontend/lib/models/activity.dart',
+      why: {
+        fr: 'Ce que Dart reconstruit à partir du JSON, conversions comprises.',
+        en: 'What Dart rebuilds from the JSON, conversions included.',
+      },
+    },
+    {
+      path: 'backend/src/services/stats.py',
+      why: {
+        fr: 'Les totaux d’une personne ou d’une équipe, du côté de Python.',
+        en: 'The totals of a person or a team, on the Python side.',
+      },
+    },
+  ],
 }

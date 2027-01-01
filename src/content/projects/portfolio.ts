@@ -13,8 +13,8 @@ export const portfolio: Project = {
   status: 'in-progress',
   stack: ['TypeScript', 'TanStack Start', 'React 19', 'Tailwind CSS 4', 'Motion', 'Bun'],
   summary: {
-    fr: 'Le site que vous lisez.',
-    en: 'The site you are reading.',
+    fr: 'Le site que vous lisez : statique, bilingue, sans traceur, avec un fond écrit en WebGL.',
+    en: 'The site you are reading: static, bilingual, no tracker, with a background written in WebGL.',
   },
   body: {
     fr: [
@@ -63,4 +63,34 @@ export const portfolio: Project = {
     ],
   },
   repository: site.links.repository,
+  reading: [
+    {
+      path: 'src/features/backdrop/shader.ts',
+      why: {
+        fr: 'Le fond : le même dessin sur toutes les cartes graphiques.',
+        en: 'The background: the same picture on every graphics card.',
+      },
+    },
+    {
+      path: 'scripts/csp.ts',
+      why: {
+        fr: 'La politique de sécurité, calculée puis vérifiée à chaque construction.',
+        en: 'The security policy, worked out and then checked at every build.',
+      },
+    },
+    {
+      path: 'src/features/listening/diffraction.ts',
+      why: {
+        fr: 'Le reflet d’un CD, calculé à partir de la physique de la lumière.',
+        en: 'The gleam of a CD, worked out from the physics of light.',
+      },
+    },
+    {
+      path: 'tests/content/content.test.ts',
+      why: {
+        fr: 'Les textes sont testés eux aussi : une traduction oubliée se voit tout de suite.',
+        en: 'The texts are tested too: a forgotten translation shows at once.',
+      },
+    },
+  ],
 }

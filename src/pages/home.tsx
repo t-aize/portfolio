@@ -1,9 +1,8 @@
 /**
  * The home page: the whole journey, in one read.
  *
- * It is laid out like a record being played, and scrolls like one plays: the cover, the tracks
- * (the catalogue of projects), the liner notes, what is on the turntable, and finally the way
- * out, which is the footer every page shares. The spine on the left edge follows along.
+ * The cover, the projects, who makes them, and finally the way out, which is the footer every
+ * page shares. What Tom listens to is on its own page (`pages/listening.tsx`). The spine on the left edge follows along.
  *
  * Each stop is a `<section>` with its own heading, so the journey is also a plain, navigable
  * document outline for anyone who does not see it.
@@ -12,7 +11,6 @@ import { SECTION_CLASS, SECTION_HEAD_CLASS, SectionHeading } from '#/components/
 import { stopId, stopNumber } from '#/components/navigation'
 import { Cover } from '#/features/cover/cover'
 import { LinerNotes } from '#/features/liner-notes/liner-notes'
-import { Listening } from '#/features/listening/listening'
 import { Tracklist } from '#/features/tracklist/tracklist'
 import { useTranslation } from '#/hooks/use-locale'
 
@@ -43,7 +41,6 @@ export function HomePage() {
       </section>
 
       <LinerNotes />
-      <Listening />
     </>
   )
 }

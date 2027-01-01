@@ -13,7 +13,7 @@ export const fr = {
   meta: {
     /** Default description, used by pages that do not set their own. */
     description:
-      'Tom B., développeur. J’écris du TypeScript depuis sept ans et je vise l’ingénierie logicielle et la cybersécurité. Ici, mes projets et ce que j’écoute.',
+      'Tom B., développeur. J’écris du TypeScript depuis sept ans et je vise l’ingénierie logicielle et la cybersécurité. Mes projets, leur architecture et leur code.',
   },
 
   a11y: {
@@ -30,9 +30,9 @@ export const fr = {
 
   nav: {
     home: 'Accueil',
-    cover: 'Pochette',
-    catalogue: 'Catalogue',
-    notes: 'Notes',
+    cover: 'Accueil',
+    catalogue: 'Projets',
+    notes: 'À propos',
     listening: 'Écoute',
     contact: 'Contact',
     colophon: 'Colophon',
@@ -43,16 +43,19 @@ export const fr = {
 
   home: {
     title: 'Tom B., développeur',
-    /** The sentence on the sleeve: what I do, plainly. The lead under it says where I am going. */
+    /** What I do, plainly. The lead under it says what I have built, and where I am going. */
     statement: 'Je développe des logiciels, du web au bureau.',
-    lead: 'Je m’appelle Tom et je suis né en 2007. Je vise l’ingénierie logicielle et la cybersécurité. Ce site montre ce que je fabrique et ce que j’écoute.',
-    /** The credits at the bottom of the cover: three facts, each a label and its value. */
+    lead: 'Un terminal de trading, la supervision de plus de 600 équipements réseau, un magasin clé-valeur chiffré en C. Je vise l’ingénierie logicielle et la cybersécurité.',
+    /** Three facts under the lead, each a label and its value: the tools first. */
     facts: [
+      { label: 'Langages', value: 'TypeScript depuis sept ans, Rust, C' },
+      { label: 'Outils', value: 'React, NestJS, Bun, PostgreSQL, Redis, Docker' },
       { label: 'Études', value: 'BTS SIO, option SLAM' },
-      { label: 'Langage', value: 'TypeScript, depuis sept ans' },
-      { label: 'En cours', value: 'Wyck' },
     ],
-    catalogueHeading: 'Catalogue',
+    /** The links of the first screen, for who has twenty seconds. */
+    seeProjects: 'Voir les projets',
+    seeCv: 'Lire le CV',
+    catalogueHeading: 'Projets',
     /** Heading of the short list under the catalogue: projects without a page. */
     otherProjects: 'Autres projets',
     catalogueIntro: 'Ce sur quoi je travaille, et ce que j’ai terminé.',
@@ -66,8 +69,8 @@ export const fr = {
   },
 
   project: {
-    /** "Piste 02 sur 05" */
-    track: 'Piste {number} sur {total}',
+    /** "02 sur 06", after a link to the list of projects. */
+    track: '{number} sur {total}',
     year: 'Année',
     status: 'État',
     stack: 'Technique',
@@ -76,22 +79,31 @@ export const fr = {
       'in-progress': 'En cours',
       archived: 'Archivé',
     },
-    viewRepository: 'Voir le dépôt sur GitHub',
+    viewRepository: 'Dépôt GitHub',
     privateRepository: 'Dépôt privé',
-    previous: 'Piste précédente',
-    next: 'Piste suivante',
-    trackNavigation: 'Autres pistes',
+    /** Link to the repository, in the list of projects. `{title}` is only heard. */
+    code: 'Code',
+    codeOf: 'Code de {title} sur GitHub',
+    /** Heading of the files to open first. */
+    reading: 'À lire dans le code',
+    previous: 'Projet précédent',
+    next: 'Projet suivant',
+    trackNavigation: 'Autres projets',
   },
 
   notes: {
-    heading: 'Notes de pochette',
+    heading: 'À propos',
     nowHeading: 'En ce moment',
     pathHeading: 'Parcours',
     veilleHeading: 'Veille technologique',
+    listeningHeading: 'Et à côté',
+    listeningLink: 'Ce que j’écoute',
   },
 
   listening: {
     heading: 'Écoute',
+    description:
+      'La musique que Tom B. écoute en ce moment, à prendre en main : des pochettes à retourner et un disque dont le reflet est calculé.',
     intro:
       'J’écoute beaucoup de musique japonaise, de toutes les époques. Voici les morceaux du moment.',
     groups: {
@@ -202,7 +214,7 @@ export const fr = {
 
   notFound: {
     title: 'Page introuvable',
-    eyebrow: 'Piste absente',
+    eyebrow: 'Erreur 404',
     body: 'Cette page n’existe pas, ou elle a changé de place.',
     back: 'Retour à l’accueil',
   },

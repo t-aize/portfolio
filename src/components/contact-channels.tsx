@@ -20,7 +20,7 @@
 import { FileText, Mail, MailOpen } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 
-import { site } from '#/content/site'
+import { profileHandle, site } from '#/content/site'
 import { CvPreview } from '#/features/cv/cv-preview'
 import { PaperPlane, usePaperPlane } from '#/features/paper-plane/paper-plane'
 import { useTranslation } from '#/hooks/use-locale'
@@ -28,11 +28,6 @@ import { useTranslation } from '#/hooks/use-locale'
 import { CopyButton } from './copy-button'
 import { ExternalLink } from './external-link'
 import { GitHubIcon, LinkedInIcon } from './icons'
-
-/** A profile URL as a short handle: `https://www.linkedin.com/in/someone/` gives `in/someone`. */
-export function profileHandle(url: string): string {
-  return new URL(url).pathname.replaceAll(/^\/|\/$/gu, '')
-}
 
 const LINK = 'text-link pencil-link [overflow-wrap:anywhere]'
 

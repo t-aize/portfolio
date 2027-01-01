@@ -7,8 +7,8 @@
  * deeper than it, so the two kinds of text do not read as one.
  *
  * Some words carry a note in the margin (`content/annotations.ts`): point at them. Under the
- * text, the background is a line in time (`timeline.tsx`). Under the "now" slip, a link leads to
- * the technology watch.
+ * text, the background is a line in time (`timeline.tsx`). Under the "now" slip, two links lead
+ * to the technology watch and to the music.
  *
  * The first paragraph is set larger, the way a printed text opens. The rest runs in two
  * columns on a wide screen, each around forty-five characters wide: this is the part of the
@@ -88,6 +88,16 @@ export function LinerNotes() {
               className="text-link pencil-link mt-2 text-2xl leading-tight"
             >
               {t.veille.title}
+            </Link>
+          </p>
+          <p data-reveal="row" className="px-6">
+            <span className="small-print text-accent block">{t.notes.listeningHeading}</span>
+            <Link
+              to="/{-$locale}/ecoute"
+              params={localeParams(locale)}
+              className="text-link pencil-link mt-2 text-2xl leading-tight"
+            >
+              {t.notes.listeningLink}
             </Link>
           </p>
         </div>

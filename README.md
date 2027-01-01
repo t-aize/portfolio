@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site of [Tom B.](https://github.com/t-aize), meant to be read the way a record plays: a cover, tracks (projects), liner notes, the music he listens to, and the run-out groove. It also holds his technology watch for the BTS SIO, his CV (a page, and a PDF printed from that page) and a legal notice. French and English, static, no tracker.
+Personal site of [Tom B.](https://github.com/t-aize), drawn like a record: a cover with the projects pressed on it, the projects with their architecture and their code, who makes them, and the contact. It also holds his technology watch for the BTS SIO, his CV (a page, and a PDF printed from that page), a page for the music he listens to and a legal notice. French and English, static, no tracker.
 
 **Live:** [thisistom.dev](https://thisistom.dev)
 
@@ -47,7 +47,7 @@ bun run dev
 | `bun run test:watch`    | Run the tests in watch mode                                   |
 | `bun run test:coverage` | Run the tests with coverage                                   |
 | `bun run fonts:subset`  | Rebuild the Japanese subset font from the strings of the site |
-| `bun run covers:fetch`  | Download the covers of the releases of the Listening section  |
+| `bun run covers:fetch`  | Download the covers of the releases of the Listening page     |
 | `bun run icons`         | Redraw the icons, the manifest and the social images          |
 | `bun run cv:pdf`        | Build the site, then print the CV to PDF in both languages    |
 | `bun run audit`         | Check the dependencies against known vulnerabilities          |
@@ -60,9 +60,9 @@ Git hooks are managed by [Husky](https://typicode.github.io/husky): on commit, s
 
 ```text
 src/routes       File-based routes, kept thin: params, <head>, and one page component
-src/pages        One component per page (home, project, CV, colophon)
+src/pages        One component per page (home, project, listening, CV, colophon)
 src/features     The parts with behaviour: backdrop, cover, tracklist, figures,
-                 annotations, liner-notes, listening, side-flip, cv
+                 architecture, annotations, liner-notes, listening, side-flip, cv
 src/components   The frame shared by every page: shell, spine, footer, headings
 src/content      Everything that is written: dictionaries (fr, en), projects, profile,
                  CV, releases, notes in the margins, Japanese vocabulary, list of pages
@@ -79,24 +79,27 @@ tests            Tests and helpers, mirroring src (bun test + happy-dom)
 
 Every module starts with a comment that explains why it exists. The short version:
 
-- The home page is the whole read, and there is no header. The only fixed element is the spine, a narrow band of paper on the left edge inspired by the obi (帯) of Japanese records. It lists the five stops, marks the current one and holds the language and theme controls. It is deliberately quiet: the same paper as the page, one shade deeper.
+- The home page is the whole read, and there is no header. The only fixed element is the spine, a narrow band of paper on the left edge inspired by the obi (帯) of Japanese records. It lists the four stops, marks the current one and holds the language and theme controls. It is deliberately quiet: the same paper as the page, one shade deeper.
 - The light theme is side A (A面) and the dark theme is side B (B面). The site follows the system until the visitor flips the record, and the choice is kept in `localStorage`.
 - Every duration is a note value of a single tempo (`src/design/tempo.ts`, mirrored in `src/design/tokens.css`), and every curve is one of three (`src/design/easings.ts`). Tests fail if code and stylesheet drift apart.
 - Nothing covers the page while it loads. Its parts come in one after the other from the first paint (section 1 of `src/design/motion.css`), in about two seconds. A page reloaded in the middle of its scroll does not arrive again, and neither does it for crawlers, visitors without JavaScript or visitors who asked for reduced motion.
 - The cover holds a record with the projects pressed on it (`src/features/cover`), flat, in SVG. It turns by itself, can be turned and thrown by hand, the arm goes to the project that is pointed at, a press opens it, and a press on the label changes side. It illustrates the catalogue under it, which holds every link, so it is hidden from assistive technology.
+- What a hurried visitor needs comes first: the first screen says what Tom builds and with what, and links to the projects, to GitHub and to the CV. In the list, every public project links to its code, and a private one says that it is private. The music has a page of its own (`/ecoute`), so it never stands between the work and the contact.
+- A project page tells the problem, what was built, the architecture, the choices with what they cost, the hard part and the results (`src/content/projects`, shapes in `src/content/schema.ts`). The architecture is laid out in CSS from data (`src/features/architecture`), so its text stays readable on a phone. Every number comes from the repository of the project, and the text says how it was measured. Public projects also name the files to open first.
+- ODM is confidential: its page stays at the level of the stack, the scale and the main decisions. Nothing on its network, its security or its load tests goes there.
 - Each project has a demonstration (`src/features/figures`): a small thing to handle that shows one idea of the project, with made-up data, and that says so. None shows a private product or a real network.
 - Some words carry a note (`src/features/annotations`, texts in `src/content/annotations.ts`): a pencil mark drawn on the text, and a bubble on hover, focus or tap. The word is a real button and stays part of its sentence.
 - Two kinds of movement, two tools. What plays by itself follows the tempo below and is written in CSS. What answers a hand depends on how fast the hand was: it uses Motion, with one of the springs of `src/motion/springs.ts`.
 - Further down, each part of the page comes in once, the first time it is scrolled into view (`src/motion/reveal.ts`). Headings, text, rows and records each have their own gesture. What is already on screen when the page loads never animates.
 - The background is two WebGL2 fragment shaders (`src/features/backdrop`), loaded after the page is interactive and paused when the tab is hidden: a soft field drawn small, then the paper at the resolution of the screen. Its random numbers are integers, so every graphics chip draws the same picture. Without WebGL or with reduced motion, a CSS gradient stays.
-- The music of the Listening section is a pile of sleeves to go through by hand and the same releases as a list (`src/features/listening`). The list is made of native `<details>`, so it works with a keyboard and without JavaScript. It is a way of showing music and nothing more: Tom listens to these tracks, he does not own the discs, and the copy never says he does. The covers are the official artwork. What is said about each release (label, date, who made it) is sourced next to it in `src/content/listening.ts`.
+- The music of the Listening page is a pile of sleeves to go through by hand and the same releases as a list (`src/features/listening`). The list is made of native `<details>`, so it works with a keyboard and without JavaScript. It is a way of showing music and nothing more: Tom listens to these tracks, he does not own the discs, and the copy never says he does. The covers are the official artwork. What is said about each release (label, date, who made it) is sourced next to it in `src/content/listening.ts`.
 - The contact section lists e-mail, LinkedIn and GitHub as plain links, each with an icon. The address is not disguised: `src/components/contact-channels.tsx` says why.
 - The CV is one sheet of A4 drawn from typed content (`src/content/cv.ts`, `src/features/cv`, `src/design/cv.css`), always in the colours of side A. The same component is the page `/cv`, the preview window opened from the contact section (a native modal `<dialog>`, loaded on demand) and the source of the PDF files. Every length on the sheet is a fraction of its width, so it is the same document at any size; on a phone it becomes a plain column of text instead of a shrunken page.
 - Everything is in the prerendered HTML. Styles that hide something until it animates only apply once a script has run and motion is allowed.
 - Japanese is used in small doses. Every Japanese string lives in `src/content/japanese.ts` (plus the official titles in `src/content/listening.ts`), is rendered with `lang="ja"`, and only those glyphs are shipped.
 - The copy avoids the punctuation that marks machine-written text (em dashes, arrows, decorative dots). `tests/content/punctuation.test.tsx` fails if one comes back.
 
-### Adding a release to the Listening section
+### Adding a release to the Listening page
 
 1. Find the release on Apple Music and copy the number at the end of its URL.
 2. Add one entry to `releases` in `src/content/listening.ts` (title, artist, year, `appleId`, label, day of release, a colour, a note and a sourced fact in French and English).

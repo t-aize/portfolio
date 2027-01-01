@@ -6,8 +6,9 @@
  * their demonstration follows the pointer as a picture (`preview.tsx`). It is one ordered list:
  * the difference is only in the room each one gets.
  *
- * There is a single link per project (the title, stretched over its text with a
- * pseudo-element), so a screen reader hears "Wyck, link" once.
+ * The title of a project is the link to its page, stretched over its text with a pseudo-element,
+ * so a screen reader hears "Wyck, link" once. Above that surface sits one more link, to the
+ * source code; a private project says that it is private, in the same place.
  *
  * How it answers:
  * - Under a mouse, the letters of the title swell where the cursor is (`pointer.ts`).
@@ -22,16 +23,19 @@
  * same name to its heading, so the browser carries the title from the list to the page.
  */
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Lock } from 'lucide-react'
 import { motion } from 'motion/react'
 import { type KeyboardEvent, useState } from 'react'
 
+import { ExternalLink } from '#/components/external-link'
+import { GitHubIcon } from '#/components/icons'
 import { projects, trackNumber } from '#/content/projects'
 import { otherProjects } from '#/content/projects/others'
 import type { Project } from '#/content/schema'
 import { ProjectFigure } from '#/features/figures/project-figure'
 import { useTranslation } from '#/hooks/use-locale'
 import { cssVars } from '#/lib/css-vars'
+import { interpolateText } from '#/lib/interpolate'
 import { moveFocusInList } from '#/lib/list-navigation'
 
 import { onTracklistPointerLeave, onTracklistPointerMove } from './pointer'
@@ -90,6 +94,7 @@ export function Tracklist() {
                 <span className="block">
                   {project.year}, {t.project.statuses[project.status]}
                 </span>
+                <SourceLink project={project} className="mt-2 lg:ml-auto" />
               </p>
             </motion.li>
           ),
@@ -195,13 +200,16 @@ function Feature({ project, index, tool, onTool }: FeatureProps) {
               </motion.li>
             ))}
           </ul>
-          <p
-            aria-hidden="true"
-            className="group-hover:text-accent ease-kyu mt-8 flex items-center gap-3 text-xl italic transition-colors duration-(--dur-kyu)"
-          >
-            {t.home.readMore}
-            <StepArrow />
-          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <p
+              aria-hidden="true"
+              className="group-hover:text-accent ease-kyu flex items-center gap-3 text-xl italic transition-colors duration-(--dur-kyu)"
+            >
+              {t.home.readMore}
+              <StepArrow />
+            </p>
+            <SourceLink project={project} className="small-print text-ink-soft" />
+          </div>
         </div>
       </div>
       <div
@@ -216,6 +224,36 @@ function Feature({ project, index, tool, onTool }: FeatureProps) {
   )
 }
 
+interface SourceLinkProps {
+  readonly project: Project
+  readonly className: string
+}
+
+/** The way to the code, over the stretched link of the title. In words when there is none. */
+function SourceLink({ project, className }: SourceLinkProps) {
+  const { t } = useTranslation()
+  const { repository, title } = project
+
+  return (
+    <span className={`flex w-fit items-center gap-2 ${className}`}>
+      {repository === undefined ? (
+        <>
+          <Lock className="size-4 shrink-0" strokeWidth={1.5} />
+          {t.project.privateRepository}
+        </>
+      ) : (
+        <>
+          <GitHubIcon className="text-ink size-4.5 shrink-0" />
+          <ExternalLink href={repository} className="text-link text-ink relative z-10 py-1">
+            <span aria-hidden="true">{t.project.code}</span>
+            <span className="sr-only">{interpolateText(t.project.codeOf, { title })}</span>
+          </ExternalLink>
+        </>
+      )}
+    </span>
+  )
+}
+
 function TrackNumber({ index }: { readonly index: number }) {
   return (
     <span
@@ -227,7 +265,7 @@ function TrackNumber({ index }: { readonly index: number }) {
   )
 }
 
-/** The one link of a project: its title, stretched over the block that is about it. */
+/** The link to the page of a project: its title, stretched over the block that is about it. */
 function TrackLink({ project }: { readonly project: Project }) {
   const { locale } = useTranslation()
 

@@ -16,10 +16,61 @@ import type { Localized } from '#/lib/locale'
  */
 export type ProjectStatus = 'in-progress' | 'archived'
 
-/** One part of a project page: what it is about, in a few words, then the text. */
+/** A decision, in a few words, then why it was taken and what it costs. */
+export interface Point {
+  readonly title: string
+  readonly text: string
+}
+
+/** A number worth printing large. Every one of them can be found in the repository. */
+export interface Measure {
+  readonly value: string
+  readonly label: string
+}
+
+/** A box of an architecture drawing: a service, a store, a layer. */
+export interface DiagramNode {
+  readonly name: Localized
+  /** What it is made of, or what it holds. */
+  readonly detail: Localized
+}
+
+/** What travels between two rows of boxes, and which way. */
+export interface DiagramLink {
+  readonly label: Localized
+  readonly to: 'down' | 'up'
+}
+
+/**
+ * One row of an architecture drawing: one box across the page or two side by side, then what
+ * links it to the row under it, one link per column (`undefined` leaves the column empty).
+ */
+export interface DiagramRow {
+  readonly nodes: readonly [DiagramNode] | readonly [DiagramNode, DiagramNode]
+  readonly links?: readonly (DiagramLink | undefined)[]
+}
+
+export type Diagram = readonly DiagramRow[]
+
+/**
+ * One part of a project page: what it is about, in a few words, then what there is to say.
+ * The page prints what is there, in this order.
+ */
 export interface Passage {
   readonly heading: string
-  readonly text: string
+  readonly text?: string
+  readonly diagram?: Diagram
+  readonly points?: readonly Point[]
+  readonly measures?: readonly Measure[]
+}
+
+/** A file of a public repository that is worth opening first, and why. */
+export interface CodeLink {
+  /** Path from the root of the repository. */
+  readonly path: string
+  /** Lines to point at, as GitHub writes them: "L578-L645". */
+  readonly lines?: string
+  readonly why: Localized
 }
 
 /** One track of the catalogue. Track numbers are not stored: they come from the list order. */
@@ -34,13 +85,18 @@ export interface Project {
   readonly stack: readonly string[]
   /** One sentence, shown in the tracklist and used as the page description. */
   readonly summary: Localized
-  /** The project page, told in order: the problem, the choices, what came out of it. */
+  /**
+   * The project page, told in order: the problem, what was built, its architecture, the choices,
+   * the hard part, what came out of it.
+   */
   readonly body: Localized<readonly Passage[]>
   /**
    * Public source repository. Leave it out for private work: the page then says so in words
    * and renders no link at all.
    */
   readonly repository?: string
+  /** Where to start reading. Only for a project with a `repository`. */
+  readonly reading?: readonly CodeLink[]
 }
 
 /** A Japanese word used on the site, with what a reviewer needs to check it. */

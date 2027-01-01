@@ -1,5 +1,5 @@
 /**
- * Listening: what is on the turntable.
+ * Listening: what is on the turntable. It is the content of its own page.
  *
  * On one side a pile of records to handle (`stack.tsx`), on the other the same
  * releases as a list. The two are one state: the release on top of the pile is the one that is
@@ -11,8 +11,6 @@
 import { useState } from 'react'
 
 import { ExternalLink } from '#/components/external-link'
-import { SECTION_CLASS, SECTION_HEAD_CLASS, SectionHeading } from '#/components/headings'
-import { stopId, stopNumber } from '#/components/navigation'
 import { type Release, RELEASE_GROUPS, releases, releaseUrl } from '#/content/listening'
 import { useTranslation } from '#/hooks/use-locale'
 import { cssVars } from '#/lib/css-vars'
@@ -26,25 +24,15 @@ export function Listening() {
   const [front, setFront] = useState(0)
 
   return (
-    <section
-      id={stopId('listening')}
-      aria-labelledby="listening-heading"
-      className={`${SECTION_CLASS} tinted`}
+    <div
+      className="tinted relative isolate pb-16 lg:pb-28"
       style={cssVars({ '--tint': releases[front]?.tint ?? 'transparent' })}
     >
-      <div className={SECTION_HEAD_CLASS}>
-        <SectionHeading id="listening-heading" number={stopNumber('listening')} gloss="music">
-          {t.listening.heading}
-        </SectionHeading>
-        <p
-          data-reveal="rise"
-          className="max-w-[46ch] text-xl leading-snug lg:pb-3 lg:text-2xl lg:leading-snug"
-        >
-          {t.listening.intro}
-        </p>
-      </div>
+      <p className="max-w-[46ch] text-xl leading-snug lg:text-2xl lg:leading-snug">
+        {t.listening.intro}
+      </p>
 
-      <div className="mt-12 grid items-start gap-x-16 gap-y-14 lg:mt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="mt-12 grid items-start gap-x-16 gap-y-14 lg:mt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div data-reveal="settle" className="px-3 lg:sticky lg:top-16 lg:pr-0 lg:pl-6">
           <div className="mx-auto max-w-[44rem]">
             <SleeveStack front={front} onPick={setFront} />
@@ -54,9 +42,9 @@ export function Listening() {
         <div>
           {RELEASE_GROUPS.map((group) => (
             <div key={group} className="not-first:mt-10">
-              <h3 data-reveal="rise" className="small-print text-accent">
+              <h2 data-reveal="rise" className="small-print text-accent">
                 {t.listening.groups[group]}
-              </h3>
+              </h2>
               <ul className="mt-2">
                 {releases.map((release, index) =>
                   release.group === group ? (
@@ -80,7 +68,7 @@ export function Listening() {
       <p data-reveal="rise" className="text-ink-soft mt-14 max-w-[72ch] text-base leading-snug">
         {t.listening.rights}
       </p>
-    </section>
+    </div>
   )
 }
 

@@ -25,13 +25,15 @@ import { en } from '#/content/i18n/en'
 import { fr } from '#/content/i18n/fr'
 import { releases } from '#/content/listening'
 import { about, now, nowUpdated, path as background } from '#/content/profile'
-import { projects } from '#/content/projects'
+import { findTrack, projects } from '#/content/projects'
 import * as veille from '#/content/veille'
 import { pageTitle } from '#/lib/seo'
 import { ColophonPage } from '#/pages/colophon'
 import { CvPage } from '#/pages/cv'
 import { HomePage } from '#/pages/home'
 import { LegalPage } from '#/pages/legal'
+import { ListeningPage } from '#/pages/listening'
+import { ProjectPage } from '#/pages/project'
 import { VeillePage } from '#/pages/veille'
 
 import { renderAt } from '../helpers/render'
@@ -118,8 +120,16 @@ describe('content', () => {
 /** The English side of every `{ fr, en }` pair inside a value. */
 function englishOf(value: unknown): unknown[] {
   if (typeof value !== 'object' || value === null) return []
-  const own = 'en' in value && 'fr' in value ? [value.en] : []
-  return [...own, ...Object.values(value).flatMap((child) => englishOf(child))]
+  // The drawing of an architecture sits in both languages of a page, and holds such pairs itself.
+  if ('en' in value && 'fr' in value) return [withoutFrench(value.en)]
+  return Object.values(value).flatMap((child) => englishOf(child))
+}
+
+/** A value where every `{ fr, en }` pair has become its English side. */
+function withoutFrench(value: unknown): unknown {
+  if (typeof value !== 'object' || value === null) return value
+  if ('en' in value && 'fr' in value) return withoutFrench(value.en)
+  return Object.values(value).map((child) => withoutFrench(child))
 }
 
 describe('rendered pages', () => {
@@ -132,12 +142,34 @@ describe('rendered pages', () => {
     ['/en/veille', <VeillePage key="veille" />],
     ['/cv', <CvPage key="cv" />],
     ['/en/cv', <CvPage key="cv" />],
+    ['/ecoute', <ListeningPage key="listening" />],
+    ['/en/ecoute', <ListeningPage key="listening" />],
     ['/mentions-legales', <LegalPage key="legal" />],
     ['/en/mentions-legales', <LegalPage key="legal" />],
     ['/', <NotFound key="404" />],
     ['/en', <SiteFooter key="footer" />],
     ['/', <Spine key="spine" />],
   ] as const
+
+  test.each(projects.map((project) => project.slug))(
+    'the page of %s carries no tell, in either language',
+    async (slug) => {
+      const track = findTrack(slug)
+      if (track === undefined) throw new Error(`No project named ${slug}`)
+      for (const prefix of ['', '/en']) {
+        // One page at a time: they share the router of the helper.
+        // eslint-disable-next-line no-await-in-loop
+        const { container, unmount } = await renderAt(
+          `${prefix}/catalogue/${slug}`,
+          <ProjectPage track={track} />,
+        )
+        const text = spoken(container)
+        expect(text).not.toMatch(DASHES)
+        expect(text).not.toMatch(ORNAMENTS)
+        unmount()
+      }
+    },
+  )
 
   test.each(pages)('%s: nothing read, heard or shown carries a tell', async (url, page) => {
     const { container } = await renderAt(url, page)

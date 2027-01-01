@@ -7,7 +7,7 @@ import type { Dictionary } from './fr'
 export const en: Dictionary = {
   meta: {
     description:
-      'Tom B., developer. I have been writing TypeScript for seven years and I am aiming for software engineering and security. Here are my projects and what I listen to.',
+      'Tom B., developer. I have been writing TypeScript for seven years and I am aiming for software engineering and security. My projects, their architecture and their code.',
   },
 
   a11y: {
@@ -21,9 +21,9 @@ export const en: Dictionary = {
 
   nav: {
     home: 'Home',
-    cover: 'Cover',
-    catalogue: 'Catalogue',
-    notes: 'Notes',
+    cover: 'Home',
+    catalogue: 'Projects',
+    notes: 'About',
     listening: 'Listening',
     contact: 'Contact',
     colophon: 'Colophon',
@@ -35,13 +35,15 @@ export const en: Dictionary = {
   home: {
     title: 'Tom B., developer',
     statement: 'I build software, from the web to the desktop.',
-    lead: 'My name is Tom and I was born in 2007. I am aiming for software engineering and security. This site shows what I make and what I listen to.',
+    lead: 'A trading terminal, the monitoring of more than 600 network devices, an encrypted key-value store in C. I am aiming for software engineering and security.',
     facts: [
+      { label: 'Languages', value: 'TypeScript for seven years, Rust, C' },
+      { label: 'Tools', value: 'React, NestJS, Bun, PostgreSQL, Redis, Docker' },
       { label: 'Studies', value: 'BTS SIO in France, software track' },
-      { label: 'Language', value: 'TypeScript, for seven years' },
-      { label: 'In progress', value: 'Wyck' },
     ],
-    catalogueHeading: 'Catalogue',
+    seeProjects: 'See the projects',
+    seeCv: 'Read the CV',
+    catalogueHeading: 'Projects',
     otherProjects: 'Other projects',
     catalogueIntro: 'What I am working on, and what I have finished.',
     record: {
@@ -52,7 +54,7 @@ export const en: Dictionary = {
   },
 
   project: {
-    track: 'Track {number} of {total}',
+    track: '{number} of {total}',
     year: 'Year',
     status: 'Status',
     stack: 'Stack',
@@ -61,22 +63,29 @@ export const en: Dictionary = {
       'in-progress': 'In progress',
       archived: 'Archived',
     },
-    viewRepository: 'View the repository on GitHub',
+    viewRepository: 'GitHub repository',
     privateRepository: 'Private repository',
-    previous: 'Previous track',
-    next: 'Next track',
-    trackNavigation: 'Other tracks',
+    code: 'Code',
+    codeOf: 'Code of {title} on GitHub',
+    reading: 'Worth reading in the code',
+    previous: 'Previous project',
+    next: 'Next project',
+    trackNavigation: 'Other projects',
   },
 
   notes: {
-    heading: 'Liner notes',
+    heading: 'About',
     nowHeading: 'Right now',
     pathHeading: 'Background',
     veilleHeading: 'Technology watch',
+    listeningHeading: 'On the side',
+    listeningLink: 'What I listen to',
   },
 
   listening: {
     heading: 'Listening',
+    description:
+      'The music Tom B. is listening to, to be handled: sleeves to turn over and a disc whose gleam is worked out.',
     intro:
       'I listen to a lot of Japanese music, from every era. These are the tracks of the moment.',
     groups: {
@@ -170,7 +179,7 @@ export const en: Dictionary = {
 
   notFound: {
     title: 'Page not found',
-    eyebrow: 'Missing track',
+    eyebrow: 'Error 404',
     body: 'This page does not exist, or it has moved.',
     back: 'Back to the home page',
   },

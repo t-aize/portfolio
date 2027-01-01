@@ -69,7 +69,40 @@ describe('pages', () => {
   })
 
   test('a private project is described, never linked', () => {
-    expect(findTrack('wyck')?.project.repository).toBeUndefined()
+    for (const slug of ['wyck', 'odm']) {
+      const project = findTrack(slug)?.project
+      expect(project?.repository).toBeUndefined()
+      expect(project?.reading).toBeUndefined()
+      // No address in the text either, in any language.
+      expect(JSON.stringify(project)).not.toMatch(/https?:|github\.com/u)
+    }
+  })
+
+  test('the three main projects show their architecture, their choices and their numbers', () => {
+    for (const slug of ['wyck', 'odm', 'cvault']) {
+      const body = findTrack(slug)?.project.body
+      for (const passages of [body?.fr ?? [], body?.en ?? []]) {
+        expect(passages.filter((passage) => passage.diagram !== undefined)).toHaveLength(1)
+        expect(passages.flatMap((passage) => passage.points ?? [])).toHaveLength(3)
+        expect(passages.flatMap((passage) => passage.measures ?? [])).toHaveLength(4)
+      }
+    }
+  })
+
+  test('both languages of a project are built the same way', () => {
+    for (const { body } of projects) expect(keyPaths(body.en)).toEqual(keyPaths(body.fr))
+  })
+
+  test('a public project says what to read first, and its files exist', async () => {
+    for (const project of projects) {
+      if (project.repository !== undefined) expect(project.reading?.length).toBeGreaterThan(1)
+    }
+    // Only the files of this repository can be looked up from here.
+    const own = findTrack('portfolio')?.project.reading ?? []
+    const found = await Promise.all(
+      own.map((file) => Bun.file(path.join(root, file.path)).exists()),
+    )
+    expect(found).not.toContain(false)
   })
 })
 

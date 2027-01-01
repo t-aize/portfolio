@@ -1,5 +1,5 @@
 /**
- * Downloads the cover of every release of the Listening section.
+ * Downloads the cover of every release of the Listening page.
  *
  * Why a script and not a hot link: the site is static and makes no third-party request while a
  * visitor reads it. The covers are fetched once, here, and committed with the site.

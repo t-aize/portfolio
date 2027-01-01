@@ -8,7 +8,7 @@ CV: https://thisistom.dev/cv
 /* THANKS */
 Typefaces: Newsreader (Production Type), Geist Mono (Vercel), Shippori Mincho (FONTDASU)
 Icons: Lucide
-Music: the artists and labels of the releases shown in the Listening section
+Music: the artists and labels of the releases shown on the Listening page
 Artwork: the official covers, credited one by one on the page
 
 /* SITE */

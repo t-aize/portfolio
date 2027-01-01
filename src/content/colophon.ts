@@ -82,7 +82,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     keyboard: {
       heading: 'Au clavier',
       paragraphs: [
-        'Tout se fait au clavier. Dans le catalogue, les flèches haut et bas, ou J et K, passent d’une piste à l’autre. Les mots annotés s’ouvrent quand on y arrive avec Tab et se referment avec Échap. Dans la démo de Wyck, les flèches déplacent le stop.',
+        'Tout se fait au clavier. Dans la liste des projets, les flèches haut et bas, ou J et K, passent de l’un à l’autre. Les mots annotés s’ouvrent quand on y arrive avec Tab et se referment avec Échap. Dans la démo de Wyck, les flèches déplacent le stop.',
       ],
     },
     source: {
@@ -141,7 +141,7 @@ export const colophon: Localized<Readonly<Record<ColophonSection, TextSection>>>
     keyboard: {
       heading: 'With a keyboard',
       paragraphs: [
-        'Everything works with a keyboard. In the catalogue, the up and down arrows, or J and K, move from one track to the next. Annotated words open when you reach them with Tab and close with Escape. In the Wyck demo, the arrows move the stop.',
+        'Everything works with a keyboard. In the list of projects, the up and down arrows, or J and K, move from one to the next. Annotated words open when you reach them with Tab and close with Escape. In the Wyck demo, the arrows move the stop.',
       ],
     },
     source: {

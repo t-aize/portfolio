@@ -58,6 +58,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link to="/{-$locale}/ecoute" params={localeParams(locale)} className={QUIET_LINK}>
+                {t.nav.listening}
+              </Link>
+            </li>
+            <li>
               <Link to="/{-$locale}/cv" params={localeParams(locale)} className={QUIET_LINK}>
                 {t.nav.cv}
               </Link>

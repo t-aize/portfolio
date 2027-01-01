@@ -33,3 +33,11 @@ export const site = {
 } as const
 
 export type Site = typeof site
+
+/**
+ * The address of a profile or of a repository, in short: `https://www.linkedin.com/in/someone/`
+ * gives `in/someone`, and `https://github.com/someone/thing` gives `someone/thing`.
+ */
+export function profileHandle(url: string): string {
+  return new URL(url).pathname.replaceAll(/^\/|\/$/gu, '')
+}

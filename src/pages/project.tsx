@@ -1,9 +1,11 @@
 /**
  * A project page: one track of the catalogue, played in full.
  *
- * Structure: where the track sits ("Piste 02 sur 06"), its title, one sentence and the small
+ * Structure: where the project sits ("Projets / 02 sur 06"), its title, one sentence and the small
  * print (year, state, stack, source); the demonstration of the project, large; then the text,
- * in short parts with their heading on the side. It ends with the previous and next tracks.
+ * in short parts with their heading on the side: words, and when there are some the drawing of
+ * the architecture, the choices and the measures. A public project then says which files to open
+ * first. The page ends with the previous and next projects.
  *
  * The title carries the same `view-transition-name` as its row in the tracklist: arriving from
  * the list, the title travels here instead of fading.
@@ -13,11 +15,15 @@
  */
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import type { ReactNode } from 'react'
 
 import { ExternalLink } from '#/components/external-link'
+import { GitHubIcon } from '#/components/icons'
 import { stopId } from '#/components/navigation'
 import { projects, type Track } from '#/content/projects'
-import type { Project } from '#/content/schema'
+import type { CodeLink, Passage, Project } from '#/content/schema'
+import { profileHandle } from '#/content/site'
+import { Diagram } from '#/features/architecture/diagram'
 import { ProjectFigure } from '#/features/figures/project-figure'
 import { trackParams, trackTitleStyle } from '#/features/tracklist/track'
 import { useTranslation } from '#/hooks/use-locale'
@@ -81,10 +87,13 @@ export function ProjectPage({ track }: ProjectPageProps) {
               {project.repository === undefined ? (
                 <span className="tracking-[0.08em] normal-case">{t.project.privateRepository}</span>
               ) : (
-                <ExternalLink href={project.repository} className="text-link">
-                  GitHub
-                  <span className="sr-only">: {t.project.viewRepository}</span>
-                </ExternalLink>
+                <span className="flex items-center gap-2.5 font-serif text-xl tracking-normal normal-case">
+                  <GitHubIcon className="size-5 shrink-0" />
+                  <ExternalLink href={project.repository} className="text-link">
+                    <span className="sr-only">{t.project.viewRepository}: </span>
+                    {profileHandle(project.repository)}
+                  </ExternalLink>
+                </span>
               )}
             </dd>
           </dl>
@@ -97,15 +106,15 @@ export function ProjectPage({ track }: ProjectPageProps) {
 
       <div className="mt-14 lg:mt-20">
         {project.body[locale].map((passage) => (
-          <section
-            key={passage.heading}
-            data-reveal="row"
-            className="border-rule grid gap-x-12 gap-y-3 border-t py-7 lg:grid-cols-[18rem_minmax(0,1fr)] lg:py-9"
-          >
-            <h2 className="text-2xl lg:text-3xl">{passage.heading}</h2>
-            <p className="max-w-[60ch] text-xl leading-relaxed">{passage.text}</p>
-          </section>
+          <Part key={passage.heading} heading={passage.heading}>
+            <PassageContent passage={passage} />
+          </Part>
         ))}
+        {project.repository === undefined || project.reading === undefined ? null : (
+          <Part heading={t.project.reading}>
+            <Reading repository={project.repository} files={project.reading} />
+          </Part>
+        )}
       </div>
 
       <nav
@@ -122,6 +131,79 @@ export function ProjectPage({ track }: ProjectPageProps) {
         </div>
       </nav>
     </article>
+  )
+}
+
+/** A part of the text: its heading on the side, what it says beside it. */
+function Part({ heading, children }: { readonly heading: string; readonly children: ReactNode }) {
+  return (
+    <section
+      data-reveal="row"
+      className="border-rule grid gap-x-12 gap-y-4 border-t py-7 lg:grid-cols-[18rem_minmax(0,1fr)] lg:py-9"
+    >
+      <h2 className="text-2xl lg:text-3xl">{heading}</h2>
+      <div className="min-w-0 space-y-8">{children}</div>
+    </section>
+  )
+}
+
+/** What a passage holds. Numbers come before the sentence that says where they come from. */
+function PassageContent({ passage }: { readonly passage: Passage }) {
+  const { text, diagram, points, measures } = passage
+
+  return (
+    <>
+      {measures === undefined ? null : (
+        <dl className="grid max-w-[46rem] gap-x-10 gap-y-7 sm:grid-cols-2">
+          {measures.map(({ value, label }) => (
+            <div key={label} className="flex flex-col-reverse justify-end gap-1.5">
+              <dt className="max-w-[32ch] text-lg leading-snug">{label}</dt>
+              <dd className="text-accent text-4xl leading-none font-[450] tracking-[-0.02em] lg:text-5xl">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {text === undefined ? null : <p className="max-w-[60ch] text-xl leading-relaxed">{text}</p>}
+      {diagram === undefined ? null : <Diagram rows={diagram} />}
+      {points === undefined ? null : (
+        <ul className="space-y-7">
+          {points.map((point) => (
+            <li key={point.title} className="max-w-[60ch]">
+              <h3 className="text-xl font-[600]">{point.title}</h3>
+              <p className="mt-1.5 text-xl leading-relaxed">{point.text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  )
+}
+
+interface ReadingProps {
+  readonly repository: string
+  readonly files: readonly CodeLink[]
+}
+
+/** The files of a public repository to open first, each with the reason to. */
+function Reading({ repository, files }: ReadingProps) {
+  const { locale } = useTranslation()
+
+  return (
+    <ul className="space-y-5">
+      {files.map(({ path, lines, why }) => (
+        <li key={path} className="max-w-[60ch]">
+          <ExternalLink
+            href={`${repository}/blob/main/${path}${lines === undefined ? '' : `#${lines}`}`}
+            className="text-link font-mono text-base [overflow-wrap:anywhere]"
+          >
+            {path}
+          </ExternalLink>
+          <p className="mt-1 text-xl leading-snug">{why[locale]}</p>
+        </li>
+      ))}
+    </ul>
   )
 }
 

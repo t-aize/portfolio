@@ -8,6 +8,7 @@ import { fireEvent, screen, within } from '@testing-library/react'
 import { releases } from '#/content/listening'
 import { path } from '#/content/profile'
 import { projects } from '#/content/projects'
+import { site } from '#/content/site'
 import { Cover } from '#/features/cover/cover'
 import { ProjectFigure } from '#/features/figures/project-figure'
 import { Timeline } from '#/features/liner-notes/timeline'
@@ -21,6 +22,9 @@ afterEach(() => {
   delete document.documentElement.dataset['motion']
   onTracklistPointerLeave()
 })
+
+/** Where the link of this name goes. */
+const href = (name: RegExp) => screen.getByRole('link', { name }).getAttribute('href')
 
 describe('<Cover>', () => {
   test('the name is the page heading, and three facts follow as a description list', async () => {
@@ -58,6 +62,13 @@ describe('<Cover>', () => {
     expect(screen.getByRole('link', { name: 'Wyck' })).toHaveAttribute('href', '/catalogue/wyck')
   })
 
+  test('the projects, the code and the CV are one press away', async () => {
+    await renderAt('/en', <Cover />)
+    expect(href(/^See the projects$/u)).toBe('#catalogue')
+    expect(href(/^GitHub/u)).toBe(site.links.github)
+    expect(href(/^Read the CV$/u)).toBe('/en/cv')
+  })
+
   test('an annotated word opens its note, and Escape closes it', async () => {
     await renderAt('/', <Cover />)
     const word = screen.getByRole('button', { name: 'bureau' })
@@ -65,26 +76,42 @@ describe('<Cover>', () => {
 
     fireEvent.click(word)
     expect(word).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('note')).toHaveTextContent('GPUI')
+    expect(screen.getByRole('note')).toHaveTextContent('Tauri')
 
     fireEvent.keyDown(word, { key: 'Escape' })
     expect(word).toHaveAttribute('aria-expanded', 'false')
   })
 })
 
+/** The links to the pages of the projects, without those to their code. */
+const trackLinks = (container: HTMLElement) => [
+  ...container.querySelectorAll<HTMLElement>('a[data-track]'),
+]
+
 describe('<Tracklist>', () => {
-  test('one link per project, named by its title alone', async () => {
-    await renderAt('/', <Tracklist />)
-    const links = screen.getAllByRole('link')
+  test('one link per project page, named by its title alone', async () => {
+    const { container } = await renderAt('/', <Tracklist />)
+    const links = trackLinks(container)
 
     expect(links).toHaveLength(projects.length)
     expect(links[0]).toHaveAccessibleName(projects[0]?.title)
     expect(links[0]).toHaveAttribute('href', `/catalogue/${projects[0]?.slug}`)
   })
 
+  test('a public project links to its code, a private one says that it is private', async () => {
+    await renderAt('/en', <Tracklist />)
+    const open = projects.filter((project) => project.repository !== undefined)
+    const code = screen.getAllByRole('link', { name: /^Code of/u })
+
+    expect(code.map((link) => link.getAttribute('href'))).toEqual(
+      open.map((project) => project.repository ?? ''),
+    )
+    expect(screen.getAllByText('Private repository')).toHaveLength(projects.length - open.length)
+  })
+
   test('the arrows and j / k move focus between tracks', async () => {
-    await renderAt('/', <Tracklist />)
-    const links = screen.getAllByRole('link')
+    const { container } = await renderAt('/', <Tracklist />)
+    const links = trackLinks(container)
     links[0]?.focus()
 
     fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowDown' })

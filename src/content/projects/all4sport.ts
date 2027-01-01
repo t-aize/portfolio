@@ -55,4 +55,27 @@ export const all4sport: Project = {
     ],
   },
   repository: 'https://github.com/t-aize/all4sport',
+  reading: [
+    {
+      path: 'config/auth.php',
+      why: {
+        fr: 'Les deux connexions, clients et employés, tenues à part.',
+        en: 'The two logins, customers and employees, kept apart.',
+      },
+    },
+    {
+      path: 'app/Http/Requests/BackOffice/LoginRequest.php',
+      why: {
+        fr: 'La connexion de l’équipe, avec sa propre limite de tentatives.',
+        en: 'The staff login, with its own limit on attempts.',
+      },
+    },
+    {
+      path: 'tests/Feature/BackOffice/AuthenticationTest.php',
+      why: {
+        fr: 'Les tests de cette séparation : un client connecté n’ouvre pas l’espace de l’équipe.',
+        en: 'The tests of that separation: a logged-in customer cannot open the staff area.',
+      },
+    },
+  ],
 }

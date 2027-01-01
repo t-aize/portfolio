@@ -14,7 +14,7 @@ import { SideFlip } from '#/features/side-flip/side-flip'
 import { renderAt } from '../helpers/render'
 
 describe('<Spine>', () => {
-  test('is a navigation landmark listing the five stops of the journey, in order', async () => {
+  test('is a navigation landmark listing the four stops of the journey, in order', async () => {
     await renderAt('/', <Spine />)
     const journey = screen.getByRole('navigation', { name: 'Parcours' })
     const stops = within(journey).getAllByRole('link')
@@ -23,28 +23,27 @@ describe('<Spine>', () => {
       '#top',
       '#catalogue',
       '#notes',
-      '#listening',
       '#contact',
     ])
     // The number printed on the spine is decoration: the name of a stop is its label alone.
-    expect(stops[0]).toHaveAccessibleName('Pochette')
-    expect(stops[3]).toHaveAccessibleName('Écoute')
+    expect(stops[0]).toHaveAccessibleName('Accueil')
+    expect(stops[1]).toHaveAccessibleName('Projets')
   })
 
   test('on the home page the stops are in-page anchors', async () => {
     await renderAt('/', <Spine />)
-    expect(screen.getByRole('link', { name: 'Écoute' })).toHaveAttribute('href', '#listening')
+    expect(screen.getByRole('link', { name: 'Projets' })).toHaveAttribute('href', '#catalogue')
   })
 
   test('elsewhere they lead back to the home page, in the current language', async () => {
     await renderAt('/en/colophon', <Spine />)
-    expect(screen.getByRole('link', { name: 'Listening' })).toHaveAttribute('href', '/en#listening')
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/en#notes')
   })
 
   test('a project page marks the catalogue as its section', async () => {
     await renderAt('/catalogue/wyck', <Spine />)
-    expect(screen.getByRole('link', { name: 'Catalogue' })).toHaveAttribute('aria-current', 'true')
-    expect(screen.getByRole('link', { name: 'Notes' })).not.toHaveAttribute('aria-current')
+    expect(screen.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'true')
+    expect(screen.getByRole('link', { name: 'À propos' })).not.toHaveAttribute('aria-current')
   })
 
   test('in English too, where the home page is the start of every address', async () => {
