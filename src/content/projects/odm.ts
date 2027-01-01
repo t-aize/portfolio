@@ -3,11 +3,10 @@ import type { Diagram, Project } from '../schema'
 /**
  * ODM, the network monitoring tool of an Alstom site, built over two internships.
  *
- * The repository is private and confidential: no `repository` field, so the page renders no
- * link, and nothing here goes deeper than its README and its architecture document already
- * say in general terms (the stack, the scale, the main decisions). No host, address, building
- * or internal name is printed, and nothing on how the tool is secured, how it performed
- * or how long it takes to confirm a failure.
+ * The repository stays private: no `repository` field, so the page renders no link, and no code
+ * is quoted. The rest can be told: the stack, the decisions, and the numbers of its
+ * architecture document (the load test is `pnpm test:load`, on made-up devices). No host,
+ * address, building or internal name is printed, and nothing on how the tool is secured.
  *
  * Dates: first internship in June and July 2026 (first version on Next.js, tRPC, Drizzle and
  * SQLite), second from 16 November to 18 December 2026 (the rebuild, version 1.0.0 on
@@ -123,17 +122,20 @@ export const odm: Project = {
       },
       {
         heading: 'La difficulté',
-        text: 'Un ping perdu est normal, et un switch en panne fait taire tout ce qui est branché derrière lui. Un équipement n’est donc déclaré en panne qu’après plusieurs contrôles de suite sans réponse, et quand un switch tombe, les équipements derrière lui ne déclenchent qu’une seule alerte. En échange, l’inventaire doit dire correctement quel équipement dépend de quel autre. Ce que j’en retiens : une bonne alerte est une alerte confirmée.',
+        text: 'Un ping perdu est normal, et un switch en panne fait taire tout ce qui est branché derrière lui. Un équipement n’est donc déclaré en panne qu’après trois contrôles de suite sans réponse, et quand un switch tombe, les équipements derrière lui ne déclenchent qu’une seule alerte. En échange, l’inventaire doit dire correctement quel équipement dépend de quel autre. Ce que j’en retiens : une bonne alerte est une alerte confirmée.',
       },
       {
         heading: 'Le résultat',
         measures: [
           { value: '600+', label: 'équipements surveillés' },
-          { value: '1', label: 'alerte par panne, et non une par équipement touché' },
-          { value: '0', label: 'réglage à faire sur les équipements' },
-          { value: '1', label: 'commande pour tout installer, avec Docker Compose' },
+          { value: '90 s', label: 'environ, pour confirmer une panne' },
+          {
+            value: '290 ms',
+            label: 'environ, pour qu’un changement arrive à l’écran, dans 95 % des cas',
+          },
+          { value: '0', label: 'message perdu, sur 75 000 envoyés pendant le test' },
         ],
-        text: 'Le projet s’est achevé avec le second stage : il est terminé, et archivé. Son code est confidentiel, donc cette page en donne les grandes lignes, sans lien ni capture.',
+        text: 'Les deux derniers chiffres viennent d’un test de charge sur un ordinateur de développement : 600 équipements inventés changent d’état en même temps, devant 25 écrans ouverts. Il ne mesure pas les pings eux-mêmes, qui demandent un vrai réseau. Tout s’installe en une commande, avec Docker Compose. Le projet s’est achevé avec le second stage : il est terminé, et archivé. Son code reste privé.',
       },
     ],
     en: [
@@ -169,17 +171,17 @@ export const odm: Project = {
       },
       {
         heading: 'The hard part',
-        text: 'A lost ping is normal, and a switch that fails silences everything plugged in behind it. So a device is only declared down after several checks in a row without an answer, and when a switch fails, the devices behind it raise a single alert. In return, the inventory has to say correctly which device depends on which. What I take from it: a good alert is a confirmed one.',
+        text: 'A lost ping is normal, and a switch that fails silences everything plugged in behind it. So a device is only declared down after three checks in a row without an answer, and when a switch fails, the devices behind it raise a single alert. In return, the inventory has to say correctly which device depends on which. What I take from it: a good alert is a confirmed one.',
       },
       {
         heading: 'The result',
         measures: [
           { value: '600+', label: 'devices watched' },
-          { value: '1', label: 'alert per failure, not one per device affected' },
-          { value: '0', label: 'settings to change on the devices' },
-          { value: '1', label: 'command to install everything, with Docker Compose' },
+          { value: '90 s', label: 'or so, to confirm a failure' },
+          { value: '290 ms', label: 'or so, for a change to reach the screen, in 95% of cases' },
+          { value: '0', label: 'messages lost, out of 75,000 sent during the test' },
         ],
-        text: 'The project ended with the second internship: it is finished, and archived. Its code is confidential, so this page gives the main lines, without a link or a screenshot.',
+        text: 'The last two numbers come from a load test on a development machine: 600 made-up devices change state at the same time, in front of 25 open screens. It does not measure the pings themselves, which need a real network. Everything installs with one command, with Docker Compose. The project ended with the second internship: it is finished, and archived. Its code stays private.',
       },
     ],
   },

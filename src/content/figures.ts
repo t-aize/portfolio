@@ -34,7 +34,7 @@ export interface FigureCopy {
     readonly plug: string
     readonly devices: Readonly<Record<'computer' | 'printer' | 'phone' | 'camera' | 'wifi', string>>
     readonly calm: string
-    /** `{name}` */
+    /** `{name}`, `{lost}` */
     readonly losing: string
     /** `{name}`, `{count}` */
     readonly down: string
@@ -100,7 +100,7 @@ export const figures: Localized<FigureCopy> = {
         wifi: 'Wi-Fi',
       },
       calm: 'Tout répond. Personne n’est dérangé.',
-      losing: 'Le switch {name} ne répond plus. ODM repose la question, pour être sûr.',
+      losing: 'Le switch {name} ne répond plus : {lost} sur 3. ODM attend d’être sûr.',
       down: 'Le switch {name} est en panne. Les {count} appareils branchés dessus vont bien, on ne peut juste plus les joindre.',
       without: 'Sans ODM',
       with: 'Avec ODM',
@@ -176,7 +176,7 @@ export const figures: Localized<FigureCopy> = {
         wifi: 'Wi-Fi',
       },
       calm: 'Everything answers. Nobody is disturbed.',
-      losing: 'Switch {name} stopped answering. ODM asks again, to be sure.',
+      losing: 'Switch {name} stopped answering: {lost} out of 3. ODM waits to be sure.',
       down: 'Switch {name} is down. The {count} devices plugged into it are fine, they just cannot be reached.',
       without: 'Without ODM',
       with: 'With ODM',
