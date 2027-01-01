@@ -175,7 +175,7 @@ describe('demonstrations', () => {
 
     // Nothing is announced before the failure is confirmed.
     fireEvent.click(screen.getByRole('button', { name: 'Switch A unplug' }))
-    expect(screen.getByRole('status')).toHaveTextContent('0 out of 3')
+    expect(screen.getByRole('status')).toHaveTextContent('ODM asks again')
     expect(alerts()).toEqual(['nothing to report', 'nothing to report'])
   })
 })

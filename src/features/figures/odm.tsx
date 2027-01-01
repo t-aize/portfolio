@@ -8,7 +8,7 @@
  *
  * It opens on the failure, because most readers never touch a drawing: the idea is there without
  * a click. Plugging the switch back in, or unplugging another one, plays it from the start:
- * three questions have to be lost before anything is said.
+ * several questions have to be lost before anything is said.
  *
  * The network is invented. It looks like no real one.
  */
@@ -60,7 +60,7 @@ function cableToDevice(x: number, index: number, seed: number): string {
   return `${linePath({ x: x + side, y: 57.5 }, bend, seed)} ${linePath(bend, { x: x + side * 4, y: 84 }, seed + 1)}`
 }
 
-/** Questions lost before a failure is announced. */
+/** Questions lost before a failure is announced: a number for the drawing, not a setting of ODM. */
 const CONFIRMED = 3
 const PING_MS = 750
 
@@ -103,7 +103,7 @@ export function OdmFigure() {
   const sentence =
     cut === undefined
       ? copy.calm
-      : interpolateText(down ? copy.down : copy.losing, { name: cut, lost, count: behind })
+      : interpolateText(down ? copy.down : copy.losing, { name: cut, count: behind })
 
   return (
     <FigureFrame title={copy.title} hint={copy.hint}>
