@@ -75,7 +75,7 @@ export interface CodeLink {
 
 /** One track of the catalogue. Track numbers are not stored: they come from the list order. */
 export interface Project {
-  /** URL segment under `/catalogue`. Also names the shared-element transition of the title. */
+  /** URL segment under `/projects`. Also names the shared-element transition of the title. */
   readonly slug: string
   /** Proper noun, identical in every language. */
   readonly title: string

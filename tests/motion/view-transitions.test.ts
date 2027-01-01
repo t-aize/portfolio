@@ -21,12 +21,12 @@ describe('resolveTransitionTypes', () => {
   })
 
   test('going into a project is "deeper", coming back "shallower"', () => {
-    expect(resolveTransitionTypes(change('/', '/catalogue/wyck'))).toEqual(['deeper'])
-    expect(resolveTransitionTypes(change('/en/catalogue/wyck', '/en'))).toEqual(['shallower'])
+    expect(resolveTransitionTypes(change('/', '/projects/wyck'))).toEqual(['deeper'])
+    expect(resolveTransitionTypes(change('/en/projects/wyck', '/en'))).toEqual(['shallower'])
   })
 
   test('two pages of the same depth are "lateral"', () => {
-    expect(resolveTransitionTypes(change('/catalogue/wyck', '/catalogue/cvault'))).toEqual([
+    expect(resolveTransitionTypes(change('/projects/wyck', '/projects/cvault'))).toEqual([
       'lateral',
     ])
   })

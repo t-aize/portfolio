@@ -61,7 +61,7 @@ export function Cover() {
         </dl>
         <ul className="arrive mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 text-xl [--at:1.5]">
           <li>
-            <a href={`#${stopId('catalogue')}`} className="pill block px-5 py-2" data-on="">
+            <a href={`#${stopId('projects')}`} className="pill block px-5 py-2" data-on="">
               {t.home.seeProjects}
             </a>
           </li>

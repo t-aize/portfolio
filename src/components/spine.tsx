@@ -95,12 +95,12 @@ export function Spine() {
       <div className="flex flex-col items-center gap-4">
         {/* The one page outside the journey that the spine names: it is what a jury looks for. */}
         <Link
-          to="/{-$locale}/veille"
+          to="/{-$locale}/tech-watch"
           params={localeParams(locale)}
-          aria-current={path === '/veille' ? 'page' : undefined}
+          aria-current={path === '/tech-watch' ? 'page' : undefined}
           className="small-print text-ink-soft ease-kyu hover:text-ink aria-[current]:text-accent px-1 py-2 transition-colors duration-(--dur-kyu) [writing-mode:vertical-rl]"
         >
-          {t.nav.veille}
+          {t.nav.techWatch}
         </Link>
         <LocaleSwitch className="small-print text-ink-soft ease-kyu hover:text-ink px-1 py-2 transition-colors duration-(--dur-kyu)" />
         <SideFlip />

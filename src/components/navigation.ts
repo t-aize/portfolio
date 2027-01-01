@@ -10,7 +10,7 @@
 import type { Dictionary } from '#/content/i18n'
 import type { JapaneseKey } from '#/content/japanese'
 
-export type StopKey = 'cover' | 'catalogue' | 'notes' | 'contact'
+export type StopKey = 'cover' | 'projects' | 'about' | 'contact'
 
 export interface Stop {
   readonly key: StopKey
@@ -22,8 +22,8 @@ export interface Stop {
 
 export const STOPS: readonly Stop[] = [
   { key: 'cover', id: 'top' },
-  { key: 'catalogue', id: 'catalogue', gloss: 'works' },
-  { key: 'notes', id: 'notes', gloss: 'about' },
+  { key: 'projects', id: 'projects', gloss: 'works' },
+  { key: 'about', id: 'about', gloss: 'about' },
   { key: 'contact', id: 'contact', gloss: 'contact' },
 ]
 
@@ -32,8 +32,8 @@ export type StopLabel = Extract<keyof Dictionary['nav'], StopKey>
 
 const STOP_IDS: Readonly<Record<StopKey, string>> = {
   cover: 'top',
-  catalogue: 'catalogue',
-  notes: 'notes',
+  projects: 'projects',
+  about: 'about',
   contact: 'contact',
 }
 
@@ -49,8 +49,8 @@ export function stopNumber(key: StopKey): string {
 
 /**
  * The stop a deep page belongs to, from its locale-free path. A project page sits under the
- * catalogue; the colophon and the not-found page belong to no stop.
+ * projects; the colophon and the not-found page belong to no stop.
  */
 export function parentStop(path: string): StopKey | undefined {
-  return path.startsWith('/catalogue/') ? 'catalogue' : undefined
+  return path.startsWith('/projects/') ? 'projects' : undefined
 }

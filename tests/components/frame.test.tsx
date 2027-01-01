@@ -21,8 +21,8 @@ describe('<Spine>', () => {
 
     expect(stops.map((stop) => stop.getAttribute('href'))).toEqual([
       '#top',
-      '#catalogue',
-      '#notes',
+      '#projects',
+      '#about',
       '#contact',
     ])
     // The number printed on the spine is decoration: the name of a stop is its label alone.
@@ -32,22 +32,22 @@ describe('<Spine>', () => {
 
   test('on the home page the stops are in-page anchors', async () => {
     await renderAt('/', <Spine />)
-    expect(screen.getByRole('link', { name: 'Projets' })).toHaveAttribute('href', '#catalogue')
+    expect(screen.getByRole('link', { name: 'Projets' })).toHaveAttribute('href', '#projects')
   })
 
   test('elsewhere they lead back to the home page, in the current language', async () => {
     await renderAt('/en/colophon', <Spine />)
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/en#notes')
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/en#about')
   })
 
   test('a project page marks the catalogue as its section', async () => {
-    await renderAt('/catalogue/wyck', <Spine />)
+    await renderAt('/projects/wyck', <Spine />)
     expect(screen.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'true')
     expect(screen.getByRole('link', { name: 'À propos' })).not.toHaveAttribute('aria-current')
   })
 
   test('in English too, where the home page is the start of every address', async () => {
-    await renderAt('/en/catalogue/wyck', <Spine />)
+    await renderAt('/en/projects/wyck', <Spine />)
     const journey = screen.getByRole('navigation', { name: 'Journey' })
     const current = within(journey)
       .getAllByRole('link')
@@ -57,10 +57,13 @@ describe('<Spine>', () => {
 
   test('names the technology watch, and marks it when it is the current page', async () => {
     await renderAt('/en', <Spine />)
-    expect(screen.getByRole('link', { name: 'Tech watch' })).toHaveAttribute('href', '/en/veille')
+    expect(screen.getByRole('link', { name: 'Tech watch' })).toHaveAttribute(
+      'href',
+      '/en/tech-watch',
+    )
     expect(screen.getByRole('link', { name: 'Tech watch' })).not.toHaveAttribute('aria-current')
 
-    await renderAt('/veille', <Spine />)
+    await renderAt('/tech-watch', <Spine />)
     expect(screen.getAllByRole('link', { name: 'Veille' }).at(-1)).toHaveAttribute(
       'aria-current',
       'page',
@@ -68,10 +71,10 @@ describe('<Spine>', () => {
   })
 
   test('offers the same page in the other language, named in that language', async () => {
-    await renderAt('/catalogue/wyck', <Spine />)
+    await renderAt('/projects/wyck', <Spine />)
     const link = screen.getByRole('link', { name: 'English' })
 
-    expect(link).toHaveAttribute('href', '/en/catalogue/wyck')
+    expect(link).toHaveAttribute('href', '/en/projects/wyck')
     expect(link).toHaveAttribute('hreflang', 'en')
     expect(link).toHaveAttribute('lang', 'en')
   })

@@ -26,7 +26,7 @@ export interface LocationChange {
   readonly pathChanged: boolean
 }
 
-/** How far a locale-free path is from the home page: `/` is 0, `/catalogue/wyck` is 2. */
+/** How far a locale-free path is from the home page: `/` is 0, `/projects/wyck` is 2. */
 function depth(path: string): number {
   return path.split('/').filter(Boolean).length
 }

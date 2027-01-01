@@ -6,6 +6,48 @@
   "outputDirectory": "dist/client",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/veille",
+      "destination": "/tech-watch",
+      "permanent": true
+    },
+    {
+      "source": "/en/veille",
+      "destination": "/en/tech-watch",
+      "permanent": true
+    },
+    {
+      "source": "/ecoute",
+      "destination": "/listening",
+      "permanent": true
+    },
+    {
+      "source": "/en/ecoute",
+      "destination": "/en/listening",
+      "permanent": true
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/legal",
+      "permanent": true
+    },
+    {
+      "source": "/en/mentions-legales",
+      "destination": "/en/legal",
+      "permanent": true
+    },
+    {
+      "source": "/catalogue/:slug",
+      "destination": "/projects/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalogue/:slug",
+      "destination": "/en/projects/:slug",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

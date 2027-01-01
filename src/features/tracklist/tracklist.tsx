@@ -272,7 +272,7 @@ function TrackLink({ project }: { readonly project: Project }) {
   return (
     <Link
       data-track
-      to="/{-$locale}/catalogue/$slug"
+      to="/{-$locale}/projects/$slug"
       params={trackParams(locale, project.slug)}
       onKeyDown={moveBetweenTracks}
       className="outline-offset-8 after:absolute after:inset-0"

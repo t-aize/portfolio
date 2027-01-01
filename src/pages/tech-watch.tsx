@@ -3,7 +3,7 @@
  *
  * This page is read by a jury as much as by a visitor, so it is the plainest of the site: a
  * question, a method, facts in order, a synthesis, and a numbered list of dated sources that
- * every fact points to. The content is data (`content/veille.ts`); this file only lays it out.
+ * every fact points to. The content is data (`content/tech-watch.ts`); this file only lays it out.
  *
  * Layout: each part is a row, its heading on the left and its content on the right, the way
  * the colophon is set. Lists of dated facts keep a hairline between their rows, because they
@@ -26,11 +26,11 @@ import {
   sources,
   standards,
   takeaways,
+  type TechWatchEvent,
   timeline,
   updated,
-  type VeilleEvent,
   watchlist,
-} from '#/content/veille'
+} from '#/content/tech-watch'
 import { useTranslation } from '#/hooks/use-locale'
 import { formatDate } from '#/lib/dates'
 import { interpolateText } from '#/lib/interpolate'
@@ -42,19 +42,19 @@ const PART_HEADING = 'text-2xl lg:text-3xl'
 const DATED_ROW =
   'border-rule grid gap-x-8 gap-y-1 border-b py-3 last:border-b-0 sm:grid-cols-[11rem_minmax(0,1fr)]'
 
-export function VeillePage() {
+export function TechWatchPage() {
   const { locale, t } = useTranslation()
-  const headings = t.veille.headings
+  const headings = t.techWatch.headings
 
   return (
     <article>
-      <PageHeader eyebrow={t.veille.eyebrow} title={t.veille.title} gloss="cipher" />
+      <PageHeader eyebrow={t.techWatch.eyebrow} title={t.techWatch.title} gloss="cipher" />
       <p className="small-print text-ink-soft">
-        {interpolateText(t.veille.updated, { date: formatDate(updated, locale) })}
+        {interpolateText(t.techWatch.updated, { date: formatDate(updated, locale) })}
       </p>
 
-      <section aria-labelledby="veille-question" className={PART}>
-        <h2 id="veille-question" className={PART_HEADING}>
+      <section aria-labelledby="tech-watch-question" className={PART}>
+        <h2 id="tech-watch-question" className={PART_HEADING}>
           {headings.question}
         </h2>
         <div>
@@ -71,8 +71,8 @@ export function VeillePage() {
         </div>
       </section>
 
-      <section aria-labelledby="veille-method" data-reveal="row" className={PART}>
-        <h2 id="veille-method" className={PART_HEADING}>
+      <section aria-labelledby="tech-watch-method" data-reveal="row" className={PART}>
+        <h2 id="tech-watch-method" className={PART_HEADING}>
           {headings.method}
         </h2>
         <div className="grid gap-x-12 gap-y-8 xl:grid-cols-2">
@@ -97,8 +97,8 @@ export function VeillePage() {
         </div>
       </section>
 
-      <section aria-labelledby="veille-standards" data-reveal="row" className={PART}>
-        <h2 id="veille-standards" className={PART_HEADING}>
+      <section aria-labelledby="tech-watch-standards" data-reveal="row" className={PART}>
+        <h2 id="tech-watch-standards" className={PART_HEADING}>
           {headings.standards}
         </h2>
         <ul>
@@ -127,22 +127,22 @@ export function VeillePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="veille-timeline" data-reveal="row" className={PART}>
-        <h2 id="veille-timeline" className={PART_HEADING}>
+      <section aria-labelledby="tech-watch-timeline" data-reveal="row" className={PART}>
+        <h2 id="tech-watch-timeline" className={PART_HEADING}>
           {headings.timeline}
         </h2>
         <DatedList events={timeline} />
       </section>
 
-      <section aria-labelledby="veille-deadlines" data-reveal="row" className={PART}>
-        <h2 id="veille-deadlines" className={PART_HEADING}>
+      <section aria-labelledby="tech-watch-deadlines" data-reveal="row" className={PART}>
+        <h2 id="tech-watch-deadlines" className={PART_HEADING}>
           {headings.deadlines}
         </h2>
         <DatedList events={deadlines} />
       </section>
 
-      <section aria-labelledby="veille-findings" data-reveal="row" className={PART}>
-        <h2 id="veille-findings" className={PART_HEADING}>
+      <section aria-labelledby="tech-watch-findings" data-reveal="row" className={PART}>
+        <h2 id="tech-watch-findings" className={PART_HEADING}>
           {headings.findings}
         </h2>
         <div>
@@ -186,8 +186,8 @@ export function VeillePage() {
         </div>
       </section>
 
-      <section aria-labelledby="veille-takeaways" data-reveal="row" className={PART}>
-        <h2 id="veille-takeaways" className={PART_HEADING}>
+      <section aria-labelledby="tech-watch-takeaways" data-reveal="row" className={PART}>
+        <h2 id="tech-watch-takeaways" className={PART_HEADING}>
           {headings.takeaways}
         </h2>
         <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
@@ -203,13 +203,13 @@ export function VeillePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="veille-sources" data-reveal="row" className={PART}>
+      <section aria-labelledby="tech-watch-sources" data-reveal="row" className={PART}>
         <div>
-          <h2 id="veille-sources" className={PART_HEADING}>
+          <h2 id="tech-watch-sources" className={PART_HEADING}>
             {headings.sources}
           </h2>
           <p className="small-print text-ink-soft mt-3 max-w-[30ch] leading-relaxed">
-            {t.veille.sourcesNote}
+            {t.techWatch.sourcesNote}
           </p>
         </div>
         <ol>
@@ -251,7 +251,7 @@ function sourceLanguage(url: string): 'fr' | 'en' {
 }
 
 interface DatedListProps {
-  readonly events: readonly VeilleEvent[]
+  readonly events: readonly TechWatchEvent[]
 }
 
 /** Dated facts, one per row: the date in small print, then the fact and its sources. */
@@ -276,7 +276,7 @@ function DatedList({ events }: DatedListProps) {
 }
 
 interface ReferencesProps {
-  /** Ids of the sources of the fact, as listed in `content/veille.ts`. */
+  /** Ids of the sources of the fact, as listed in `content/tech-watch.ts`. */
   readonly ids: readonly string[]
 }
 
@@ -292,7 +292,7 @@ function References({ ids }: ReferencesProps) {
           <a
             key={number}
             href={`#source-${number}`}
-            aria-label={interpolateText(t.veille.sourceReference, { number })}
+            aria-label={interpolateText(t.techWatch.sourceReference, { number })}
             className="text-accent ease-kyu hover:text-ink px-0.5 transition-colors duration-(--dur-kyu)"
           >
             [{number}]

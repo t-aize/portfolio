@@ -1,7 +1,7 @@
 /**
  * Locale primitives and the URL scheme of the site.
  *
- * Why this scheme: French is the author's language, so it owns the unprefixed URLs (`/`, `/notes`)
+ * Why this scheme: French is the author's language, so it owns the unprefixed URLs (`/`, `/cv`)
  * and English lives under `/en`. One optional path segment (`{-$locale}` in the route files)
  * carries the whole decision, every page exists as real prerendered HTML in both languages, and
  * search engines get one canonical URL per language (see `lib/seo.ts` for the hreflang side).
@@ -64,8 +64,8 @@ export function otherLocale(locale: Locale): Locale {
 /**
  * Splits a pathname into its locale and its locale-free path.
  *
- * @example splitLocale('/en/notes') // { locale: 'en', path: '/notes' }
- * @example splitLocale('/notes')    // { locale: 'fr', path: '/notes' }
+ * @example splitLocale('/en/cv') // { locale: 'en', path: '/cv' }
+ * @example splitLocale('/cv')    // { locale: 'fr', path: '/cv' }
  */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   const [, first, ...rest] = pathname.split('/')
@@ -79,7 +79,7 @@ export function splitLocale(pathname: string): { locale: Locale; path: string } 
  * Builds the public pathname of a locale-free path. No trailing slash, to match the canonical
  * URLs that the host serves (`trailingSlash: false` in vercel.json).
  *
- * @example localizePath('en', '/notes') // '/en/notes'
+ * @example localizePath('en', '/cv') // '/en/cv'
  * @example localizePath('fr', '/')      // '/'
  */
 export function localizePath(locale: Locale, path: string): string {

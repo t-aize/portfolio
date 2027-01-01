@@ -10,7 +10,7 @@
  * memory. When a figure could not be traced back to a dated publication, it was left out: the
  * previous version of this page quoted two adoption figures without a source, and they are gone.
  *
- * The title and the labels of the page are in the dictionaries (`veille`), so the routes can
+ * The title and the labels of the page are in the dictionaries (`techWatch`), so the routes can
  * name the page without loading this file: it is only downloaded by the page itself.
  *
  * How to update it: read the feeds of `watchlist`, add the publication to `sources`, add a line
@@ -22,7 +22,7 @@
 import type { Localized } from '#/lib/locale'
 
 /** A publication the page relies on. */
-export interface VeilleSource {
+export interface TechWatchSource {
   /** Stable key: facts point at it. */
   readonly id: string
   /** Title as published, in the language of the publication. */
@@ -36,7 +36,7 @@ export interface VeilleSource {
 }
 
 /** A standard, or a standard to come. */
-export interface VeilleStandard {
+export interface TechWatchStandard {
   readonly name: string
   /** Reference of the standard, when it has one. */
   readonly reference?: string
@@ -47,7 +47,7 @@ export interface VeilleStandard {
 }
 
 /** A dated fact, past or expected. */
-export interface VeilleEvent {
+export interface TechWatchEvent {
   /** `2024-08-13`, `2026-03`, or a bare year for a deadline. */
   readonly date: string
   readonly text: Localized
@@ -55,7 +55,7 @@ export interface VeilleEvent {
 }
 
 /** One point of the synthesis. */
-export interface VeilleFinding {
+export interface TechWatchFinding {
   readonly id: string
   readonly heading: Localized
   readonly paragraphs: Localized<readonly string[]>
@@ -63,7 +63,7 @@ export interface VeilleFinding {
 }
 
 /** A figure worth remembering, with where it comes from. */
-export interface VeilleFigure {
+export interface TechWatchFigure {
   readonly value: Localized
   readonly label: Localized
   readonly sources: readonly string[]
@@ -148,7 +148,7 @@ export const watchlist: readonly {
   },
 ]
 
-export const standards: readonly VeilleStandard[] = [
+export const standards: readonly TechWatchStandard[] = [
   {
     name: 'ML-KEM',
     reference: 'FIPS 203',
@@ -212,7 +212,7 @@ export const standards: readonly VeilleStandard[] = [
 ]
 
 /** What happened, oldest first. */
-export const timeline: readonly VeilleEvent[] = [
+export const timeline: readonly TechWatchEvent[] = [
   {
     date: '2016',
     text: {
@@ -376,7 +376,7 @@ export const timeline: readonly VeilleEvent[] = [
 ]
 
 /** What is expected, soonest first. */
-export const deadlines: readonly VeilleEvent[] = [
+export const deadlines: readonly TechWatchEvent[] = [
   {
     date: '2026',
     text: {
@@ -443,7 +443,7 @@ export const deadlines: readonly VeilleEvent[] = [
   },
 ]
 
-export const figures: readonly VeilleFigure[] = [
+export const figures: readonly TechWatchFigure[] = [
   {
     value: { fr: '73 %', en: '73%' },
     label: {
@@ -471,7 +471,7 @@ export const figures: readonly VeilleFigure[] = [
 ]
 
 /** The synthesis: what the facts add up to at the end of 2026. */
-export const findings: readonly VeilleFinding[] = [
+export const findings: readonly TechWatchFinding[] = [
   {
     id: 'deployment',
     heading: {
@@ -603,7 +603,7 @@ export const takeaways: readonly {
 ]
 
 /** The publications behind the page, by date. Their order gives them their number. */
-export const sources: readonly VeilleSource[] = [
+export const sources: readonly TechWatchSource[] = [
   {
     id: 'nist-2022',
     title: 'NIST Announces First Four Quantum-Resistant Cryptographic Algorithms',

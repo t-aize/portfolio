@@ -88,7 +88,7 @@ export function Record() {
         return
       }
       void navigate({
-        to: '/{-$locale}/catalogue/$slug',
+        to: '/{-$locale}/projects/$slug',
         params: trackParams(locale, pressed.slug),
       })
     },
@@ -167,7 +167,7 @@ export function Record() {
                 {t.home.record.playing}, {trackNumber(playing)}
               </span>
               <Link
-                to="/{-$locale}/catalogue/$slug"
+                to="/{-$locale}/projects/$slug"
                 params={trackParams(locale, project.slug)}
                 className="text-link pencil-link text-2xl font-[450]"
                 data-written={drop.band === playing && !parked ? '' : undefined}

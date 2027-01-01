@@ -21,20 +21,16 @@ export function HomePage() {
     <>
       <Cover />
 
-      <section
-        id={stopId('catalogue')}
-        aria-labelledby="catalogue-heading"
-        className={SECTION_CLASS}
-      >
+      <section id={stopId('projects')} aria-labelledby="projects-heading" className={SECTION_CLASS}>
         <div className={SECTION_HEAD_CLASS}>
-          <SectionHeading id="catalogue-heading" number={stopNumber('catalogue')} gloss="works">
-            {t.home.catalogueHeading}
+          <SectionHeading id="projects-heading" number={stopNumber('projects')} gloss="works">
+            {t.home.projectsHeading}
           </SectionHeading>
           <p
             data-reveal="rise"
             className="max-w-[40ch] text-xl leading-snug lg:pb-3 lg:text-2xl lg:leading-snug"
           >
-            {t.home.catalogueIntro}
+            {t.home.projectsIntro}
           </p>
         </div>
         <Tracklist />

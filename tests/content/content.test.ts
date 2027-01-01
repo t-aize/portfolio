@@ -57,7 +57,7 @@ describe('pages', () => {
   test('every project has a page, and no two share a slug', () => {
     const slugs = projects.map((project) => project.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
-    for (const slug of slugs) expect(contentPaths()).toContain(`/catalogue/${slug}`)
+    for (const slug of slugs) expect(contentPaths()).toContain(`/projects/${slug}`)
   })
 
   test('a track knows its neighbours', () => {

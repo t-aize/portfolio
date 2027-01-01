@@ -22,12 +22,12 @@ export const en: Dictionary = {
   nav: {
     home: 'Home',
     cover: 'Home',
-    catalogue: 'Projects',
-    notes: 'About',
+    projects: 'Projects',
+    about: 'About',
     listening: 'Listening',
     contact: 'Contact',
     colophon: 'Colophon',
-    veille: 'Tech watch',
+    techWatch: 'Tech watch',
     cv: 'CV',
     legal: 'Legal notice',
   },
@@ -43,9 +43,9 @@ export const en: Dictionary = {
     ],
     seeProjects: 'See the projects',
     seeCv: 'Read the CV',
-    catalogueHeading: 'Projects',
+    projectsHeading: 'Projects',
     otherProjects: 'Other projects',
-    catalogueIntro: 'What I am working on, and what I have finished.',
+    projectsIntro: 'What I am working on, and what I have finished.',
     record: {
       playing: 'On the record',
       hint: 'Spin the record, put the arm down on a project, press the label to turn it over.',
@@ -73,11 +73,11 @@ export const en: Dictionary = {
     trackNavigation: 'Other projects',
   },
 
-  notes: {
+  about: {
     heading: 'About',
     nowHeading: 'Right now',
     pathHeading: 'Background',
-    veilleHeading: 'Technology watch',
+    techWatchHeading: 'Technology watch',
     listeningHeading: 'On the side',
     listeningLink: 'What I listen to',
   },
@@ -128,7 +128,7 @@ export const en: Dictionary = {
     viewSource: 'Read the code on GitHub',
   },
 
-  veille: {
+  techWatch: {
     title: 'Post-quantum cryptography',
     eyebrow: 'Technology watch, BTS SIO',
     description:

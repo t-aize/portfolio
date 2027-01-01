@@ -46,10 +46,10 @@ export function ProjectPage({ track }: ProjectPageProps) {
           <Link
             to="/{-$locale}"
             params={localeParams(locale)}
-            hash={stopId('catalogue')}
+            hash={stopId('projects')}
             className="ease-kyu hover:text-ink transition-colors duration-(--dur-kyu)"
           >
-            {t.nav.catalogue}
+            {t.nav.projects}
           </Link>
           <span aria-hidden="true" className="text-accent mx-3">
             /
@@ -222,7 +222,7 @@ function NeighbourLink({ project, label, back = false }: NeighbourLinkProps) {
 
   return (
     <Link
-      to="/{-$locale}/catalogue/$slug"
+      to="/{-$locale}/projects/$slug"
       params={trackParams(locale, project.slug)}
       className="group inline-block"
     >

@@ -18,19 +18,22 @@ import { site } from './site.ts'
  * Locale-free paths of the fixed pages. The home page is the whole journey (cover, projects,
  * about, contact). Five pages live apart from it: the technology watch, the music, the CV, the
  * colophon and the legal notice.
+ *
+ * Paths are in English in both languages, like the code: only the text of a page is translated.
+ * A path that changes keeps its old address alive in the `redirects` of `vercel.json`.
  */
 export const STATIC_PATHS = [
   '/',
-  '/veille',
-  '/ecoute',
+  '/tech-watch',
+  '/listening',
   '/cv',
   '/colophon',
-  '/mentions-legales',
+  '/legal',
 ] as const
 
 /** Locale-free path of a project page. */
 export function projectPath(slug: string): string {
-  return `/catalogue/${slug}`
+  return `/projects/${slug}`
 }
 
 /** Every locale-free path of the site. */

@@ -26,7 +26,7 @@ import { fr } from '#/content/i18n/fr'
 import { releases } from '#/content/listening'
 import { about, now, nowUpdated, path as background } from '#/content/profile'
 import { findTrack, projects } from '#/content/projects'
-import * as veille from '#/content/veille'
+import * as techWatch from '#/content/tech-watch'
 import { pageTitle } from '#/lib/seo'
 import { ColophonPage } from '#/pages/colophon'
 import { CvPage } from '#/pages/cv'
@@ -34,7 +34,7 @@ import { HomePage } from '#/pages/home'
 import { LegalPage } from '#/pages/legal'
 import { ListeningPage } from '#/pages/listening'
 import { ProjectPage } from '#/pages/project'
-import { VeillePage } from '#/pages/veille'
+import { TechWatchPage } from '#/pages/tech-watch'
 
 import { renderAt } from '../helpers/render'
 
@@ -97,7 +97,7 @@ describe('source files', () => {
 describe('content', () => {
   const french = [fr, about.fr, now.fr, nowUpdated.fr]
   const english = [en, about.en, now.en, nowUpdated.en]
-  const shared = [projects, releases, background, veille, cv, cvHeadings, cvInterface]
+  const shared = [projects, releases, background, techWatch, cv, cvHeadings, cvInterface]
 
   test('no dash and no ornament in any string, in either language', () => {
     for (const pattern of [DASHES, ORNAMENTS]) {
@@ -138,14 +138,14 @@ describe('rendered pages', () => {
     ['/en', <HomePage key="home" />],
     ['/colophon', <ColophonPage key="colophon" />],
     ['/en/colophon', <ColophonPage key="colophon" />],
-    ['/veille', <VeillePage key="veille" />],
-    ['/en/veille', <VeillePage key="veille" />],
+    ['/tech-watch', <TechWatchPage key="tech-watch" />],
+    ['/en/tech-watch', <TechWatchPage key="tech-watch" />],
     ['/cv', <CvPage key="cv" />],
     ['/en/cv', <CvPage key="cv" />],
-    ['/ecoute', <ListeningPage key="listening" />],
-    ['/en/ecoute', <ListeningPage key="listening" />],
-    ['/mentions-legales', <LegalPage key="legal" />],
-    ['/en/mentions-legales', <LegalPage key="legal" />],
+    ['/listening', <ListeningPage key="listening" />],
+    ['/en/listening', <ListeningPage key="listening" />],
+    ['/legal', <LegalPage key="legal" />],
+    ['/en/legal', <LegalPage key="legal" />],
     ['/', <NotFound key="404" />],
     ['/en', <SiteFooter key="footer" />],
     ['/', <Spine key="spine" />],
@@ -160,7 +160,7 @@ describe('rendered pages', () => {
         // One page at a time: they share the router of the helper.
         // eslint-disable-next-line no-await-in-loop
         const { container, unmount } = await renderAt(
-          `${prefix}/catalogue/${slug}`,
+          `${prefix}/projects/${slug}`,
           <ProjectPage track={track} />,
         )
         const text = spoken(container)

@@ -31,12 +31,12 @@ export const fr = {
   nav: {
     home: 'Accueil',
     cover: 'Accueil',
-    catalogue: 'Projets',
-    notes: 'À propos',
+    projects: 'Projets',
+    about: 'À propos',
     listening: 'Écoute',
     contact: 'Contact',
     colophon: 'Colophon',
-    veille: 'Veille',
+    techWatch: 'Veille',
     cv: 'CV',
     legal: 'Mentions légales',
   },
@@ -55,10 +55,10 @@ export const fr = {
     /** The links of the first screen, for who has twenty seconds. */
     seeProjects: 'Voir les projets',
     seeCv: 'Lire le CV',
-    catalogueHeading: 'Projets',
+    projectsHeading: 'Projets',
     /** Heading of the short list under the catalogue: projects without a page. */
     otherProjects: 'Autres projets',
-    catalogueIntro: 'Ce sur quoi je travaille, et ce que j’ai terminé.',
+    projectsIntro: 'Ce sur quoi je travaille, et ce que j’ai terminé.',
     /** Under the record of the cover: the track the arm is on, and what can be done with it. */
     record: {
       playing: 'Sur le disque',
@@ -91,11 +91,11 @@ export const fr = {
     trackNavigation: 'Autres projets',
   },
 
-  notes: {
+  about: {
     heading: 'À propos',
     nowHeading: 'En ce moment',
     pathHeading: 'Parcours',
-    veilleHeading: 'Veille technologique',
+    techWatchHeading: 'Veille technologique',
     listeningHeading: 'Et à côté',
     listeningLink: 'Ce que j’écoute',
   },
@@ -153,7 +153,7 @@ export const fr = {
     viewSource: 'Lire le code sur GitHub',
   },
 
-  veille: {
+  techWatch: {
     title: 'Cryptographie post-quantique',
     eyebrow: 'Veille technologique, BTS SIO',
     description:

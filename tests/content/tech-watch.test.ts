@@ -14,7 +14,7 @@ import {
   takeaways,
   timeline,
   updated,
-} from '#/content/veille'
+} from '#/content/tech-watch'
 
 /** Everything on the page that states a fact. */
 const facts = [...standards, ...timeline, ...deadlines, ...figures, ...findings, ...takeaways]

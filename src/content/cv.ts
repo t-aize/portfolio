@@ -249,7 +249,7 @@ export const cv: Cv = {
         fr: 'Institut Dampierre, Valenciennes. Développement logiciel. Veille sur la cryptographie post-quantique :',
         en: 'Institut Dampierre, Valenciennes. Two-year software diploma. Technology watch on post-quantum cryptography:',
       },
-      link: { fr: link(`${site.url}/veille`), en: link(`${site.url}/en/veille`) },
+      link: { fr: link(`${site.url}/tech-watch`), en: link(`${site.url}/en/tech-watch`) },
     },
     {
       id: 'bac',

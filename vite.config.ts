@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
         // No backend: every page is rendered to static HTML at build time.
         prerender: {
           enabled: true,
-          // Links are not crawled. The crawler would add in-page anchors ("/#catalogue") to
+          // Links are not crawled. The crawler would add in-page anchors ("/#projects") to
           // the page list, and therefore to the sitemap, as if they were pages. The list
           // below is complete by construction, and a test checks it against the routes.
           crawlLinks: false,

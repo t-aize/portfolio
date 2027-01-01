@@ -1,8 +1,8 @@
 /**
  * The language layout: every page of the site is a child of this route.
  *
- * `{-$locale}` is an optional path segment. Absent, the page is in French (`/notes`); present,
- * it must be a prefixed locale (`/en/notes`). Anything else is not a page of this site, so the
+ * `{-$locale}` is an optional path segment. Absent, the page is in French (`/cv`); present,
+ * it must be a prefixed locale (`/en/cv`). Anything else is not a page of this site, so the
  * route answers "not found" rather than serve French under `/de`, or a duplicate of the home
  * page under `/fr`.
  *

@@ -6,16 +6,16 @@ import { describe, expect, test } from 'bun:test'
 import { screen, within } from '@testing-library/react'
 
 import { site } from '#/content/site'
-import { sources } from '#/content/veille'
+import { sources } from '#/content/tech-watch'
 import { LinerNotes } from '#/features/liner-notes/liner-notes'
 import { LegalPage } from '#/pages/legal'
-import { VeillePage } from '#/pages/veille'
+import { TechWatchPage } from '#/pages/tech-watch'
 
 import { renderAt } from '../helpers/render'
 
-describe('<VeillePage>', () => {
+describe('<TechWatchPage>', () => {
   test('is laid out as a jury expects: question, method, facts, synthesis, sources', async () => {
-    await renderAt('/veille', <VeillePage />)
+    await renderAt('/tech-watch', <TechWatchPage />)
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Cryptographie post-quantique',
@@ -35,7 +35,7 @@ describe('<VeillePage>', () => {
   })
 
   test('every reference in the text leads to a source that is on the page', async () => {
-    const { container } = await renderAt('/veille', <VeillePage />)
+    const { container } = await renderAt('/tech-watch', <TechWatchPage />)
     const references = [...container.querySelectorAll('a[href^="#source-"]')]
 
     expect(references.length).toBeGreaterThan(30)
@@ -47,7 +47,7 @@ describe('<VeillePage>', () => {
   })
 
   test('every source is listed once, dated, and links out', async () => {
-    await renderAt('/en/veille', <VeillePage />)
+    await renderAt('/en/tech-watch', <TechWatchPage />)
     const list = screen.getByRole('region', { name: 'Sources' })
     const items = within(list).getAllByRole('listitem')
     const links = within(list).getAllByRole('link')
@@ -63,7 +63,7 @@ describe('<VeillePage>', () => {
   })
 
   test('dates are machine-readable, and written in the language of the page', async () => {
-    const { container } = await renderAt('/en/veille', <VeillePage />)
+    const { container } = await renderAt('/en/tech-watch', <TechWatchPage />)
     const published = container.querySelector('time[datetime="2024-08-13"]')
 
     expect(published).toHaveTextContent('13 August 2024')
@@ -73,7 +73,7 @@ describe('<VeillePage>', () => {
 
 describe('<LegalPage>', () => {
   test('names the publisher, the host and what happens to personal data', async () => {
-    await renderAt('/mentions-legales', <LegalPage />)
+    await renderAt('/legal', <LegalPage />)
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Mentions légales')
     const parts = screen.getAllByRole('heading', { level: 2 }).map((part) => part.textContent)
@@ -88,7 +88,7 @@ describe('<LegalPage>', () => {
   })
 
   test('gives an address to write to, names the publisher in full and prints no postal address', async () => {
-    const { container } = await renderAt('/en/mentions-legales', <LegalPage />)
+    const { container } = await renderAt('/en/legal', <LegalPage />)
 
     expect(screen.getByRole('link', { name: site.email })).toHaveAttribute(
       'href',
@@ -107,7 +107,7 @@ describe('<LinerNotes>', () => {
     expect(screen.getByText('Nyxo.js, puis Cordbun')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Cryptographie post-quantique' })).toHaveAttribute(
       'href',
-      '/veille',
+      '/tech-watch',
     )
   })
 })

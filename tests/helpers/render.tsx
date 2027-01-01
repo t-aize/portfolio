@@ -29,11 +29,11 @@ const routeTree = rootRoute.addChildren([
   localeRoute.addChildren([
     createRoute({ getParentRoute: () => localeRoute, path: '/' }),
     createRoute({ getParentRoute: () => localeRoute, path: 'colophon' }),
-    createRoute({ getParentRoute: () => localeRoute, path: 'veille' }),
-    createRoute({ getParentRoute: () => localeRoute, path: 'ecoute' }),
+    createRoute({ getParentRoute: () => localeRoute, path: 'tech-watch' }),
+    createRoute({ getParentRoute: () => localeRoute, path: 'listening' }),
     createRoute({ getParentRoute: () => localeRoute, path: 'cv' }),
-    createRoute({ getParentRoute: () => localeRoute, path: 'mentions-legales' }),
-    createRoute({ getParentRoute: () => localeRoute, path: 'catalogue/$slug' }),
+    createRoute({ getParentRoute: () => localeRoute, path: 'legal' }),
+    createRoute({ getParentRoute: () => localeRoute, path: 'projects/$slug' }),
   ]),
 ])
 

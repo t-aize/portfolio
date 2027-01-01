@@ -59,12 +59,12 @@ describe('<Cover>', () => {
   test('the record is an illustration: what it says is under it, with a real link', async () => {
     const { container } = await renderAt('/', <Cover />)
     expect(container.querySelector('.record')).toHaveAttribute('aria-hidden', 'true')
-    expect(screen.getByRole('link', { name: 'Wyck' })).toHaveAttribute('href', '/catalogue/wyck')
+    expect(screen.getByRole('link', { name: 'Wyck' })).toHaveAttribute('href', '/projects/wyck')
   })
 
   test('the projects, the code and the CV are one press away', async () => {
     await renderAt('/en', <Cover />)
-    expect(href(/^See the projects$/u)).toBe('#catalogue')
+    expect(href(/^See the projects$/u)).toBe('#projects')
     expect(href(/^GitHub/u)).toBe(site.links.github)
     expect(href(/^Read the CV$/u)).toBe('/en/cv')
   })
@@ -95,7 +95,7 @@ describe('<Tracklist>', () => {
 
     expect(links).toHaveLength(projects.length)
     expect(links[0]).toHaveAccessibleName(projects[0]?.title)
-    expect(links[0]).toHaveAttribute('href', `/catalogue/${projects[0]?.slug}`)
+    expect(links[0]).toHaveAttribute('href', `/projects/${projects[0]?.slug}`)
   })
 
   test('a public project links to its code, a private one says that it is private', async () => {

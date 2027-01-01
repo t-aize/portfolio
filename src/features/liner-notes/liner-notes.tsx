@@ -33,9 +33,9 @@ export function LinerNotes() {
   const notes = aboutNotes[locale]
 
   return (
-    <section id={stopId('notes')} aria-labelledby="notes-heading" className={SECTION_CLASS}>
-      <SectionHeading id="notes-heading" number={stopNumber('notes')} gloss="about">
-        {t.notes.heading}
+    <section id={stopId('about')} aria-labelledby="about-heading" className={SECTION_CLASS}>
+      <SectionHeading id="about-heading" number={stopNumber('about')} gloss="about">
+        {t.about.heading}
       </SectionHeading>
 
       <div className="mt-8 grid items-start gap-x-14 gap-y-12 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
@@ -69,7 +69,7 @@ export function LinerNotes() {
           >
             <h3 id="now-heading" className="small-print text-accent flex items-center gap-3">
               <Ja term="now" className="text-sm leading-none tracking-normal" />
-              {t.notes.nowHeading}
+              {t.about.nowHeading}
             </h3>
             <ul className="mt-4 space-y-3 text-lg leading-snug">
               {now[locale].map((line) => (
@@ -81,23 +81,23 @@ export function LinerNotes() {
 
           {/* The way to the technology watch, the one long read outside this page. */}
           <p data-reveal="row" className="px-6">
-            <span className="small-print text-accent block">{t.notes.veilleHeading}</span>
+            <span className="small-print text-accent block">{t.about.techWatchHeading}</span>
             <Link
-              to="/{-$locale}/veille"
+              to="/{-$locale}/tech-watch"
               params={localeParams(locale)}
               className="text-link pencil-link mt-2 text-2xl leading-tight"
             >
-              {t.veille.title}
+              {t.techWatch.title}
             </Link>
           </p>
           <p data-reveal="row" className="px-6">
-            <span className="small-print text-accent block">{t.notes.listeningHeading}</span>
+            <span className="small-print text-accent block">{t.about.listeningHeading}</span>
             <Link
-              to="/{-$locale}/ecoute"
+              to="/{-$locale}/listening"
               params={localeParams(locale)}
               className="text-link pencil-link mt-2 text-2xl leading-tight"
             >
-              {t.notes.listeningLink}
+              {t.about.listeningLink}
             </Link>
           </p>
         </div>
@@ -105,7 +105,7 @@ export function LinerNotes() {
 
       <div className="mt-12 lg:mt-16">
         <h3 data-reveal="rise" className="small-print text-accent">
-          {t.notes.pathHeading}
+          {t.about.pathHeading}
         </h3>
         <Timeline />
       </div>

@@ -1,5 +1,5 @@
 /**
- * `/catalogue/$slug` and `/en/catalogue/$slug`: one project.
+ * `/projects/$slug` and `/en/projects/$slug`: one project.
  *
  * The loader resolves the slug against the catalogue. An unknown slug is a "not found", which
  * also makes the build fail if a link ever points at a project that does not exist: every page
@@ -13,7 +13,7 @@ import { routeLocale } from '#/lib/locale'
 import { seo } from '#/lib/seo'
 import { ProjectPage } from '#/pages/project'
 
-export const Route = createFileRoute('/{-$locale}/catalogue/$slug')({
+export const Route = createFileRoute('/{-$locale}/projects/$slug')({
   loader: ({ params }) => {
     const track = findTrack(params.slug)
     // `notFound()` is the router's own signal: it must be thrown, and it is not an Error.

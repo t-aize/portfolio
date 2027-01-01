@@ -14,10 +14,10 @@ import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$local
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125ColophonRouteImport } from './routes/{-$locale}/colophon'
 import { Route as Char123LocaleChar125CvRouteImport } from './routes/{-$locale}/cv'
-import { Route as Char123LocaleChar125EcouteRouteImport } from './routes/{-$locale}/ecoute'
-import { Route as Char123LocaleChar125MentionsLegalesRouteImport } from './routes/{-$locale}/mentions-legales'
-import { Route as Char123LocaleChar125VeilleRouteImport } from './routes/{-$locale}/veille'
-import { Route as Char123LocaleChar125CatalogueSlugRouteImport } from './routes/{-$locale}/catalogue/$slug'
+import { Route as Char123LocaleChar125LegalRouteImport } from './routes/{-$locale}/legal'
+import { Route as Char123LocaleChar125ListeningRouteImport } from './routes/{-$locale}/listening'
+import { Route as Char123LocaleChar125TechWatchRouteImport } from './routes/{-$locale}/tech-watch'
+import { Route as Char123LocaleChar125ProjectsSlugRouteImport } from './routes/{-$locale}/projects/$slug'
 
 const R404Route = R404RouteImport.update({
   id: '/404',
@@ -47,28 +47,28 @@ const Char123LocaleChar125CvRoute = Char123LocaleChar125CvRouteImport.update({
   path: '/cv',
   getParentRoute: () => Char123LocaleChar125RouteRoute,
 } as any)
-const Char123LocaleChar125EcouteRoute =
-  Char123LocaleChar125EcouteRouteImport.update({
-    id: '/ecoute',
-    path: '/ecoute',
+const Char123LocaleChar125LegalRoute =
+  Char123LocaleChar125LegalRouteImport.update({
+    id: '/legal',
+    path: '/legal',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
-const Char123LocaleChar125MentionsLegalesRoute =
-  Char123LocaleChar125MentionsLegalesRouteImport.update({
-    id: '/mentions-legales',
-    path: '/mentions-legales',
+const Char123LocaleChar125ListeningRoute =
+  Char123LocaleChar125ListeningRouteImport.update({
+    id: '/listening',
+    path: '/listening',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
-const Char123LocaleChar125VeilleRoute =
-  Char123LocaleChar125VeilleRouteImport.update({
-    id: '/veille',
-    path: '/veille',
+const Char123LocaleChar125TechWatchRoute =
+  Char123LocaleChar125TechWatchRouteImport.update({
+    id: '/tech-watch',
+    path: '/tech-watch',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
-const Char123LocaleChar125CatalogueSlugRoute =
-  Char123LocaleChar125CatalogueSlugRouteImport.update({
-    id: '/catalogue/$slug',
-    path: '/catalogue/$slug',
+const Char123LocaleChar125ProjectsSlugRoute =
+  Char123LocaleChar125ProjectsSlugRouteImport.update({
+    id: '/projects/$slug',
+    path: '/projects/$slug',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 
@@ -77,21 +77,21 @@ export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/{-$locale}/colophon': typeof Char123LocaleChar125ColophonRoute
   '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
-  '/{-$locale}/ecoute': typeof Char123LocaleChar125EcouteRoute
-  '/{-$locale}/mentions-legales': typeof Char123LocaleChar125MentionsLegalesRoute
-  '/{-$locale}/veille': typeof Char123LocaleChar125VeilleRoute
+  '/{-$locale}/legal': typeof Char123LocaleChar125LegalRoute
+  '/{-$locale}/listening': typeof Char123LocaleChar125ListeningRoute
+  '/{-$locale}/tech-watch': typeof Char123LocaleChar125TechWatchRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
-  '/{-$locale}/catalogue/$slug': typeof Char123LocaleChar125CatalogueSlugRoute
+  '/{-$locale}/projects/$slug': typeof Char123LocaleChar125ProjectsSlugRoute
 }
 export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/{-$locale}/colophon': typeof Char123LocaleChar125ColophonRoute
   '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
-  '/{-$locale}/ecoute': typeof Char123LocaleChar125EcouteRoute
-  '/{-$locale}/mentions-legales': typeof Char123LocaleChar125MentionsLegalesRoute
-  '/{-$locale}/veille': typeof Char123LocaleChar125VeilleRoute
+  '/{-$locale}/legal': typeof Char123LocaleChar125LegalRoute
+  '/{-$locale}/listening': typeof Char123LocaleChar125ListeningRoute
+  '/{-$locale}/tech-watch': typeof Char123LocaleChar125TechWatchRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
-  '/{-$locale}/catalogue/$slug': typeof Char123LocaleChar125CatalogueSlugRoute
+  '/{-$locale}/projects/$slug': typeof Char123LocaleChar125ProjectsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -99,11 +99,11 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/{-$locale}/colophon': typeof Char123LocaleChar125ColophonRoute
   '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
-  '/{-$locale}/ecoute': typeof Char123LocaleChar125EcouteRoute
-  '/{-$locale}/mentions-legales': typeof Char123LocaleChar125MentionsLegalesRoute
-  '/{-$locale}/veille': typeof Char123LocaleChar125VeilleRoute
+  '/{-$locale}/legal': typeof Char123LocaleChar125LegalRoute
+  '/{-$locale}/listening': typeof Char123LocaleChar125ListeningRoute
+  '/{-$locale}/tech-watch': typeof Char123LocaleChar125TechWatchRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
-  '/{-$locale}/catalogue/$slug': typeof Char123LocaleChar125CatalogueSlugRoute
+  '/{-$locale}/projects/$slug': typeof Char123LocaleChar125ProjectsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -112,32 +112,32 @@ export interface FileRouteTypes {
     | '/404'
     | '/{-$locale}/colophon'
     | '/{-$locale}/cv'
-    | '/{-$locale}/ecoute'
-    | '/{-$locale}/mentions-legales'
-    | '/{-$locale}/veille'
+    | '/{-$locale}/legal'
+    | '/{-$locale}/listening'
+    | '/{-$locale}/tech-watch'
     | '/{-$locale}/'
-    | '/{-$locale}/catalogue/$slug'
+    | '/{-$locale}/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/404'
     | '/{-$locale}/colophon'
     | '/{-$locale}/cv'
-    | '/{-$locale}/ecoute'
-    | '/{-$locale}/mentions-legales'
-    | '/{-$locale}/veille'
+    | '/{-$locale}/legal'
+    | '/{-$locale}/listening'
+    | '/{-$locale}/tech-watch'
     | '/{-$locale}'
-    | '/{-$locale}/catalogue/$slug'
+    | '/{-$locale}/projects/$slug'
   id:
     | '__root__'
     | '/{-$locale}'
     | '/404'
     | '/{-$locale}/colophon'
     | '/{-$locale}/cv'
-    | '/{-$locale}/ecoute'
-    | '/{-$locale}/mentions-legales'
-    | '/{-$locale}/veille'
+    | '/{-$locale}/legal'
+    | '/{-$locale}/listening'
+    | '/{-$locale}/tech-watch'
     | '/{-$locale}/'
-    | '/{-$locale}/catalogue/$slug'
+    | '/{-$locale}/projects/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -182,32 +182,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125CvRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/{-$locale}/ecoute': {
-      id: '/{-$locale}/ecoute'
-      path: '/ecoute'
-      fullPath: '/{-$locale}/ecoute'
-      preLoaderRoute: typeof Char123LocaleChar125EcouteRouteImport
+    '/{-$locale}/legal': {
+      id: '/{-$locale}/legal'
+      path: '/legal'
+      fullPath: '/{-$locale}/legal'
+      preLoaderRoute: typeof Char123LocaleChar125LegalRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/{-$locale}/mentions-legales': {
-      id: '/{-$locale}/mentions-legales'
-      path: '/mentions-legales'
-      fullPath: '/{-$locale}/mentions-legales'
-      preLoaderRoute: typeof Char123LocaleChar125MentionsLegalesRouteImport
+    '/{-$locale}/listening': {
+      id: '/{-$locale}/listening'
+      path: '/listening'
+      fullPath: '/{-$locale}/listening'
+      preLoaderRoute: typeof Char123LocaleChar125ListeningRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/{-$locale}/veille': {
-      id: '/{-$locale}/veille'
-      path: '/veille'
-      fullPath: '/{-$locale}/veille'
-      preLoaderRoute: typeof Char123LocaleChar125VeilleRouteImport
+    '/{-$locale}/tech-watch': {
+      id: '/{-$locale}/tech-watch'
+      path: '/tech-watch'
+      fullPath: '/{-$locale}/tech-watch'
+      preLoaderRoute: typeof Char123LocaleChar125TechWatchRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/{-$locale}/catalogue/$slug': {
-      id: '/{-$locale}/catalogue/$slug'
-      path: '/catalogue/$slug'
-      fullPath: '/{-$locale}/catalogue/$slug'
-      preLoaderRoute: typeof Char123LocaleChar125CatalogueSlugRouteImport
+    '/{-$locale}/projects/$slug': {
+      id: '/{-$locale}/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/{-$locale}/projects/$slug'
+      preLoaderRoute: typeof Char123LocaleChar125ProjectsSlugRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
   }
@@ -216,24 +216,23 @@ declare module '@tanstack/react-router' {
 interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125ColophonRoute: typeof Char123LocaleChar125ColophonRoute
   Char123LocaleChar125CvRoute: typeof Char123LocaleChar125CvRoute
-  Char123LocaleChar125EcouteRoute: typeof Char123LocaleChar125EcouteRoute
-  Char123LocaleChar125MentionsLegalesRoute: typeof Char123LocaleChar125MentionsLegalesRoute
-  Char123LocaleChar125VeilleRoute: typeof Char123LocaleChar125VeilleRoute
+  Char123LocaleChar125LegalRoute: typeof Char123LocaleChar125LegalRoute
+  Char123LocaleChar125ListeningRoute: typeof Char123LocaleChar125ListeningRoute
+  Char123LocaleChar125TechWatchRoute: typeof Char123LocaleChar125TechWatchRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
-  Char123LocaleChar125CatalogueSlugRoute: typeof Char123LocaleChar125CatalogueSlugRoute
+  Char123LocaleChar125ProjectsSlugRoute: typeof Char123LocaleChar125ProjectsSlugRoute
 }
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
   {
     Char123LocaleChar125ColophonRoute: Char123LocaleChar125ColophonRoute,
     Char123LocaleChar125CvRoute: Char123LocaleChar125CvRoute,
-    Char123LocaleChar125EcouteRoute: Char123LocaleChar125EcouteRoute,
-    Char123LocaleChar125MentionsLegalesRoute:
-      Char123LocaleChar125MentionsLegalesRoute,
-    Char123LocaleChar125VeilleRoute: Char123LocaleChar125VeilleRoute,
+    Char123LocaleChar125LegalRoute: Char123LocaleChar125LegalRoute,
+    Char123LocaleChar125ListeningRoute: Char123LocaleChar125ListeningRoute,
+    Char123LocaleChar125TechWatchRoute: Char123LocaleChar125TechWatchRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
-    Char123LocaleChar125CatalogueSlugRoute:
-      Char123LocaleChar125CatalogueSlugRoute,
+    Char123LocaleChar125ProjectsSlugRoute:
+      Char123LocaleChar125ProjectsSlugRoute,
   }
 
 const Char123LocaleChar125RouteRouteWithChildren =

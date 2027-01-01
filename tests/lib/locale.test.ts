@@ -22,19 +22,19 @@ describe('locale', () => {
     expect(localizePath('fr', '/')).toBe('/')
     expect(localizePath('en', '/')).toBe('/en')
     expect(localizePath('fr', '/colophon')).toBe('/colophon')
-    expect(localizePath('en', '/catalogue/wyck')).toBe('/en/catalogue/wyck')
+    expect(localizePath('en', '/projects/wyck')).toBe('/en/projects/wyck')
   })
 
   test('a pathname splits back into its language and its locale-free path', () => {
     expect(splitLocale('/')).toEqual({ locale: 'fr', path: '/' })
     expect(splitLocale('/en')).toEqual({ locale: 'en', path: '/' })
     expect(splitLocale('/en/colophon')).toEqual({ locale: 'en', path: '/colophon' })
-    expect(splitLocale('/catalogue/wyck')).toEqual({ locale: 'fr', path: '/catalogue/wyck' })
+    expect(splitLocale('/projects/wyck')).toEqual({ locale: 'fr', path: '/projects/wyck' })
   })
 
   test('localizePath and splitLocale are inverse of each other', () => {
     for (const locale of ['fr', 'en'] as const) {
-      for (const path of ['/', '/colophon', '/catalogue/cvault']) {
+      for (const path of ['/', '/colophon', '/projects/cvault']) {
         expect(splitLocale(localizePath(locale, path))).toEqual({ locale, path })
       }
     }

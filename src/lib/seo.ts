@@ -30,7 +30,7 @@ const OPEN_GRAPH_LOCALES: Readonly<Record<Locale, string>> = { fr: 'fr_FR', en: 
 
 export interface SeoInput {
   readonly locale: Locale
-  /** Locale-free path of the page, for example `/notes`. */
+  /** Locale-free path of the page, for example `/cv`. */
   readonly path: string
   /** Page title, without the site name. Omit it on the home page, which has its own full title. */
   readonly title: string

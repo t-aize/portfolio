@@ -53,12 +53,16 @@ export function SiteFooter() {
         <nav aria-label={t.a11y.footerNavigation}>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link to="/{-$locale}/veille" params={localeParams(locale)} className={QUIET_LINK}>
-                {t.nav.veille}
+              <Link
+                to="/{-$locale}/tech-watch"
+                params={localeParams(locale)}
+                className={QUIET_LINK}
+              >
+                {t.nav.techWatch}
               </Link>
             </li>
             <li>
-              <Link to="/{-$locale}/ecoute" params={localeParams(locale)} className={QUIET_LINK}>
+              <Link to="/{-$locale}/listening" params={localeParams(locale)} className={QUIET_LINK}>
                 {t.nav.listening}
               </Link>
             </li>
@@ -73,11 +77,7 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link
-                to="/{-$locale}/mentions-legales"
-                params={localeParams(locale)}
-                className={QUIET_LINK}
-              >
+              <Link to="/{-$locale}/legal" params={localeParams(locale)} className={QUIET_LINK}>
                 {t.nav.legal}
               </Link>
             </li>
