@@ -22,7 +22,7 @@ export const site = {
    */
   url: 'https://thisistom.dev',
   /** Year of this edition. */
-  year: 2026,
+  year: 2027,
   /** Contact address, shown in the contact section, in the legal notice and on the CV. */
   email: 'tom.bialecki2211@gmail.com',
   links: {
