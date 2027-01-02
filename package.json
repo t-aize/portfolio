@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@babel/core": "8.1.9",
-    "@fontsource/shippori-mincho": "5.3.1",
+    "@fontsource/shippori-mincho": "6.0.1",
     "@happy-dom/global-registrator": "21.0.4",
     "@resvg/resvg-js": "2.6.2",
     "@rolldown/plugin-babel": "0.3.2",
